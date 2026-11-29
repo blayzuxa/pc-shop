@@ -1,8 +1,11 @@
+import { portfolioPath } from './portfolio';
+
 const desktopNavigation = `<ul class="nav-menu">
 <li><a href="/#catalog">Модели ПК</a></li>
 <li><a href="/sborka-pk-krasnodar.html">Сборка на заказ</a></li>
 <li><a href="/apgreyd-i-obsluzhivanie-pk-krasnodar.html">Апгрейд</a></li>
 <li><a href="/vykup-videokart-i-komplektuyushchih-krasnodar.html">Выкуп и Trade-in</a></li>
+<li><a href="${portfolioPath}">Реальные сборки</a></li>
 <li><a href="/#reviews">Отзывы</a></li>
 </ul>`;
 
@@ -10,6 +13,7 @@ const mobileNavigation = `<a class="mobile-overlay-link" href="/#catalog"><span>
 <a class="mobile-overlay-link" href="/sborka-pk-krasnodar.html"><span>Сборка на заказ</span><span class="arrow">→</span></a>
 <a class="mobile-overlay-link" href="/apgreyd-i-obsluzhivanie-pk-krasnodar.html"><span>Апгрейд и обслуживание</span><span class="arrow">→</span></a>
 <a class="mobile-overlay-link" href="/vykup-videokart-i-komplektuyushchih-krasnodar.html"><span>Выкуп и Trade-in</span><span class="arrow">→</span></a>
+<a class="mobile-overlay-link" href="${portfolioPath}"><span>Реальные сборки</span><span class="arrow">→</span></a>
 <a class="mobile-overlay-link" href="/#reviews"><span>Отзывы</span><span class="arrow">→</span></a>
 <a class="mobile-overlay-link" href="tel:+79531171331"><span>+7 953 117-13-31</span><span class="arrow">→</span></a>`;
 
@@ -18,6 +22,7 @@ const footerNavigation = `<div class="footer-links">
 <a href="/sborka-pk-krasnodar.html">Сборка на заказ</a>
 <a href="/apgreyd-i-obsluzhivanie-pk-krasnodar.html">Апгрейд</a>
 <a href="/vykup-videokart-i-komplektuyushchih-krasnodar.html">Выкуп и Trade-in</a>
+<a href="${portfolioPath}">Реальные сборки ScoutPC</a>
 <a href="/#reviews">Отзывы</a>
 <a href="/#location">Контакты</a>
 <a href="tel:+79531171331">+7 953 117-13-31</a>

@@ -1,0 +1,101 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import shell from '../content/apgreyd-i-obsluzhivanie-pk-krasnodar.html?raw';
+import { enhanceNavigation } from '../lib/navigation';
+import { siteUrl, type Breadcrumb, type PortfolioImage } from '../lib/portfolio';
+import '../styles/apgreyd-i-obsluzhivanie-pk-krasnodar.css';
+import '../styles/contact.css';
+import '../styles/product.css';
+import '../styles/portfolio.css';
+
+interface Props {
+  title: string;
+  description: string;
+  crumbs: [Breadcrumb, ...Breadcrumb[]];
+  image: PortfolioImage;
+  type: 'Article' | 'CollectionPage' | 'WebPage';
+  references?: string[];
+  publishedSource?: string;
+}
+const { title, description, crumbs, image, type, references, publishedSource } = Astro.props;
+const current = crumbs[crumbs.length - 1];
+const canonical = new URL(current.path, siteUrl).href;
+const imageUrl = new URL(image.src, siteUrl).href;
+const business = { '@id': `${siteUrl}/#localbusiness` };
+const pageSchema = {
+  '@id': canonical,
+  '@type': type,
+  url: canonical,
+  name: current.name,
+  description,
+  inLanguage: 'ru-RU',
+  image: imageUrl,
+  publisher: business,
+  ...(type === 'Article' && { headline: current.name, author: business, citation: publishedSource }),
+  ...(references && {
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: references.map((path, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: new URL(path, siteUrl).href,
+      })),
+    },
+  }),
+};
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    { ...business, '@type': 'ComputerStore', name: 'ScoutPC', url: `${siteUrl}/` },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map(({ name, path }, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name,
+        item: new URL(path, siteUrl).href,
+      })),
+    },
+    pageSchema,
+  ],
+}).replaceAll('<', '\\u003c');
+
+// Use the same header, mobile menu and footer as the existing model pages.
+const heroStart = shell.indexOf('<section class="section hero-section"');
+const footerStart = shell.indexOf('<footer class="footer"');
+const shellStart = enhanceNavigation(shell.slice(0, heroStart).replace(/<nav class="breadcrumb-nav"[\s\S]*?<\/nav>/, ''));
+const shellEnd = enhanceNavigation(shell.slice(footerStart));
+---
+<BaseLayout title={title} description={description} canonical={canonical} page="portfolio" pageScript={false}>
+  <Fragment slot="head">
+    <meta name="theme-color" content="#040406" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta property="og:type" content={type === 'Article' ? 'article' : 'website'} />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="ScoutPC" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    <meta property="og:image:alt" content={image.alt} />
+    <meta property="og:image:type" content="image/webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={jsonLd}></script>
+  </Fragment>
+  <Fragment set:html={shellStart} />
+  <main class="portfolio-main">
+    <nav class="product-breadcrumb" aria-label="Хлебные крошки">
+      <ol>
+        {crumbs.map((crumb, index) => (
+          <li>
+            {index === crumbs.length - 1 ? <span aria-current="page">{crumb.name}</span> : <a href={crumb.path}>{crumb.name}</a>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <slot />
+  </main>
+  <Fragment set:html={shellEnd} />
+</BaseLayout>

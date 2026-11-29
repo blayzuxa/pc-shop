@@ -1,0 +1,22 @@
+---
+import type { PortfolioImage } from '../../lib/portfolio';
+
+interface Props {
+  image: PortfolioImage;
+  small?: PortfolioImage;
+  sizes?: string;
+  priority?: boolean;
+}
+const { image, small, sizes, priority = false } = Astro.props;
+---
+<img
+  src={image.src}
+  srcset={small && `${small.src} ${small.width}w, ${image.src} ${image.width}w`}
+  sizes={small && sizes}
+  width={image.width}
+  height={image.height}
+  alt={image.alt}
+  decoding="async"
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : undefined}
+/>

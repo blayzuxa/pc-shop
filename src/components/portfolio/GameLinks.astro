@@ -1,0 +1,18 @@
+---
+import { gameGuides } from '../../data/game-guides';
+import { gamePath } from '../../lib/portfolio';
+
+interface Props {
+  current?: string;
+  build?: string;
+}
+const { current, build } = Astro.props;
+const guides = gameGuides.filter(guide =>
+  guide.slug !== current && (!build || guide.buildSlugs.some(slug => slug === build)),
+);
+---
+{guides.length > 0 && (
+  <nav class="portfolio-guide-links" aria-label="Подбор компьютера по игре">
+    {guides.map(guide => <a href={gamePath(guide.slug)}>ПК для {guide.name}</a>)}
+  </nav>
+)}
