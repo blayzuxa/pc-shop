@@ -46,3 +46,21 @@ img{max-width:100%}
     display: flex;
   }
 }
+
+.editorial-link,
+.editorial-links a {
+  color: #bbecfc;
+  text-underline-offset: .2em;
+}
+
+.editorial-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin-top: 16px;
+}
+
+.editorial-links a {
+  padding-block: 8px;
+}

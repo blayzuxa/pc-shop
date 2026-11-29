@@ -2,6 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import shell from '../content/apgreyd-i-obsluzhivanie-pk-krasnodar.html?raw';
 import { enhanceNavigation } from '../lib/navigation';
+import { scoutPcBusiness } from '../lib/schema';
 import { siteUrl, type Breadcrumb, type PortfolioImage } from '../lib/portfolio';
 import '../styles/apgreyd-i-obsluzhivanie-pk-krasnodar.css';
 import '../styles/contact.css';
@@ -21,7 +22,7 @@ const { title, description, crumbs, image, type, references, publishedSource } =
 const current = crumbs[crumbs.length - 1];
 const canonical = new URL(current.path, siteUrl).href;
 const imageUrl = new URL(image.src, siteUrl).href;
-const business = { '@id': `${siteUrl}/#localbusiness` };
+const business = { '@id': scoutPcBusiness['@id'] };
 const pageSchema = {
   '@id': canonical,
   '@type': type,
@@ -46,7 +47,7 @@ const pageSchema = {
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@graph': [
-    { ...business, '@type': 'ComputerStore', name: 'ScoutPC', url: `${siteUrl}/` },
+    scoutPcBusiness,
     {
       '@type': 'BreadcrumbList',
       itemListElement: crumbs.map(({ name, path }, index) => ({
