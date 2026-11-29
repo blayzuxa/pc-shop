@@ -37,3 +37,12 @@ img{max-width:100%}
 @media(max-width:620px){.privacy-consent{grid-template-columns:44px 1fr;gap:4px 12px;padding:16px;border-radius:23px}.privacy-consent-icon{width:44px;height:44px;border-radius:15px}.privacy-consent-icon svg{width:23px;height:23px}.privacy-consent-copy h2{font-size:1rem}.privacy-consent-copy p{font-size:.79rem}.privacy-consent-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;margin-top:12px}.privacy-consent-button{min-height:44px;padding:9px 10px;font-size:.76rem}.privacy-settings-button{left:10px;bottom:max(10px,env(safe-area-inset-bottom));padding:8px 10px}}
 @media(max-width:390px){.privacy-consent-actions{grid-template-columns:1fr}.privacy-consent-copy p{font-size:.76rem}}
 .price-disclaimer{max-width:980px;margin:24px auto 0;padding:0 20px;color:rgba(255,255,255,.48);font-size:.78rem;line-height:1.55;text-align:center}.footer-offer-note{max-width:1180px;margin:22px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.07);color:rgba(255,255,255,.4);font-size:.76rem;line-height:1.55;text-align:center}
+
+@media (min-width: 769px) and (max-width: 1120px) {
+  .header .nav-menu {
+    display: none;
+  }
+  .header .hamburger {
+    display: flex;
+  }
+}

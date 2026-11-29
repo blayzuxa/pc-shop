@@ -1,0 +1,51 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import BuildCard from '../components/portfolio/BuildCard.astro';
+import GameLinks from '../components/portfolio/GameLinks.astro';
+import BenchmarkTable from '../components/portfolio/BenchmarkTable.astro';
+import { buildPath, homeCrumb, orderPath, portfolioCrumb, realBuilds } from '../lib/portfolio';
+
+const presets = ['1080p Medium', '1080p Extreme'];
+---
+<PortfolioLayout
+  title="Реальные сборки игровых ПК в Краснодаре | ScoutPC"
+  description="Портфолио ScoutPC из Краснодара: шесть компьютеров, собранных на заказ, с фотографиями, характеристиками и результатами тестов."
+  crumbs={[homeCrumb, portfolioCrumb]}
+  image={realBuilds[0].images.cover}
+  type="CollectionPage"
+  references={realBuilds.map(build => buildPath(build.slug))}
+>
+  <section class="product-hero portfolio-hero-text">
+    <div>
+      <h1>Реальные сборки <span>ScoutPC</span></h1>
+      <p class="product-lead">Шесть ПК, собранных на заказ в Краснодаре. Фото, комплектующие и результаты тестов.</p>
+      <div class="product-actions">
+        <a class="product-primary" href="#sdelannye-sborki">Смотреть сборки</a>
+        <a href="#testy">Сравнить тесты</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-section" id="sdelannye-sborki">
+    <div class="product-heading"><h2>Выполненные заказы</h2><span>Цены приведены на дату публикации заказа.</span></div>
+    <div class="portfolio-grid">
+      {realBuilds.map((build, index) => <BuildCard build={build} priority={index === 0} />)}
+    </div>
+  </section>
+
+  <section class="product-section" id="testy">
+    <div class="product-heading"><h2>Результаты тестов</h2><span>Сравнивайте баллы и FPS внутри одного пресета Unigine Superposition. Показатели описывают конкретные прогоны синтетического теста.</span></div>
+    {presets.map(preset => (
+      <BenchmarkTable preset={preset} builds={realBuilds.filter(build => build.superposition.preset === preset)} linkBuilds />
+    ))}
+  </section>
+
+  <section class="product-section" id="igry">
+    <div class="product-heading"><h2>Подбор ПК по игре</h2></div>
+    <GameLinks />
+  </section>
+  <section class="product-cta">
+    <h2>Подберём похожую сборку под ваши задачи</h2>
+    <a href={orderPath}>Рассчитать стоимость ПК</a>
+  </section>
+</PortfolioLayout>

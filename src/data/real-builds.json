@@ -1,0 +1,508 @@
+[
+  {
+    "slug": "9700x-rtx-5070",
+    "cpu": "Ryzen 7 9700X",
+    "gpu": "ASUS Dual RTX 5070 12 ГБ",
+    "historical_price_rub": 238000,
+    "publication_date": "2026-11-27",
+    "telegram": "https://t.me/ScoutPC/2249",
+    "components": {
+      "motherboard": "Gigabyte B850 Gaming X WiFi 6E",
+      "ram": "XPG Lancer Blade DDR5 32 ГБ 6000 CL36-38-38-80",
+      "ssd": "Kingston NV3 1 ТБ",
+      "psu": "1STPlayer NGDP 750W Gold",
+      "cooling": "Deepcool AG620 BK ARGB V2",
+      "case": "Formula V Crystal Z7 Black"
+    },
+    "target_resolution": "1440p (рекомендация)",
+    "destination_city": null,
+    "superposition": {
+      "preset": "1080p Extreme",
+      "score": 13444,
+      "fps_min_avg_max": [
+        78.79,
+        100.56,
+        130.76
+      ],
+      "max_gpu_c": 68
+    },
+    "occt": [
+      {
+        "test": "CPU",
+        "minutes": 30,
+        "errors": 0
+      }
+    ],
+    "max_cpu_sensor_c": 69.38,
+    "cpu_sensor": "Tctl/Tdie",
+    "furmark": {
+      "minutes_at_capture_approx": 15.9,
+      "gpu_c_at_capture": 68,
+      "hotspot_c_at_capture": null,
+      "power_w_at_capture": 250,
+      "power_type": "board"
+    },
+    "cyberpunk_2077": {
+      "instant_fps": 148,
+      "cpu_c": 58,
+      "gpu_c": 63
+    },
+    "cyberpunk_settings_confirmed": false,
+    "images": {
+      "cover": {
+        "src": "/images/builds/9700x-rtx-5070-cover.webp",
+        "width": 960,
+        "height": 1280,
+        "alt": "Сборка ScoutPC с Ryzen 7 9700X и ASUS Dual RTX 5070 12 ГБ в корпусе Formula V Crystal Z7 Black"
+      },
+      "small": {
+        "src": "/images/builds/9700x-rtx-5070-cover-480.webp",
+        "width": 480,
+        "height": 640,
+        "alt": "Сборка ScoutPC с Ryzen 7 9700X и ASUS Dual RTX 5070 12 ГБ в корпусе Formula V Crystal Z7 Black"
+      },
+      "detail": {
+        "src": "/images/builds/9700x-rtx-5070-detail.webp",
+        "width": 760,
+        "height": 1013,
+        "alt": "Двухбашенный кулер и вентиляторы с тёплой подсветкой"
+      },
+      "benchmark": {
+        "src": "/images/builds/9700x-rtx-5070-superposition.webp",
+        "width": 658,
+        "height": 376,
+        "alt": "Результат Unigine Superposition 1080p Extreme: 13444 баллов"
+      },
+      "cyberpunk": {
+        "src": "/images/builds/9700x-rtx-5070-cyberpunk-2077.webp",
+        "width": 1024,
+        "height": 613,
+        "alt": "Кадр Cyberpunk 2077 на сборке с Ryzen 7 9700X и ASUS Dual RTX 5070 12 ГБ"
+      }
+    }
+  },
+  {
+    "slug": "9800x3d-rtx-5070-ti",
+    "cpu": "Ryzen 7 9800X3D",
+    "gpu": "MSI RTX 5070 Ti Gaming Trio 16 ГБ",
+    "historical_price_rub": 324000,
+    "publication_date": "2026-11-21",
+    "telegram": "https://t.me/ScoutPC/2222",
+    "components": {
+      "motherboard": "MSI B850 Gaming Plus WiFi",
+      "ram": "TeamGroup T-Force Delta RGB DDR5 32 ГБ 6000 CL30",
+      "ssd": "Samsung 990 Pro 1 ТБ",
+      "psu": "1STPlayer NGDP 1000W Gold",
+      "cooling": "Lian Li Galahad II Trinity 360",
+      "case": "Lian Li V100R"
+    },
+    "target_resolution": "1440p (подтверждено заказчиком материалов)",
+    "destination_city": null,
+    "superposition": {
+      "preset": "1080p Extreme",
+      "score": 15718,
+      "fps_min_avg_max": [
+        93.38,
+        117.56,
+        150.15
+      ],
+      "max_gpu_c": 65
+    },
+    "occt": [
+      {
+        "test": "CPU+RAM",
+        "minutes": 30,
+        "errors": 0
+      },
+      {
+        "test": "CPU",
+        "minutes": 60,
+        "errors": 0
+      },
+      {
+        "test": "Memory",
+        "minutes": 60,
+        "errors": 0
+      },
+      {
+        "test": "3D Adaptive",
+        "minutes": 60,
+        "errors": 0
+      },
+      {
+        "test": "3D Adaptive",
+        "minutes": 15,
+        "errors": 0
+      },
+      {
+        "test": "VRAM",
+        "minutes": 30,
+        "errors": 0
+      }
+    ],
+    "max_cpu_sensor_c": 70.25,
+    "cpu_sensor": "Tctl/Tdie",
+    "furmark": null,
+    "cyberpunk_2077": null,
+    "cyberpunk_settings_confirmed": false,
+    "images": {
+      "cover": {
+        "src": "/images/builds/9800x3d-rtx-5070-ti-cover.webp",
+        "width": 960,
+        "height": 1280,
+        "alt": "Сборка ScoutPC с Ryzen 7 9800X3D и MSI RTX 5070 Ti Gaming Trio 16 ГБ в корпусе Lian Li V100R"
+      },
+      "small": {
+        "src": "/images/builds/9800x3d-rtx-5070-ti-cover-480.webp",
+        "width": 480,
+        "height": 640,
+        "alt": "Сборка ScoutPC с Ryzen 7 9800X3D и MSI RTX 5070 Ti Gaming Trio 16 ГБ в корпусе Lian Li V100R"
+      },
+      "detail": {
+        "src": "/images/builds/9800x3d-rtx-5070-ti-detail.webp",
+        "width": 760,
+        "height": 1013,
+        "alt": "Сборка в Lian Li V100R со стороны стеклянной панели"
+      },
+      "benchmark": {
+        "src": "/images/builds/9800x3d-rtx-5070-ti-superposition.webp",
+        "width": 558,
+        "height": 404,
+        "alt": "Результат Unigine Superposition 1080p Extreme: 15718 баллов"
+      },
+      "memtest86": {
+        "src": "/images/builds/9800x3d-rtx-5070-ti-memtest86.webp",
+        "width": 539,
+        "height": 168,
+        "alt": "MemTest86: экран с результатом PASS после проверки памяти"
+      }
+    },
+    "memtest86": {
+      "passes": 4,
+      "errors": 0,
+      "minutes_approx": 130
+    }
+  },
+  {
+    "slug": "5600-rtx-3060-ti",
+    "cpu": "Ryzen 5 5600",
+    "gpu": "Palit Dual RTX 3060 Ti 8 ГБ",
+    "historical_price_rub": 82500,
+    "publication_date": "2026-11-20",
+    "telegram": "https://t.me/ScoutPC/2213",
+    "components": {
+      "motherboard": "Gigabyte B550M K",
+      "ram": "DDR4 32 ГБ 3200 CL22-22-22-52",
+      "ssd": "M.2 NVMe NE-512 2280 512 ГБ",
+      "psu": "Deepcool PQ650G Gold",
+      "cooling": "Thermalright Assassin X120 Digital ARGB",
+      "case": "1STPlayer MIKU Mi5"
+    },
+    "target_resolution": "1080p (рекомендация)",
+    "destination_city": "Комсомольск-на-Амуре",
+    "superposition": {
+      "preset": "1080p Extreme",
+      "score": 7217,
+      "fps_min_avg_max": [
+        41.82,
+        53.98,
+        68.51
+      ],
+      "max_gpu_c": 71
+    },
+    "occt": [
+      {
+        "test": "CPU+RAM",
+        "minutes": 30,
+        "errors": 0
+      }
+    ],
+    "max_cpu_sensor_c": 53.63,
+    "cpu_sensor": "Tctl/Tdie",
+    "furmark": {
+      "minutes_at_capture_approx": 23.45,
+      "gpu_c_at_capture": 70.4,
+      "hotspot_c_at_capture": 80.3,
+      "power_w_at_capture": 201.2,
+      "power_type": "board"
+    },
+    "cyberpunk_2077": {
+      "instant_fps": 134,
+      "cpu_c": 54,
+      "gpu_c": 68
+    },
+    "cyberpunk_settings_confirmed": false,
+    "images": {
+      "cover": {
+        "src": "/images/builds/5600-rtx-3060-ti-cover.webp",
+        "width": 960,
+        "height": 1280,
+        "alt": "Сборка ScoutPC с Ryzen 5 5600 и Palit Dual RTX 3060 Ti 8 ГБ в корпусе 1STPlayer MIKU Mi5"
+      },
+      "small": {
+        "src": "/images/builds/5600-rtx-3060-ti-cover-480.webp",
+        "width": 480,
+        "height": 640,
+        "alt": "Сборка ScoutPC с Ryzen 5 5600 и Palit Dual RTX 3060 Ti 8 ГБ в корпусе 1STPlayer MIKU Mi5"
+      },
+      "detail": {
+        "src": "/images/builds/5600-rtx-3060-ti-detail.webp",
+        "width": 760,
+        "height": 1013,
+        "alt": "Боковые вентиляторы с бело-фиолетовой подсветкой"
+      },
+      "benchmark": {
+        "src": "/images/builds/5600-rtx-3060-ti-superposition.webp",
+        "width": 644,
+        "height": 505,
+        "alt": "Результат Unigine Superposition 1080p Extreme: 7217 баллов"
+      },
+      "cyberpunk": {
+        "src": "/images/builds/5600-rtx-3060-ti-cyberpunk-2077.webp",
+        "width": 1024,
+        "height": 550,
+        "alt": "Кадр Cyberpunk 2077 на сборке с Ryzen 5 5600 и Palit Dual RTX 3060 Ti 8 ГБ"
+      }
+    }
+  },
+  {
+    "slug": "7800x3d-rtx-5070-white",
+    "cpu": "Ryzen 7 7800X3D",
+    "gpu": "Palit RTX 5070 White 12 ГБ",
+    "historical_price_rub": 249000,
+    "publication_date": "2026-11-17",
+    "telegram": "https://t.me/ScoutPC/2193",
+    "components": {
+      "motherboard": "Gigabyte B650M AORUS ELITE AX ICE",
+      "ram": "Patriot Viper Elite 5 DDR5 32 ГБ 6000 CL30-40-40-76",
+      "ssd": "ADATA XPG GAMMIX S70 Blade 1 ТБ",
+      "psu": "1STPlayer NGDP 850W Gold",
+      "cooling": "1STPlayer F.A.S.T 360",
+      "case": "1STPlayer Megaview MV8-TP White"
+    },
+    "target_resolution": "1440p (рекомендация)",
+    "destination_city": null,
+    "superposition": {
+      "preset": "1080p Medium",
+      "score": 40536,
+      "fps_min_avg_max": [
+        186.14,
+        303.19,
+        409.03
+      ],
+      "max_gpu_c": 70
+    },
+    "occt": [],
+    "max_cpu_sensor_c": null,
+    "cpu_sensor": "Tctl/Tdie",
+    "furmark": {
+      "minutes_at_capture_approx": 19.02,
+      "gpu_c_at_capture": 72.1,
+      "hotspot_c_at_capture": null,
+      "power_w_at_capture": 249.7,
+      "power_type": "board"
+    },
+    "cyberpunk_2077": {
+      "instant_fps": 181,
+      "cpu_c": 62,
+      "gpu_c": 67
+    },
+    "cyberpunk_settings_confirmed": false,
+    "images": {
+      "cover": {
+        "src": "/images/builds/7800x3d-rtx-5070-white-cover.webp",
+        "width": 960,
+        "height": 1280,
+        "alt": "Сборка ScoutPC с Ryzen 7 7800X3D и Palit RTX 5070 White 12 ГБ в корпусе 1STPlayer Megaview MV8-TP White"
+      },
+      "small": {
+        "src": "/images/builds/7800x3d-rtx-5070-white-cover-480.webp",
+        "width": 480,
+        "height": 640,
+        "alt": "Сборка ScoutPC с Ryzen 7 7800X3D и Palit RTX 5070 White 12 ГБ в корпусе 1STPlayer Megaview MV8-TP White"
+      },
+      "detail": {
+        "src": "/images/builds/7800x3d-rtx-5070-white-detail.webp",
+        "width": 760,
+        "height": 1013,
+        "alt": "Белые вентиляторы и трубки системы жидкостного охлаждения"
+      },
+      "benchmark": {
+        "src": "/images/builds/7800x3d-rtx-5070-white-superposition.webp",
+        "width": 685,
+        "height": 415,
+        "alt": "Результат Unigine Superposition 1080p Medium: 40536 баллов"
+      },
+      "cyberpunk": {
+        "src": "/images/builds/7800x3d-rtx-5070-white-cyberpunk-2077.webp",
+        "width": 1024,
+        "height": 595,
+        "alt": "Кадр Cyberpunk 2077 на сборке с Ryzen 7 7800X3D и Palit RTX 5070 White 12 ГБ"
+      }
+    }
+  },
+  {
+    "slug": "5600-rx-6700-xt",
+    "cpu": "Ryzen 5 5600",
+    "gpu": "XFX Radeon RX 6700 XT 12 ГБ",
+    "historical_price_rub": 93500,
+    "publication_date": "2026-11-16",
+    "telegram": "https://t.me/ScoutPC/2181",
+    "components": {
+      "motherboard": "Gigabyte B550M K",
+      "ram": "Patriot Viper DDR4 32 ГБ 3200 CL16 (по посту)",
+      "ssd": "KingSpec NE-512 2280 512 ГБ",
+      "psu": "1STPlayer ACK 650W Bronze",
+      "cooling": "Thermalright Assassin X120 Digital ARGB",
+      "case": "1STPlayer MIKU Mi5"
+    },
+    "target_resolution": "1080p / 1440p с подбором настроек (рекомендация)",
+    "destination_city": null,
+    "superposition": {
+      "preset": "1080p Medium",
+      "score": 22873,
+      "fps_min_avg_max": [
+        124.54,
+        171.08,
+        216.66
+      ],
+      "max_gpu_c": null
+    },
+    "occt": [
+      {
+        "test": "CPU+RAM",
+        "minutes": 30,
+        "errors": 0
+      }
+    ],
+    "max_cpu_sensor_c": 50.75,
+    "cpu_sensor": "Tctl/Tdie",
+    "furmark": {
+      "minutes_at_capture_approx": 16.02,
+      "gpu_c_at_capture": 59,
+      "hotspot_c_at_capture": 80,
+      "power_w_at_capture": 210,
+      "power_type": "chip"
+    },
+    "cyberpunk_2077": {
+      "instant_fps": 129,
+      "cpu_c": 51,
+      "gpu_c": 43
+    },
+    "cyberpunk_settings_confirmed": false,
+    "images": {
+      "cover": {
+        "src": "/images/builds/5600-rx-6700-xt-cover.webp",
+        "width": 960,
+        "height": 1280,
+        "alt": "Сборка ScoutPC с Ryzen 5 5600 и XFX Radeon RX 6700 XT 12 ГБ в корпусе 1STPlayer MIKU Mi5"
+      },
+      "small": {
+        "src": "/images/builds/5600-rx-6700-xt-cover-480.webp",
+        "width": 480,
+        "height": 640,
+        "alt": "Сборка ScoutPC с Ryzen 5 5600 и XFX Radeon RX 6700 XT 12 ГБ в корпусе 1STPlayer MIKU Mi5"
+      },
+      "detail": {
+        "src": "/images/builds/5600-rx-6700-xt-detail.webp",
+        "width": 760,
+        "height": 1013,
+        "alt": "Боковые вентиляторы и радиатор Radeon RX 6700 XT"
+      },
+      "benchmark": {
+        "src": "/images/builds/5600-rx-6700-xt-superposition.webp",
+        "width": 755,
+        "height": 419,
+        "alt": "Результат Unigine Superposition 1080p Medium: 22873 баллов"
+      },
+      "cyberpunk": {
+        "src": "/images/builds/5600-rx-6700-xt-cyberpunk-2077.webp",
+        "width": 1024,
+        "height": 605,
+        "alt": "Кадр Cyberpunk 2077 на сборке с Ryzen 5 5600 и XFX Radeon RX 6700 XT 12 ГБ"
+      }
+    }
+  },
+  {
+    "slug": "12400f-rtx-5060",
+    "cpu": "Intel Core i5-12400F",
+    "gpu": "Zotac RTX 5060 Solo 8 ГБ",
+    "historical_price_rub": 109000,
+    "publication_date": "2026-11-16",
+    "telegram": "https://t.me/ScoutPC/2173",
+    "components": {
+      "motherboard": "Gigabyte B760M DS3H DDR4",
+      "ram": "Kingston Fury Beast DDR4 16 ГБ 3200 CL16-20-20-38",
+      "ssd": "Kingston NV3 1 ТБ",
+      "psu": "PowerCase PW600",
+      "cooling": "ID-Cooling SE-224-XTS",
+      "case": "1STPlayer MIKU Mi5"
+    },
+    "target_resolution": "1080p (рекомендация)",
+    "destination_city": "Екатеринбург",
+    "superposition": {
+      "preset": "1080p Medium",
+      "score": 24396,
+      "fps_min_avg_max": [
+        132.15,
+        182.47,
+        234.33
+      ],
+      "max_gpu_c": 66
+    },
+    "occt": [
+      {
+        "test": "CPU+RAM",
+        "minutes": 30,
+        "errors": 0
+      }
+    ],
+    "max_cpu_sensor_c": 57,
+    "cpu_sensor": "CPU Package",
+    "furmark": {
+      "minutes_at_capture_approx": 11.78,
+      "gpu_c_at_capture": 70,
+      "hotspot_c_at_capture": null,
+      "power_w_at_capture": 145,
+      "power_type": "reported"
+    },
+    "cyberpunk_2077": {
+      "instant_fps": 113,
+      "cpu_c": 49,
+      "gpu_c": 68
+    },
+    "cyberpunk_settings_confirmed": false,
+    "images": {
+      "cover": {
+        "src": "/images/builds/12400f-rtx-5060-cover.webp",
+        "width": 960,
+        "height": 1280,
+        "alt": "Сборка ScoutPC с Intel Core i5-12400F и Zotac RTX 5060 Solo 8 ГБ в корпусе 1STPlayer MIKU Mi5"
+      },
+      "small": {
+        "src": "/images/builds/12400f-rtx-5060-cover-480.webp",
+        "width": 480,
+        "height": 640,
+        "alt": "Сборка ScoutPC с Intel Core i5-12400F и Zotac RTX 5060 Solo 8 ГБ в корпусе 1STPlayer MIKU Mi5"
+      },
+      "detail": {
+        "src": "/images/builds/12400f-rtx-5060-detail.webp",
+        "width": 760,
+        "height": 1013,
+        "alt": "Вентиляторы корпуса с синей подсветкой"
+      },
+      "benchmark": {
+        "src": "/images/builds/12400f-rtx-5060-superposition.webp",
+        "width": 450,
+        "height": 303,
+        "alt": "Результат Unigine Superposition 1080p Medium: 24396 баллов"
+      },
+      "cyberpunk": {
+        "src": "/images/builds/12400f-rtx-5060-cyberpunk-2077.webp",
+        "width": 1024,
+        "height": 582,
+        "alt": "Кадр Cyberpunk 2077 на сборке с Intel Core i5-12400F и Zotac RTX 5060 Solo 8 ГБ"
+      }
+    }
+  }
+]

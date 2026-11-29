@@ -1,0 +1,36 @@
+---
+import { buildName, buildPath, formatNumber, type RealBuild } from '../../lib/portfolio';
+
+interface Props {
+  preset: string;
+  builds: RealBuild[];
+  linkBuilds?: boolean;
+}
+const { preset, builds, linkBuilds = false } = Astro.props;
+const caption = `Unigine Superposition · ${preset}`;
+---
+<div class="portfolio-table" role="region" aria-label={caption} tabindex="0">
+  <table>
+    <caption>{caption}</caption>
+    <thead>
+      <tr>
+        {linkBuilds && <th scope="col">Сборка</th>}
+        <th scope="col">Баллы</th>
+        <th scope="col">Мин. FPS</th>
+        <th scope="col">Сред. FPS</th>
+        <th scope="col">Макс. FPS</th>
+        <th scope="col">Макс. GPU, °C</th>
+      </tr>
+    </thead>
+    <tbody>
+      {builds.map(build => (
+        <tr>
+          {linkBuilds && <th scope="row"><a href={buildPath(build.slug)}>{buildName(build)}</a></th>}
+          <td>{formatNumber(build.superposition.score)}</td>
+          {build.superposition.fps_min_avg_max.map(fps => <td>{formatNumber(fps)}</td>)}
+          <td>{build.superposition.max_gpu_c === null ? 'Нет данных' : formatNumber(build.superposition.max_gpu_c)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

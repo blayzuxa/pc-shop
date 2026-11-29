@@ -54,6 +54,37 @@
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
-
-
+    <url>
+        <loc>https://scoutpc.ru/sborki.html</loc>
+    </url>
+    <url>
+        <loc>https://scoutpc.ru/sborki/9700x-rtx-5070.html</loc>
+    </url>
+    <url>
+        <loc>https://scoutpc.ru/sborki/9800x3d-rtx-5070-ti.html</loc>
+    </url>
+    <url>
+        <loc>https://scoutpc.ru/sborki/5600-rtx-3060-ti.html</loc>
+    </url>
+    <url>
+        <loc>https://scoutpc.ru/sborki/7800x3d-rtx-5070-white.html</loc>
+    </url>
+    <url>
+        <loc>https://scoutpc.ru/sborki/5600-rx-6700-xt.html</loc>
+    </url>
+    <url>
+        <loc>https://scoutpc.ru/sborki/12400f-rtx-5060.html</loc>
+    </url>
+    <url>
+        <loc>https://scoutpc.ru/kompyutery-dlya-igr/rust.html</loc>
+    </url>
+    <url>
+        <loc>https://scoutpc.ru/kompyutery-dlya-igr/cs2.html</loc>
+    </url>
+    <url>
+        <loc>https://scoutpc.ru/kompyutery-dlya-igr/gta-5-rp.html</loc>
+    </url>
+    <url>
+        <loc>https://scoutpc.ru/kompyutery-dlya-igr/cyberpunk-2077.html</loc>
+    </url>
 </urlset>

@@ -1,0 +1,78 @@
+---
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import BuildCard from '../../components/portfolio/BuildCard.astro';
+import GameLinks from '../../components/portfolio/GameLinks.astro';
+import PortfolioImage from '../../components/portfolio/PortfolioImage.astro';
+import { gameGuides } from '../../data/game-guides';
+import {
+  buildPath, gamePath, homeCrumb, orderPath, portfolioCrumb, realBuilds,
+} from '../../lib/portfolio';
+
+export function getStaticPaths() {
+  return gameGuides.map(guide => ({ params: { game: guide.slug }, props: { guide } }));
+}
+interface Props { guide: (typeof gameGuides)[number] }
+const { guide } = Astro.props;
+const builds = guide.buildSlugs.map(slug => {
+  const build = realBuilds.find(item => item.slug === slug);
+  if (!build) throw new Error(`Missing portfolio build ${slug} for ${guide.slug}`);
+  return build;
+});
+const cover = builds[0];
+const name = `Игровой ПК для ${guide.name}`;
+const hasGameFrames = guide.slug === 'cyberpunk-2077';
+---
+<PortfolioLayout
+  title={`${name} в Краснодаре | ScoutPC`}
+  description={guide.description}
+  crumbs={[homeCrumb, portfolioCrumb, { name, path: gamePath(guide.slug) }]}
+  image={cover.images.cover}
+  type="WebPage"
+>
+  <section class="product-hero">
+    <div>
+      <p class="product-kicker">Сборка на заказ · Краснодар</p>
+      <h1>Игровой ПК для <span>{guide.name}</span></h1>
+      <p class="product-lead">{guide.lead}</p>
+      <div class="product-actions">
+        <a class="product-primary" href={orderPath}>Подобрать конфигурацию</a>
+        <a href="#primery">Смотреть примеры</a>
+      </div>
+    </div>
+    <figure class="product-hero-image">
+      <PortfolioImage image={cover.images.cover} small={cover.images.small} sizes="(max-width: 520px) calc(100vw - 36px), 430px" priority />
+      <figcaption><a href={buildPath(cover.slug)}>Сборка из портфолио ScoutPC</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="product-section">
+    <div class="product-heading"><h2>Как выбрать комплектующие</h2></div>
+    <div class="portfolio-advice">
+      {guide.sections.map(section => (
+        <div>
+          <h3>{section.title}</h3>
+          <p>{section.text}</p>
+        </div>
+      ))}
+    </div>
+    <p><a href={guide.source.href}>{guide.source.label}</a></p>
+  </section>
+
+  <section class="product-section" id="primery">
+    <div class="product-heading">
+      <h2>Примеры выполненных заказов</h2>
+      {hasGameFrames
+        ? <span>В карточках приведены показания FPS с кадров игры в момент съёмки. Поскольку настройки и разрешение неизвестны, эти значения не подходят для сравнения сборок.</span>
+        : <span>Это примеры конфигураций для подбора. Подтверждённых замеров в {guide.name} для этих компьютеров у нас пока нет. В карточках указаны результаты синтетических тестов.</span>}
+    </div>
+    <div class="portfolio-grid">
+      {builds.map(build => <BuildCard build={build} />)}
+    </div>
+  </section>
+
+  <section class="product-section">
+    <div class="product-heading"><h2>Другие игры</h2></div>
+    <GameLinks current={guide.slug} />
+    <p><a href={portfolioCrumb.path}>Открыть все реальные сборки и таблицы тестов</a></p>
+  </section>
+</PortfolioLayout>
