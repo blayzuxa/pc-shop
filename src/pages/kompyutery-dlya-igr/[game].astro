@@ -3,6 +3,7 @@ import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import BuildCard from '../../components/portfolio/BuildCard.astro';
 import GameLinks from '../../components/portfolio/GameLinks.astro';
 import PortfolioImage from '../../components/portfolio/PortfolioImage.astro';
+import { commercialPaths } from '../../lib/commercial';
 import { gameGuides } from '../../data/game-guides';
 import {
   buildPath, gamePath, homeCrumb, orderPath, portfolioCrumb, realBuilds,
@@ -74,5 +75,8 @@ const hasGameFrames = guide.slug === 'cyberpunk-2077';
     <div class="product-heading"><h2>Другие игры</h2></div>
     <GameLinks current={guide.slug} />
     <p><a href={portfolioCrumb.path}>Открыть все реальные сборки и таблицы тестов</a></p>
+    {guide.slug === 'cyberpunk-2077'
+      ? <p><a href={commercialPaths.testing}>Как читать результаты тестов ScoutPC</a></p>
+      : <p><a href={commercialPaths.budget}>Посмотреть примеры заказов до 100 000 ₽</a></p>}
   </section>
 </PortfolioLayout>

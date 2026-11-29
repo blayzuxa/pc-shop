@@ -1,0 +1,74 @@
+---
+import CommercialPage from '../components/commercial/CommercialPage.astro';
+import BenchmarkTable from '../components/portfolio/BenchmarkTable.astro';
+import PortfolioImage from '../components/portfolio/PortfolioImage.astro';
+import { commercialPaths, getBuild } from '../lib/commercial';
+import { buildName, buildPath, formatNumber, orderPath, portfolioPath } from '../lib/portfolio';
+
+const elite = getBuild('9800x3d-rtx-5070-ti');
+const radeon = getBuild('5600-rx-6700-xt');
+const rtx = getBuild('5600-rtx-3060-ti');
+const memory = elite.memtest86;
+const memoryPhoto = elite.images.memtest86;
+const cpuRam = elite.occt.find(test => test.test === 'CPU+RAM');
+const gpuLoad = radeon.furmark;
+if (!memory || !memoryPhoto || !cpuRam || !gpuLoad || gpuLoad.hotspot_c_at_capture === null) {
+  throw new Error('Missing published evidence for ScoutPC test examples');
+}
+const questions = [
+  { question: 'На всех компьютерах запускаете одинаковые тесты?', answer: 'Набор и длительность зависят от конфигурации. В карточках сборок есть зафиксированные результаты конкретных ПК.' },
+  { question: 'Можно сравнить баллы 1080p Medium и 1080p Extreme?', answer: 'Для сравнения используйте один и тот же пресет Unigine Superposition.' },
+  { question: 'Почему в таблице нет FPS в играх?', answer: 'Это результаты синтетического теста. Производительность в игре зависит от её версии, сцены, разрешения и настроек.' },
+];
+---
+<CommercialPage
+  name="Тестирование ПК перед выдачей"
+  path={commercialPaths.testing}
+  title="Тестирование ПК перед выдачей | ScoutPC"
+  description="Как ScoutPC проверяет стабильность и температуры компьютеров перед выдачей. Реальные результаты OCCT, FurMark, MemTest86 и Superposition."
+  lead="Перед выдачей проверяем стабильность компьютера и температуры под нагрузкой. Набор и длительность тестов зависят от конфигурации. Ниже — замеры по конкретным выполненным заказам."
+  image={elite.images.benchmark}
+  action={{ path: `${portfolioPath}#testy`, label: 'Посмотреть таблицы тестов' }}
+  {questions}
+  links={[
+    { path: portfolioPath, label: 'Реальные сборки ScoutPC' },
+    { path: orderPath, label: 'Заказать сборку ПК' },
+    { path: commercialPaths.warranty, label: 'Гарантия' },
+  ]}
+>
+  <section class="product-section">
+    <div class="product-heading"><h2>Проверка процессора, памяти и видеокарты</h2></div>
+    <div class="portfolio-advice">
+      <div>
+        <h3>OCCT</h3>
+        <p>В режиме CPU+RAM проверяем процессор и оперативную память вместе. На сборке <a href={buildPath(elite.slug)}>{buildName(elite)}</a> этот прогон длился {cpuRam.minutes} мин, ошибок — {cpuRam.errors}.</p>
+      </div>
+      <div>
+        <h3>FurMark</h3>
+        <p>Под графической нагрузкой следим за температурой видеокарты. У <a href={buildPath(radeon.slug)}>{buildName(radeon)}</a> примерно на {Math.round(gpuLoad.minutes_at_capture_approx)}‑й минуте зафиксированы {formatNumber(gpuLoad.gpu_c_at_capture)} °C по GPU и {formatNumber(gpuLoad.hotspot_c_at_capture)} °C по Hot Spot.</p>
+      </div>
+      <div>
+        <h3>MemTest86</h3>
+        <p>Отдельная проверка оперативной памяти. У сборки <a href={buildPath(elite.slug)}>{buildName(elite)}</a> — {memory.passes} прохода примерно за {memory.minutes_approx} мин, ошибок — {memory.errors}.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-section">
+    <div class="product-heading">
+      <h2>Unigine Superposition</h2>
+      <span>Два прогона с одинаковым пресетом. Остальные замеры, включая отдельную таблицу Medium, есть <a href={`${portfolioPath}#testy`}>в портфолио</a>.</span>
+    </div>
+    <BenchmarkTable preset={elite.superposition.preset} builds={[rtx, elite]} linkBuilds />
+    <div class="commercial-test-photos">
+      <figure>
+        <a href={elite.images.benchmark.src}><PortfolioImage image={elite.images.benchmark} /></a>
+        <figcaption>Superposition на сборке с Ryzen 7 9800X3D и RTX 5070 Ti.</figcaption>
+      </figure>
+      <figure>
+        <a href={memoryPhoto.src}><PortfolioImage image={memoryPhoto} /></a>
+        <figcaption>MemTest86 на той же сборке. На экране результат PASS.</figcaption>
+      </figure>
+    </div>
+  </section>
+</CommercialPage>

@@ -1,0 +1,53 @@
+---
+import CommercialPage from '../components/commercial/CommercialPage.astro';
+import { catalogPath, commercialPaths, contactTelegram } from '../lib/commercial';
+import { orderPath, portfolioPath } from '../lib/portfolio';
+import { scoutPcBusiness } from '../lib/schema';
+
+const image = { src: '/images/optimized/about1-960.webp', width: 720, height: 960, alt: 'Мастерская ScoutPC в Краснодаре' };
+const small = { ...image, src: '/images/optimized/about1-480.webp', width: 360, height: 480 };
+const socialNames = ['Telegram-канал', 'TikTok', 'Авито', 'MAX'];
+const questions = [
+  { question: 'Где находится мастерская?', answer: 'Краснодар, ул. Селезнёва, 136. Вход через магазин «Мой Чехольчик», дальше по проходу.' },
+  { question: 'Можно ли забрать компьютер в мастерской?', answer: 'Да. При самовывозе можем запустить компьютер вместе с вами.' },
+  { question: 'Где посмотреть собранные компьютеры?', answer: 'Фотографии, характеристики и результаты тестов выполненных заказов собраны в портфолио ScoutPC.' },
+];
+---
+<CommercialPage
+  name="О мастерской ScoutPC"
+  path={commercialPaths.about}
+  title="О мастерской ScoutPC в Краснодаре"
+  description="Кто собирает компьютеры ScoutPC в Краснодаре, как устроена работа мастерской, где посмотреть выполненные сборки и отзывы."
+  lead="ScoutPC — мастерская в Краснодаре. Подбираем и собираем компьютеры под задачи клиента, проверяем их перед выдачей и помогаем с апгрейдом."
+  {image}
+  heroImageSmall={small}
+  type="AboutPage"
+  action={{ path: portfolioPath, label: 'Посмотреть выполненные работы' }}
+  {questions}
+  links={[
+    { path: orderPath, label: 'Сборка ПК на заказ' },
+    { path: catalogPath, label: 'Каталог игровых ПК' },
+    { path: commercialPaths.testing, label: 'Как проверяем компьютеры' },
+    { path: commercialPaths.warranty, label: 'Гарантия' },
+  ]}
+>
+  <section class="product-section">
+    <div class="product-heading"><h2>Кто стоит за ScoutPC</h2></div>
+    <div class="commercial-copy">
+      <p>Игорь Бровкин ведёт мастерскую и лично занимается подбором комплектующих, сборкой и тестированием. Он начал с компьютера для себя, а со временем сделал сборку ПК своей работой.</p>
+      <p>До сборки обсуждаем задачи, бюджет и пожелания к корпусу. Затем согласуем состав, состояние деталей и смету. В <a href={portfolioPath}>портфолио</a> есть реальные конфигурации и результаты их проверок.</p>
+    </div>
+  </section>
+
+  <section class="product-section" id="kontakty">
+    <div class="product-heading"><h2>Адрес, соцсети и отзывы</h2></div>
+    <div class="commercial-copy">
+      <p>Краснодар, {scoutPcBusiness.address.streetAddress}. Вход через магазин «Мой Чехольчик», далее по проходу. Работаем со вторника по воскресенье с 10:00 до 18:00.</p>
+      <p><a href={scoutPcBusiness.hasMap}>Открыть мастерскую на Яндекс.Картах</a> · <a href={contactTelegram}>Написать в мастерскую</a> · <a href={`tel:${scoutPcBusiness.telephone}`}>+7 953 117-13-31</a></p>
+      <p>Отзывы можно посмотреть <a href="/#reviews">на главной</a> и в профиле ScoutPC на Авито.</p>
+    </div>
+    <nav class="portfolio-guide-links" aria-label="Официальные профили ScoutPC">
+      {scoutPcBusiness.sameAs.map((url, index) => <a href={url}>{socialNames[index]}</a>)}
+    </nav>
+  </section>
+</CommercialPage>

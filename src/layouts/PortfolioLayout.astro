@@ -14,7 +14,7 @@ interface Props {
   description: string;
   crumbs: [Breadcrumb, ...Breadcrumb[]];
   image: PortfolioImage;
-  type: 'Article' | 'CollectionPage' | 'WebPage';
+  type: 'Article' | 'CollectionPage' | 'WebPage' | 'AboutPage';
   references?: string[];
   publishedSource?: string;
 }
@@ -32,6 +32,7 @@ const pageSchema = {
   inLanguage: 'ru-RU',
   image: imageUrl,
   publisher: business,
+  ...(type === 'AboutPage' && { mainEntity: business }),
   ...(type === 'Article' && { headline: current.name, author: business, citation: publishedSource }),
   ...(references && {
     mainEntity: {

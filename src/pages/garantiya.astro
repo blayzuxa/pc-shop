@@ -1,0 +1,40 @@
+---
+import CommercialPage from '../components/commercial/CommercialPage.astro';
+import { commercialPaths, contactTelegram, getBuild } from '../lib/commercial';
+import { orderPath } from '../lib/portfolio';
+import { scoutPcBusiness } from '../lib/schema';
+
+const questions = [
+  { question: 'Какой срок гарантии на компьютер?', answer: '12 месяцев. Условия гарантии фиксируются в документах на покупку.' },
+  { question: 'Что делать, если я в другом городе?', answer: 'Сначала свяжитесь со ScoutPC и опишите неисправность. Дальнейшие действия согласуем с вами.' },
+  { question: 'Где уточнить условия по конкретному компьютеру?', answer: 'Посмотрите документы на покупку или обратитесь в мастерскую с вопросом по своей сборке.' },
+];
+---
+<CommercialPage
+  name="Гарантия на компьютер"
+  path={commercialPaths.warranty}
+  title="Гарантия 12 месяцев на компьютер | ScoutPC"
+  description="Гарантия ScoutPC на компьютер — 12 месяцев. Где указаны условия покупки и как обратиться за гарантийным обслуживанием."
+  lead="Гарантия на компьютер ScoutPC — 12 месяцев. Условия фиксируем в документах на покупку. Если возникла неисправность, свяжитесь с мастерской."
+  image={getBuild('9700x-rtx-5070').images.cover}
+  action={{ path: contactTelegram, label: 'Написать по гарантии' }}
+  {questions}
+  links={[
+    { path: commercialPaths.testing, label: 'Как проверяем компьютеры' },
+    { path: commercialPaths.delivery, label: 'Доставка и оплата' },
+    { path: commercialPaths.about, label: 'Контакты мастерской' },
+    { path: orderPath, label: 'Сборка ПК на заказ' },
+  ]}
+>
+  <section class="product-section">
+    <div class="product-heading"><h2>Как обратиться</h2></div>
+    <div class="commercial-copy">
+      <ol>
+        <li>Напишите <a href={contactTelegram}>в Telegram</a> или позвоните по номеру <a href={`tel:${scoutPcBusiness.telephone}`}>+7 953 117-13-31</a>.</li>
+        <li>Расскажите, при каких действиях появляется неисправность. Данные о покупке помогут быстрее найти вашу сборку.</li>
+        <li>Согласуйте с мастерской дальнейшие действия и способ передачи компьютера, если это понадобится.</li>
+      </ol>
+      <p>Мастерская находится в Краснодаре на ул. Селезнёва, 136.</p>
+    </div>
+  </section>
+</CommercialPage>
