@@ -7,7 +7,7 @@ import { buildPath, gamePath, portfolioPath } from '../lib/portfolio';
 const budgetFormPath = '/#build';
 const builds = ['5600-rtx-3060-ti', '5600-rx-6700-xt'].map(getBuild);
 const questions = [
-  { question: 'Можно повторить сборку по архивной цене?', answer: 'Цены в карточках относятся к конкретным выполненным заказам. Для новой сборки рассчитываем смету по доступным комплектующим.' },
+  { question: 'Можно повторить сборку по архивной цене?', answer: 'Повторение представленных конфигураций по архивным ценам не гарантируется. Смету новой сборки рассчитываем по доступным комплектующим.' },
   { question: 'Можно ли уложиться в заданный бюджет?', answer: 'Укажите верхнюю границу в заявке. Мы согласуем комплектующие и смету до начала работ.' },
   { question: 'Можно ли использовать проверенные б/у детали?', answer: 'Да, если это подходит под задачу и бюджет. Позиции и их состояние согласуем до заказа.' },
 ];
@@ -20,7 +20,7 @@ const questions = [
   lead="Укажите бюджет до 100 000 ₽, игры и разрешение монитора. Подберём комплектующие и согласуем стоимость новой сборки перед заказом."
   image={builds[0].images.cover}
   type="CollectionPage"
-  action={{ path: budgetFormPath, label: 'Подобрать актуальную конфигурацию' }}
+  action={{ path: budgetFormPath, label: 'Узнать актуальную стоимость' }}
   references={builds.map(build => buildPath(build.slug))}
   {questions}
   links={[
@@ -33,10 +33,10 @@ const questions = [
   <section class="product-section">
     <div class="product-heading">
       <h2>Два выполненных заказа в этом бюджете</h2>
-      <span>Цены относятся к датам публикаций. Эти компьютеры собраны ранее, а стоимость новой конфигурации рассчитывается отдельно.</span>
+      <span>Повторение представленных конфигураций по архивным ценам не гарантируется.</span>
     </div>
     <div class="portfolio-grid">
-      {builds.map(build => <BuildCard {build} showArchiveLabel />)}
+      {builds.map(build => <BuildCard {build} />)}
     </div>
   </section>
 

@@ -1,10 +1,11 @@
 ---
 import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import ArchivePrice from '../../components/portfolio/ArchivePrice.astro';
 import BenchmarkTable from '../../components/portfolio/BenchmarkTable.astro';
 import GameLinks from '../../components/portfolio/GameLinks.astro';
 import PortfolioImage from '../../components/portfolio/PortfolioImage.astro';
 import {
-  buildName, buildPath, formatDate, formatNumber, homeCrumb, orderPath, portfolioCrumb, realBuilds, type RealBuild,
+  buildName, buildPath, formatNumber, homeCrumb, orderPath, portfolioCrumb, realBuilds, type RealBuild,
 } from '../../lib/portfolio';
 
 export function getStaticPaths() {
@@ -46,14 +47,10 @@ const related = realBuilds.filter(other => other.slug !== build.slug && other.su
       <h1>{build.cpu}{' '}<span class="portfolio-hero-gpu">{build.gpu}</span></h1>
       <p class="product-lead">Выполненный заказ в корпусе {components.case}.</p>
       <p class="portfolio-resolution">{resolutionLabel} — {resolution}.</p>
-      <p class="portfolio-price">
-        <strong>{formatNumber(build.historical_price_rub)} ₽</strong>
-        <span>Цена на дату публикации · <time datetime={build.publication_date}>{formatDate(build.publication_date)}</time></span>
-      </p>
-      <p class="portfolio-muted">Стоимость и состав похожей сборки согласуем при новом заказе.</p>
+      <ArchivePrice {build} />
       {build.destination_city && <p class="portfolio-muted">Город назначения по публикации — {build.destination_city}.</p>}
       <div class="product-actions">
-        <a class="product-primary" href={orderPath}>Заказать похожую сборку</a>
+        <a class="product-primary" href={orderPath}>Рассчитать похожую сборку</a>
       </div>
       <p class="portfolio-source"><a href={build.telegram}>Оригинал в Telegram</a></p>
     </div>

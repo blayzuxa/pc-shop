@@ -28,7 +28,7 @@ const presets = ['1080p Medium', '1080p Extreme'];
   </section>
 
   <section class="product-section" id="sdelannye-sborki">
-    <div class="product-heading"><h2>Выполненные заказы</h2><span>Цены приведены на дату публикации заказа.</span></div>
+    <div class="product-heading"><h2>Выполненные заказы</h2></div>
     <div class="portfolio-grid">
       {realBuilds.map((build, index) => <BuildCard build={build} priority={index === 0} />)}
     </div>
@@ -48,6 +48,6 @@ const presets = ['1080p Medium', '1080p Extreme'];
   </section>
   <section class="product-cta">
     <h2>Подберём похожую сборку под ваши задачи</h2>
-    <a href={orderPath}>Рассчитать стоимость ПК</a>
+    <a href={orderPath}>Рассчитать похожую сборку</a>
   </section>
 </PortfolioLayout>
