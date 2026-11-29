@@ -2,6 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import shell from '../content/apgreyd-i-obsluzhivanie-pk-krasnodar.html?raw';
 import { enhanceNavigation } from '../lib/navigation';
+import { scoutPcBusiness } from '../lib/schema';
+import { gameGuides } from '../data/game-guides';
+import { buildName, buildPath, gamePath, portfolioPath, realBuilds } from '../lib/portfolio';
 import { products, shortCpu, shortGpu, type ProductFamily } from '../data/products';
 import '../styles/apgreyd-i-obsluzhivanie-pk-krasnodar.css';
 import '../styles/product.css';
@@ -19,7 +22,9 @@ const priceText = product.price.toLocaleString('ru-RU');
 const cpuName = shortCpu(primary.cpu);
 const gpuName = shortGpu(primary.gpu);
 const h1Text = `Игровой ПК ${product.name} (${cpuName} / ${gpuName} / ${primary.memory})`;
-const titleText = `Игровой ПК ${product.name} (${gpuName}, ${cpuName}) — купить в Краснодаре от ${priceText} ₽ | ScoutPC`;
+const titleText = `${product.name} — ${cpuName} / ${gpuName.replace(/ \d+GB$/, '')} | ScoutPC`;
+const guides = gameGuides.filter(guide => product.guideSlugs.includes(guide.slug));
+const caseStudy = realBuilds.find(build => build.slug === product.relatedBuild);
 const description = `Игровой ПК ${product.name} (${cpuName}, ${gpuName}): Краснодар, 3 часа стресс-тестов, гарантия 12 месяцев, доставка СДЭК. От ${priceText} ₽.`;
 const firstSectionIndex = shell.indexOf('<section class="section hero-section"');
 const footerIndex = shell.indexOf('<footer class="footer"');
@@ -34,25 +39,41 @@ const faq = [
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
+    scoutPcBusiness,
+    {
+      '@type': 'WebPage', '@id': canonical, name: titleText, url: canonical,
+      publisher: { '@id': scoutPcBusiness['@id'] },
+      mainEntity: { '@id': `${canonical}#product` },
+    },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Главная', item: 'https://scoutpc.ru/' },
       { '@type': 'ListItem', position: 2, name: 'Игровые компьютеры', item: 'https://scoutpc.ru/igrovye-kompyutery-krasnodar.html' },
       { '@type': 'ListItem', position: 3, name: product.name, item: canonical },
     ] },
     {
-      '@type': 'Product', '@id': `${canonical}#product`,
-      name: h1Text,
-      description: `Игровой ПК ${product.name}: ${cpuName}, ${gpuName}, ${primary.memory}. Сборка ScoutPC в Краснодаре, 3 часа стресс-тестов, гарантия 12 месяцев.`,
-      image: product.variants.map(v => `https://scoutpc.ru${v.image}`),
+      '@type': 'ProductGroup', '@id': `${canonical}#product`,
+      name: product.name,
+      description: product.summary,
+      url: canonical,
+      productGroupID: product.slug,
+      variesBy: 'Аппаратная платформа',
+      image: `https://scoutpc.ru${primary.image}`,
       brand: { '@type': 'Brand', name: 'ScoutPC' },
       category: 'Игровые компьютеры',
-      // Price is a starting estimate shown on the page, not stock for two ready-made PCs.
-      // Store-wide Avito reviews do not describe individual ScoutPC product families.
-      offers: {
-        '@type': 'Offer',
-        price: product.price, priceCurrency: 'RUB', url: canonical,
-        seller: { '@type': 'Organization', name: 'ScoutPC' },
-      },
+      // The catalog lists starting estimates for builds-to-order. Stock is confirmed separately.
+      hasVariant: product.variants.map(variant => ({
+        '@type': 'Product',
+        '@id': `${canonical}#platform-${variant.platform.toLowerCase()}`,
+        name: `${product.name} — ${variant.cpu} / ${variant.gpu}`,
+        url: `${canonical}#platform-${variant.platform.toLowerCase()}`,
+        additionalProperty: [
+          ['Процессор', variant.cpu],
+          ['Видеокарта', variant.gpu],
+          ['Память', variant.memory],
+          ['Материнская плата', variant.motherboard],
+          ['Охлаждение', variant.cooling],
+        ].map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
+      })),
     },
     { '@type': 'FAQPage', mainEntity: faq.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
   ],
@@ -73,19 +94,22 @@ const telegramLink = `https://t.me/Scout_PC?text=${encodeURIComponent(telegramMe
         <p class="product-lead">{product.summary}</p>
         <div class="product-price">от {price} ₽</div>
         <div class="product-actions"><a class="product-primary" href={telegramLink} target="_blank">Обсудить конфигурацию</a><a href="tel:+79531171331">+7 953 117-13-31</a><a href="#variants">Сравнить AMD и Intel</a></div>
-        <p class="product-note">Цена и состав ориентировочные. Точную смету и наличие согласуем перед заказом.</p>
+        <p class="product-note">Фото иллюстрируют серию. Итоговую комплектацию, смету и сроки согласуем перед заказом.</p>
       </div>
-      <picture class="product-hero-image">
-        <source media="(max-width: 640px)" srcset={product.variants[1].image480} />
-        <img src={product.variants[1].image} width="960" height="1280" alt={`Игровой ПК ${product.name} на ${primary.platform}: ${primary.cpu}, ${primary.gpu}, ${primary.memory}, сборка ScoutPC в Краснодаре`} fetchpriority="high" />
-      </picture>
+      <div class="product-hero-image">
+        <img src={primary.image} srcset={`${primary.image480} 480w, ${primary.image} 960w`}
+          sizes="(max-width: 478px) calc(100vw - 36px), 430px" width="960" height="1280"
+          alt={`Игровой ПК серии ${product.name}`} loading="eager" fetchpriority="high" decoding="async" />
+      </div>
     </section>
     <section class="product-section" id="variants">
       <div class="product-heading"><p>Два варианта платформы</p><h2>{product.name}: Intel и AMD — выберите платформу</h2><span>Подскажем, какой вариант лучше подходит под ваши игры, задачи и будущий апгрейд.</span></div>
       <div class="variant-grid">
         {product.variants.map((variant) => (
-          <article class="variant-card">
-            <picture><source media="(max-width: 640px)" srcset={variant.image480} /><img src={variant.image} loading="lazy" width="960" height="1280" alt={`Игровой ПК ${product.name} на платформе ${variant.platform}: ${variant.cpu}, ${variant.gpu}, ${variant.memory}`} /></picture>
+          <article class="variant-card" id={`platform-${variant.platform.toLowerCase()}`}>
+            <picture><img src={variant.image} srcset={`${variant.image480} 480w, ${variant.image} 960w`}
+              sizes="(max-width: 620px) calc(100vw - 36px), 210px" loading="lazy" decoding="async"
+              width="960" height="1280" alt={`Корпус и оформление серии ${product.name}`} /></picture>
             <div class="variant-copy"><p class="variant-platform">{variant.platform}</p><h3>{product.name} · {variant.platform}</h3><dl><div><dt>Процессор</dt><dd>{variant.cpu}</dd></div><div><dt>Видеокарта</dt><dd>{variant.gpu}</dd></div><div><dt>Память</dt><dd>{variant.memory}</dd></div><div><dt>Материнская плата</dt><dd>{variant.motherboard}</dd></div><div><dt>Охлаждение</dt><dd>{variant.cooling}</dd></div></dl><p class="variant-fps"><strong>{variant.averageFps} FPS</strong><span>ориентир по 10 играм, 1080p, высокие настройки</span></p></div>
           </article>
         ))}
@@ -103,6 +127,15 @@ const telegramLink = `https://t.me/Scout_PC?text=${encodeURIComponent(telegramMe
             <span>{shortGpu(item.variants[0].gpu)} · от {item.price.toLocaleString('ru-RU')} ₽</span>
           </a>
         ))}
+      </div>
+    </section>
+    <section class="product-section">
+      <div class="product-heading"><h2>Примеры сборок и подбор под игры</h2></div>
+      <div class="model-links">
+        {caseStudy
+          ? <a href={buildPath(caseStudy.slug)}><strong>{buildName(caseStudy)}</strong><span>Выполненный заказ · фото и тесты</span></a>
+          : <a href={portfolioPath}><strong>Портфолио ScoutPC</strong><span>Фото и тесты выполненных заказов</span></a>}
+        {guides.map(guide => <a href={gamePath(guide.slug)}><strong>ПК для {guide.name}</strong><span>Как подобрать комплектующие</span></a>)}
       </div>
     </section>
     <section class="product-cta"><p>Подберём точную версию {product.name} под ваши игры и бюджет</p><h2>Свяжитесь с нами — предложим 1–2 сбалансированных варианта</h2><div class="product-cta-actions"><a href={telegramLink} target="_blank">Получить конфигурацию</a><a class="product-phone" href="tel:+79531171331">+7 953 117-13-31</a></div></section>
