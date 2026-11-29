@@ -1,5 +1,6 @@
 ---
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import { commercialPaths } from '../lib/commercial';
 import BuildCard from '../components/portfolio/BuildCard.astro';
 import GameLinks from '../components/portfolio/GameLinks.astro';
 import BenchmarkTable from '../components/portfolio/BenchmarkTable.astro';
@@ -34,7 +35,7 @@ const presets = ['1080p Medium', '1080p Extreme'];
   </section>
 
   <section class="product-section" id="testy">
-    <div class="product-heading"><h2>Результаты тестов</h2><span>Сравнивайте баллы и FPS внутри одного пресета Unigine Superposition. Показатели описывают конкретные прогоны синтетического теста.</span></div>
+    <div class="product-heading"><h2>Результаты тестов</h2><span>Сравнивайте баллы и FPS внутри одного пресета Unigine Superposition. Показатели описывают конкретные прогоны синтетического теста. <a href={commercialPaths.testing}>Что проверяем перед выдачей ПК</a>.</span></div>
     {presets.map(preset => (
       <BenchmarkTable preset={preset} builds={realBuilds.filter(build => build.superposition.preset === preset)} linkBuilds />
     ))}
@@ -43,6 +44,7 @@ const presets = ['1080p Medium', '1080p Extreme'];
   <section class="product-section" id="igry">
     <div class="product-heading"><h2>Подбор ПК по игре</h2></div>
     <GameLinks />
+    <p><a href={commercialPaths.budget}>Два выполненных заказа в бюджете до 100 000 ₽</a></p>
   </section>
   <section class="product-cta">
     <h2>Подберём похожую сборку под ваши задачи</h2>

@@ -5,8 +5,9 @@ import { buildName, buildPath, formatDate, formatNumber, type RealBuild } from '
 interface Props {
   build: RealBuild;
   priority?: boolean;
+  showArchiveLabel?: boolean;
 }
-const { build, priority = false } = Astro.props;
+const { build, priority = false, showArchiveLabel = false } = Astro.props;
 ---
 <article class="portfolio-card">
   <a href={buildPath(build.slug)}>
@@ -19,7 +20,7 @@ const { build, priority = false } = Astro.props;
     <div class="portfolio-card-copy">
       <h3>{buildName(build)}</h3>
       <p>{build.components.ram} · {build.components.case}</p>
-      <p><strong>{formatNumber(build.historical_price_rub)} ₽</strong> на <time datetime={build.publication_date}>{formatDate(build.publication_date)}</time></p>
+      <p>{showArchiveLabel && 'Архивная цена · '}<strong>{formatNumber(build.historical_price_rub)} ₽</strong> на <time datetime={build.publication_date}>{formatDate(build.publication_date)}</time></p>
     </div>
   </a>
 </article>

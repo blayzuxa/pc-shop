@@ -1,0 +1,60 @@
+---
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import PortfolioPhoto from '../portfolio/PortfolioImage.astro';
+import { homeCrumb, type PortfolioImage } from '../../lib/portfolio';
+import '../../styles/commercial.css';
+
+interface Link { path: string; label: string }
+interface Props {
+  name: string;
+  path: string;
+  title: string;
+  description: string;
+  lead: string;
+  image: PortfolioImage;
+  heroImageSmall?: PortfolioImage;
+  type?: 'CollectionPage' | 'WebPage' | 'AboutPage';
+  action: Link;
+  questions: { question: string; answer: string }[];
+  links: Link[];
+  references?: string[];
+}
+const {
+  name, path, title, description, lead, image, heroImageSmall, type = 'WebPage', action, questions, links, references,
+} = Astro.props;
+---
+<PortfolioLayout {title} {description} crumbs={[homeCrumb, { name, path }]} {image} {type} {references}>
+  <section class:list={['product-hero', !heroImageSmall && 'portfolio-hero-text']}>
+    <div>
+      <h1>{name}</h1>
+      <p class="product-lead">{lead}</p>
+      <div class="product-actions">
+        <a class="product-primary" href={action.path}>{action.label}</a>
+      </div>
+    </div>
+    {heroImageSmall && (
+      <div class="product-hero-image">
+        <PortfolioPhoto {image} small={heroImageSmall} sizes="(max-width: 480px) calc(100vw - 36px), 430px" priority />
+      </div>
+    )}
+  </section>
+
+  <slot />
+
+  <section class="product-section product-faq">
+    <div class="product-heading"><h2>Частые вопросы</h2></div>
+    {questions.map(({ question, answer }) => (
+      <details>
+        <summary>{question}</summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+  </section>
+
+  <section class="product-section">
+    <div class="product-heading"><h2>По теме</h2></div>
+    <nav class="portfolio-guide-links" aria-label="Материалы по теме">
+      {links.map(({ path, label }) => <a href={path}>{label}</a>)}
+    </nav>
+  </section>
+</PortfolioLayout>

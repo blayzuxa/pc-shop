@@ -1,0 +1,52 @@
+---
+import CommercialPage from '../components/commercial/CommercialPage.astro';
+import BuildCard from '../components/portfolio/BuildCard.astro';
+import { catalogPath, commercialPaths, getBuild } from '../lib/commercial';
+import { buildPath, gamePath, portfolioPath } from '../lib/portfolio';
+
+const budgetFormPath = '/#build';
+const builds = ['5600-rtx-3060-ti', '5600-rx-6700-xt'].map(getBuild);
+const questions = [
+  { question: 'Можно повторить сборку по архивной цене?', answer: 'Цены в карточках относятся к конкретным выполненным заказам. Для новой сборки рассчитываем смету по доступным комплектующим.' },
+  { question: 'Можно ли уложиться в заданный бюджет?', answer: 'Укажите верхнюю границу в заявке. Мы согласуем комплектующие и смету до начала работ.' },
+  { question: 'Можно ли использовать проверенные б/у детали?', answer: 'Да, если это подходит под задачу и бюджет. Позиции и их состояние согласуем до заказа.' },
+];
+---
+<CommercialPage
+  name="Игровой ПК до 100 000 ₽"
+  path={commercialPaths.budget}
+  title="Игровой ПК до 100 000 ₽ в Краснодаре | ScoutPC"
+  description="Два выполненных заказа ScoutPC в бюджете до 100 000 ₽. Фото, архивные цены с датами и заявка на расчёт актуального игрового ПК."
+  lead="Укажите бюджет до 100 000 ₽, игры и разрешение монитора. Подберём комплектующие и согласуем стоимость новой сборки перед заказом."
+  image={builds[0].images.cover}
+  type="CollectionPage"
+  action={{ path: budgetFormPath, label: 'Подобрать актуальную конфигурацию' }}
+  references={builds.map(build => buildPath(build.slug))}
+  {questions}
+  links={[
+    { path: catalogPath, label: 'Каталог игровых ПК' },
+    { path: portfolioPath, label: 'Все выполненные сборки' },
+    { path: gamePath('cs2'), label: 'ПК для CS2' },
+    { path: gamePath('gta-5-rp'), label: 'ПК для GTA 5 RP' },
+  ]}
+>
+  <section class="product-section">
+    <div class="product-heading">
+      <h2>Два выполненных заказа в этом бюджете</h2>
+      <span>Цены относятся к датам публикаций. Эти компьютеры собраны ранее, а стоимость новой конфигурации рассчитывается отдельно.</span>
+    </div>
+    <div class="portfolio-grid">
+      {builds.map(build => <BuildCard {build} showArchiveLabel />)}
+    </div>
+  </section>
+
+  <section class="product-section">
+    <div class="product-heading"><h2>Что указать в заявке</h2></div>
+    <ul class="commercial-copy">
+      <li>Предельный бюджет на системный блок.</li>
+      <li>Основные игры, разрешение и частоту монитора.</li>
+      <li>Пожелания по комплектующим и детали, которые хотите перенести из старого ПК.</li>
+    </ul>
+    <p class="commercial-copy"><a href={budgetFormPath}>Заполнить заявку на подбор ПК</a></p>
+  </section>
+</CommercialPage>

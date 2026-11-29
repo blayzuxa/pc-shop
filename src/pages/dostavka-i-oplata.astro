@@ -1,0 +1,51 @@
+---
+import CommercialPage from '../components/commercial/CommercialPage.astro';
+import { commercialPaths, contactTelegram, getBuild } from '../lib/commercial';
+import { buildPath, orderPath } from '../lib/portfolio';
+import { scoutPcBusiness } from '../lib/schema';
+
+const shippedExample = getBuild('5600-rtx-3060-ti');
+const questions = [
+  { question: 'Как узнать стоимость и срок доставки?', answer: 'Сообщите город и какой компьютер планируете заказать. Условия отправки можно уточнить до оформления заказа.' },
+  { question: 'Как согласовать страхование?', answer: 'Обсудите страхование вместе с упаковкой и способом отправки до передачи заказа перевозчику.' },
+  { question: 'Что делать, если при получении видно повреждение?', answer: 'Зафиксируйте повреждение и свяжитесь со ScoutPC.' },
+];
+---
+<CommercialPage
+  name="Доставка и оплата"
+  path={commercialPaths.delivery}
+  title="Доставка и оплата игровых ПК | ScoutPC"
+  description="Самовывоз ScoutPC в Краснодаре, отправка ПК по России через СДЭК, согласование упаковки, страхования и оплаты."
+  lead="Компьютер можно забрать в мастерской в Краснодаре или согласовать отправку по России через СДЭК. Стоимость и способ оплаты обсуждаем до отправки."
+  image={shippedExample.images.cover}
+  action={{ path: contactTelegram, label: 'Уточнить условия для своего города' }}
+  {questions}
+  links={[
+    { path: orderPath, label: 'Заявка на сборку' },
+    { path: commercialPaths.warranty, label: 'Гарантия на компьютер' },
+    { path: commercialPaths.about, label: 'Адрес и часы работы мастерской' },
+    { path: buildPath(shippedExample.slug), label: 'Сборка для Комсомольска-на-Амуре' },
+  ]}
+>
+  <section class="product-section">
+    <div class="product-heading"><h2>Как получить компьютер</h2></div>
+    <div class="portfolio-advice">
+      <div>
+        <h3>Самовывоз в Краснодаре</h3>
+        <p>Мастерская ScoutPC — {scoutPcBusiness.address.streetAddress}. При выдаче можем проверить компьютер вместе с вами.</p>
+      </div>
+      <div>
+        <h3>Отправка по России</h3>
+        <p>Отправляем ПК через СДЭК. Перед отправкой согласуем стоимость перевозки, упаковку и страхование.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-section">
+    <div class="product-heading"><h2>Способы оплаты</h2></div>
+    <div class="commercial-copy">
+      <p>При самовывозе принимаем наличные и оплату картой. Для индивидуальной сборки с доставкой заранее согласуем предоплату, остаток и способ расчёта.</p>
+      <p>Вопросы о рассрочке можно обсудить с мастерской в Telegram или MAX.</p>
+    </div>
+  </section>
+</CommercialPage>
