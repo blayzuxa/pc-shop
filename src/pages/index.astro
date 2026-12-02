@@ -5,6 +5,7 @@ import content from '../content/index.html?raw';
 import '../styles/index.css';
 import '../styles/model-navigation.css';
 import { enhanceNavigation } from '../lib/navigation';
+import OrderBuilder from '../components/OrderBuilder.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import { homeReviews, reviewsPath } from '../lib/reviews';
 
@@ -15,9 +16,12 @@ const businessJsonLd = `<script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org',
   ...scoutPcBusiness,
 })}</script>`;
-const [beforeReviews, afterReviews] = enhanceNavigation(content).split('<!-- scoutpc:latest-reviews -->');
+const [beforeBuilder, afterBuilder] = enhanceNavigation(content).split('<!-- scoutpc:order-builder -->');
+const [beforeReviews, afterReviews] = afterBuilder.split('<!-- scoutpc:latest-reviews -->');
 ---
-<BaseLayout {...page} page="index" fontPreloads={["manrope-cyrillic", "inter-cyrillic"]} headHtml={`<link rel="stylesheet" href="/styles/builder-budget-v2.css">${businessJsonLd}`}>
+<BaseLayout {...page} page="index" orderBuilder fontPreloads={["manrope-cyrillic", "inter-cyrillic"]} headHtml={businessJsonLd}>
+  <Fragment set:html={beforeBuilder} />
+  <OrderBuilder />
   <Fragment set:html={beforeReviews} />
   <section class="section" id="reviews">
     <div class="container">

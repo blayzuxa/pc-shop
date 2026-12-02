@@ -4,9 +4,10 @@ import data from '../page-data.json';
 import content from '../content/sborka-pk-krasnodar.html?raw';
 import '../styles/sborka-pk-krasnodar.css';
 import { enhanceNavigation } from '../lib/navigation';
+import OrderBuilder from '../components/OrderBuilder.astro';
 import { buildServiceSchema } from '../lib/schema';
 const page = data['sborka-pk-krasnodar'];
-const pageContent = enhanceNavigation(content);
+const [beforeBuilder, afterBuilder] = enhanceNavigation(content).split('<!-- scoutpc:order-builder -->');
 const serviceSchema = buildServiceSchema({
   name: 'Сборка ПК на заказ в Краснодаре',
   serviceType: 'Индивидуальная сборка персональных компьютеров',
@@ -24,4 +25,8 @@ const serviceSchema = buildServiceSchema({
 });
 const serviceJsonLd = `<script type="application/ld+json">${JSON.stringify(serviceSchema)}</script>`;
 ---
-<BaseLayout {...page} page="sborka-pk-krasnodar" headHtml={serviceJsonLd}><Fragment set:html={pageContent} /></BaseLayout>
+<BaseLayout {...page} page="sborka-pk-krasnodar" pageScript={false} orderBuilder headHtml={serviceJsonLd}>
+  <Fragment set:html={beforeBuilder} />
+  <OrderBuilder />
+  <Fragment set:html={afterBuilder} />
+</BaseLayout>
