@@ -6,11 +6,11 @@ import GameLinks from '../components/portfolio/GameLinks.astro';
 import BenchmarkTable from '../components/portfolio/BenchmarkTable.astro';
 import { buildPath, homeCrumb, orderPath, portfolioCrumb, realBuilds } from '../lib/portfolio';
 
-const presets = ['1080p Medium', '1080p Extreme'];
+const presets = ['1080p Medium', '1080p Extreme', '4K Optimized'];
 ---
 <PortfolioLayout
   title="Реальные сборки игровых ПК в Краснодаре | ScoutPC"
-  description="Портфолио ScoutPC из Краснодара: шесть компьютеров, собранных на заказ, с фотографиями, характеристиками и результатами тестов."
+  description="Портфолио ScoutPC из Краснодара: компьютеры, собранные на заказ, с фотографиями, характеристиками и результатами тестов."
   crumbs={[homeCrumb, portfolioCrumb]}
   image={realBuilds[0].images.cover}
   type="CollectionPage"
@@ -19,7 +19,7 @@ const presets = ['1080p Medium', '1080p Extreme'];
   <section class="product-hero portfolio-hero-text">
     <div>
       <h1>Реальные сборки <span>ScoutPC</span></h1>
-      <p class="product-lead">Шесть ПК, собранных на заказ в Краснодаре. Фото, комплектующие и результаты тестов.</p>
+      <p class="product-lead">ПК, собранные на заказ в Краснодаре. Фото, комплектующие и результаты тестов.</p>
       <div class="product-actions">
         <a class="product-primary" href="#sdelannye-sborki">Смотреть сборки</a>
         <a href="#testy">Сравнить тесты</a>

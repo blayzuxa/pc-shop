@@ -44,7 +44,7 @@ const questions = [
     <div class="commercial-copy">
       <p>Краснодар, {scoutPcBusiness.address.streetAddress}. Вход через магазин «Мой Чехольчик», далее по проходу. Работаем со вторника по воскресенье с 10:00 до 18:00.</p>
       <p><a href={scoutPcBusiness.hasMap}>Открыть мастерскую на Яндекс.Картах</a> · <a href={contactTelegram}>Написать в мастерскую</a> · <a href={`tel:${scoutPcBusiness.telephone}`}>+7 953 117-13-31</a></p>
-      <p>Отзывы можно посмотреть <a href="/#reviews">на главной</a> и в профиле ScoutPC на Авито.</p>
+      <p><a href="/otzyvy.html">Отзывы клиентов ScoutPC</a> с датами публикации и ссылками на доступные оригиналы.</p>
     </div>
     <nav class="portfolio-guide-links" aria-label="Официальные профили ScoutPC">
       {scoutPcBusiness.sameAs.map((url, index) => <a href={url}>{socialNames[index]}</a>)}

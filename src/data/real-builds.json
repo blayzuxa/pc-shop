@@ -1,5 +1,141 @@
 [
   {
+    "slug": "9800x3d-rtx-5080",
+    "cpu": "Ryzen 7 9800X3D",
+    "gpu": "MSI GeForce RTX 5080 Ventus 3X 16 ГБ",
+    "historical_price_rub": 400000,
+    "publication_date": "2026-12-01",
+    "telegram": "https://t.me/ScoutPC/2268",
+    "components": {
+      "motherboard": "Gigabyte B850 Gaming X WiFi 6E",
+      "ram": "XPG Lancer DDR5 32 ГБ (2 × 16 ГБ), 6000 MT/s CL30",
+      "ssd": "Crucial T705 1 ТБ PCIe 5.0",
+      "psu": "1STPlayer NGDP 850 Вт 80+ Gold",
+      "cooling": "Geometric Future Eskimo Pro 42B",
+      "case": "Geometric Future Model 5 Yellow"
+    },
+    "target_resolution": null,
+    "destination_city": null,
+    "superposition": {
+      "preset": "4K Optimized",
+      "score": 27301,
+      "fps_min_avg_max": [
+        164.78,
+        204.2,
+        251.04
+      ],
+      "max_gpu_c": 68,
+      "version": "1.1",
+      "resolution": "3840 × 2160",
+      "api": "DirectX",
+      "max_gpu_utilization_percent": 97
+    },
+    "occt": [
+      {
+        "test": "GPU 3D Adaptive",
+        "minutes": 30,
+        "errors": 0,
+        "status": "Тест завершён"
+      }
+    ],
+    "max_cpu_sensor_c": null,
+    "cpu_sensor": null,
+    "furmark": {
+      "minutes_at_capture_approx": 21.4,
+      "capture_clock": "21:24",
+      "gpu_c_at_capture": 71,
+      "hotspot_c_at_capture": null,
+      "vram_c_at_capture": 64,
+      "gpu_utilization_at_capture_percent": 100,
+      "power_w_at_capture": 360,
+      "power_type": "board",
+      "api": "GL",
+      "resolution": "1920 × 1061",
+      "antialiasing": false,
+      "avg_fps_at_capture": 381
+    },
+    "cyberpunk_2077": {
+      "instant_fps": 153,
+      "cpu_c": null,
+      "gpu_c": 63
+    },
+    "cyberpunk_settings_confirmed": false,
+    "images": {
+      "cover": {
+        "src": "/images/builds/9800x3d-rtx-5080-cover.webp",
+        "width": 960,
+        "height": 720,
+        "alt": "Сборка ScoutPC с Ryzen 7 9800X3D и RTX 5080 в чёрно-жёлтом корпусе Geometric Future Model 5"
+      },
+      "detail": {
+        "src": "/images/builds/9800x3d-rtx-5080-detail.webp",
+        "width": 880,
+        "height": 660,
+        "alt": "Видеокарта MSI GeForce RTX 5080 и блок жидкостного охлаждения Geometric Future Eskimo Pro 42B"
+      },
+      "detailSmall": {
+        "src": "/images/builds/9800x3d-rtx-5080-detail-480.webp",
+        "width": 480,
+        "height": 360,
+        "alt": "Видеокарта MSI GeForce RTX 5080 и блок жидкостного охлаждения Geometric Future Eskimo Pro 42B"
+      },
+      "benchmark": {
+        "src": "/images/builds/9800x3d-rtx-5080-benchmark.webp",
+        "width": 1210,
+        "height": 769,
+        "alt": "Окно результатов Unigine Superposition 4K Optimized: 27 301 балл"
+      },
+      "benchmarkSmall": {
+        "src": "/images/builds/9800x3d-rtx-5080-benchmark-680.webp",
+        "width": 680,
+        "height": 432,
+        "alt": "Окно результатов Unigine Superposition 4K Optimized: 27 301 балл"
+      },
+      "occt": {
+        "src": "/images/builds/9800x3d-rtx-5080-occt.webp",
+        "width": 650,
+        "height": 470,
+        "alt": "OCCT: завершённый 30-минутный тест GPU 3D Adaptive без ошибок"
+      },
+      "occtSmall": {
+        "src": "/images/builds/9800x3d-rtx-5080-occt-480.webp",
+        "width": 480,
+        "height": 347,
+        "alt": "OCCT: завершённый 30-минутный тест GPU 3D Adaptive без ошибок"
+      },
+      "furmark": {
+        "src": "/images/builds/9800x3d-rtx-5080-furmark.webp",
+        "width": 930,
+        "height": 532,
+        "alt": "FurMark GL: оверлей с показаниями видеокарты на отметке 21:24"
+      },
+      "furmarkSmall": {
+        "src": "/images/builds/9800x3d-rtx-5080-furmark-520.webp",
+        "width": 520,
+        "height": 298,
+        "alt": "FurMark GL: оверлей с показаниями видеокарты на отметке 21:24"
+      },
+      "cyberpunk": {
+        "src": "/images/builds/9800x3d-rtx-5080-cyberpunk.webp",
+        "width": 1080,
+        "height": 615,
+        "alt": "Кадр Cyberpunk 2077 с оверлеем текущей частоты кадров и температуры видеокарты"
+      },
+      "cyberpunkSmall": {
+        "src": "/images/builds/9800x3d-rtx-5080-cyberpunk-640.webp",
+        "width": 640,
+        "height": 365,
+        "alt": "Кадр Cyberpunk 2077 с оверлеем текущей частоты кадров и температуры видеокарты"
+      },
+      "small": {
+        "src": "/images/builds/9800x3d-rtx-5080-cover-480.webp",
+        "width": 480,
+        "height": 360,
+        "alt": "Сборка ScoutPC с Ryzen 7 9800X3D и RTX 5080 в чёрно-жёлтом корпусе Geometric Future Model 5"
+      }
+    }
+  },
+  {
     "slug": "9700x-rtx-5070",
     "cpu": "Ryzen 7 9700X",
     "gpu": "ASUS Dual RTX 5070 12 ГБ",

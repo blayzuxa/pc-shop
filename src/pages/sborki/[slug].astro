@@ -16,7 +16,7 @@ const { build } = Astro.props;
 const { components, images, superposition, occt, furmark, memtest86 } = build;
 const cyberpunk = build.cyberpunk_2077;
 const name = buildName(build);
-const resolution = build.target_resolution.split(' (')[0];
+const resolution = build.target_resolution?.split(' (')[0];
 const resolutionLabel = build.slug === '9800x3d-rtx-5070-ti' ? 'Целевое разрешение' : 'Рекомендация по разрешению';
 const specs = [
   ['Процессор', build.cpu],
@@ -46,7 +46,7 @@ const related = realBuilds.filter(other => other.slug !== build.slug && other.su
       <p class="product-kicker">Сборка на заказ · Краснодар</p>
       <h1>{build.cpu}{' '}<span class="portfolio-hero-gpu">{build.gpu}</span></h1>
       <p class="product-lead">Выполненный заказ в корпусе {components.case}.</p>
-      <p class="portfolio-resolution">{resolutionLabel} — {resolution}.</p>
+      {resolution && <p class="portfolio-resolution">{resolutionLabel} — {resolution}.</p>}
       <ArchivePrice {build} />
       {build.destination_city && <p class="portfolio-muted">Город назначения по публикации — {build.destination_city}.</p>}
       <div class="product-actions">
@@ -54,7 +54,7 @@ const related = realBuilds.filter(other => other.slug !== build.slug && other.su
       </div>
       <p class="portfolio-source"><a href={build.telegram}>Оригинал в Telegram</a></p>
     </div>
-    <div class="product-hero-image">
+    <div class:list={['product-hero-image', images.cover.width > images.cover.height && 'portfolio-hero-landscape']}>
       <PortfolioImage image={images.cover} small={images.small} sizes="(max-width: 520px) calc(100vw - 36px), 430px" priority />
     </div>
   </section>
@@ -66,7 +66,7 @@ const related = realBuilds.filter(other => other.slug !== build.slug && other.su
         {specs.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
       </dl>
       <figure>
-        <PortfolioImage image={images.detail} />
+        <PortfolioImage image={images.detail} small={images.detailSmall} sizes="(max-width: 720px) calc(100vw - 36px), 540px" />
         <figcaption>{images.detail.alt}</figcaption>
       </figure>
     </div>
@@ -75,10 +75,13 @@ const related = realBuilds.filter(other => other.slug !== build.slug && other.su
   <section class="product-section" id="testy">
     <div class="product-heading"><h2>Тесты этой сборки</h2><span>Показатели Unigine Superposition относятся к синтетическому прогону {superposition.preset}.</span></div>
     <BenchmarkTable preset={superposition.preset} builds={[build]} />
+    {superposition.version && (
+      <p>Unigine Superposition {superposition.version} · {superposition.resolution} · {superposition.api} · максимальная загрузка GPU {superposition.max_gpu_utilization_percent}%.</p>
+    )}
     <div class="portfolio-proof">
       <figure>
         <a href={images.benchmark.src} aria-label="Открыть крупное фото результата Superposition">
-          <PortfolioImage image={images.benchmark} />
+          <PortfolioImage image={images.benchmark} small={images.benchmarkSmall} sizes="(max-width: 720px) calc(100vw - 36px), 540px" />
         </a>
         <figcaption>Фото результата Superposition · {superposition.preset}</figcaption>
       </figure>
@@ -87,17 +90,34 @@ const related = realBuilds.filter(other => other.slug !== build.slug && other.su
           <section>
             <h3>OCCT</h3>
             <ul>
-              {occt.map(test => <li>{test.test} · {test.minutes} мин · {test.errors} ошибок</li>)}
+              {occt.map(test => <li>{test.test} · {test.minutes} мин · {test.errors} ошибок{'status' in test && ` · ${test.status}`}</li>)}
             </ul>
             {build.max_cpu_sensor_c !== null && <p>Максимум по датчику {build.cpu_sensor} — {formatNumber(build.max_cpu_sensor_c)} °C.</p>}
+            {images.occt && (
+              <figure class="portfolio-extra-proof">
+                <a href={images.occt.src} aria-label="Открыть крупное фото результата OCCT">
+                  <PortfolioImage image={images.occt} small={images.occtSmall} sizes="(max-width: 720px) calc(100vw - 68px), 500px" />
+                </a>
+              </figure>
+            )}
           </section>
         )}
         {furmark && (
           <section>
-            <h3>FurMark</h3>
-            <p>На отметке около {formatNumber(furmark.minutes_at_capture_approx)} мин температура GPU составила {formatNumber(furmark.gpu_c_at_capture)} °C.</p>
+            <h3>FurMark{furmark.api && ` (${furmark.api})`}</h3>
+            <p>На отметке {furmark.capture_clock ?? `около ${formatNumber(furmark.minutes_at_capture_approx)} мин`} температура GPU составила {formatNumber(furmark.gpu_c_at_capture)} °C.</p>
             {furmark.hotspot_c_at_capture !== null && <p>GPU Hot Spot — {formatNumber(furmark.hotspot_c_at_capture)} °C.</p>}
             <p>{powerLabel} — {formatNumber(furmark.power_w_at_capture)} Вт.</p>
+            {furmark.resolution && (
+              <p>На снимке: температура VRAM {furmark.vram_c_at_capture} °C, загрузка GPU {furmark.gpu_utilization_at_capture_percent}%, {furmark.resolution}, сглаживание {furmark.antialiasing ? 'включено' : 'выключено'}. Оверлей показывает {furmark.avg_fps_at_capture} средних FPS синтетической нагрузки.</p>
+            )}
+            {images.furmark && (
+              <figure class="portfolio-extra-proof">
+                <a href={images.furmark.src} aria-label="Открыть крупное фото показаний FurMark">
+                  <PortfolioImage image={images.furmark} small={images.furmarkSmall} sizes="(max-width: 720px) calc(100vw - 68px), 500px" />
+                </a>
+              </figure>
+            )}
           </section>
         )}
         {memtest86 && (
@@ -116,12 +136,12 @@ const related = realBuilds.filter(other => other.slug !== build.slug && other.su
         {cyberpunk && (
           <section>
             <h3>Cyberpunk 2077</h3>
-            <p>На кадре игры — {cyberpunk.instant_fps} FPS в момент съёмки, CPU {cyberpunk.cpu_c} °C, GPU {cyberpunk.gpu_c} °C.</p>
+            <p>На кадре игры — {cyberpunk.instant_fps} FPS в момент съёмки, {cyberpunk.cpu_c !== null && `CPU ${cyberpunk.cpu_c} °C, `}GPU {cyberpunk.gpu_c} °C.</p>
             <p>Разрешение, пресет, трассировка лучей, масштабирование и генерация кадров неизвестны. По одному кадру среднюю частоту кадров определить нельзя.</p>
             {images.cyberpunk && (
               <figure class="portfolio-extra-proof">
                 <a href={images.cyberpunk.src} aria-label="Открыть крупный кадр Cyberpunk 2077">
-                  <PortfolioImage image={images.cyberpunk} />
+                  <PortfolioImage image={images.cyberpunk} small={images.cyberpunkSmall} sizes="(max-width: 720px) calc(100vw - 68px), 500px" />
                 </a>
               </figure>
             )}
@@ -142,3 +162,7 @@ const related = realBuilds.filter(other => other.slug !== build.slug && other.su
     <GameLinks build={build.slug} />
   </section>
 </PortfolioLayout>
+
+<style>
+  .portfolio-hero-landscape :global(img) { aspect-ratio: 4 / 3; }
+</style>

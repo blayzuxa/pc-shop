@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://scoutpc.ru/</loc>
-        <lastmod>2026-11-29</lastmod>
+        <lastmod>2026-12-02</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
@@ -56,7 +56,7 @@
     </url>
     <url>
         <loc>https://scoutpc.ru/sborki.html</loc>
-        <lastmod>2026-11-29</lastmod>
+        <lastmod>2026-12-02</lastmod>
     </url>
     <url>
         <loc>https://scoutpc.ru/sborki/9700x-rtx-5070.html</loc>
@@ -84,11 +84,11 @@
     </url>
     <url>
         <loc>https://scoutpc.ru/kompyutery-dlya-igr/rust.html</loc>
-        <lastmod>2026-11-29</lastmod>
+        <lastmod>2026-12-02</lastmod>
     </url>
     <url>
         <loc>https://scoutpc.ru/kompyutery-dlya-igr/cs2.html</loc>
-        <lastmod>2026-11-29</lastmod>
+        <lastmod>2026-12-02</lastmod>
     </url>
     <url>
         <loc>https://scoutpc.ru/kompyutery-dlya-igr/gta-5-rp.html</loc>
@@ -96,7 +96,7 @@
     </url>
     <url>
         <loc>https://scoutpc.ru/kompyutery-dlya-igr/cyberpunk-2077.html</loc>
-        <lastmod>2026-11-29</lastmod>
+        <lastmod>2026-12-02</lastmod>
     </url>
     <url>
         <loc>https://scoutpc.ru/igrovoy-pk-do-100000.html</loc>
@@ -117,5 +117,13 @@
     <url>
         <loc>https://scoutpc.ru/o-kompanii.html</loc>
         <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
+        <loc>https://scoutpc.ru/sborki/9800x3d-rtx-5080.html</loc>
+        <lastmod>2026-12-02</lastmod>
+    </url>
+    <url>
+        <loc>https://scoutpc.ru/otzyvy.html</loc>
+        <lastmod>2026-12-02</lastmod>
     </url>
 </urlset>
