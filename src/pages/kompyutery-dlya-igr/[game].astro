@@ -22,6 +22,7 @@ const builds = guide.buildSlugs.map(slug => {
 const cover = builds[0];
 const name = `Игровой ПК для ${guide.name}`;
 const hasGameFrames = guide.slug === 'cyberpunk-2077';
+const hasPremiumBuild = builds.some(build => build.slug === '9800x3d-rtx-5080');
 ---
 <PortfolioLayout
   title={`${name} в Краснодаре | ScoutPC`}
@@ -66,6 +67,7 @@ const hasGameFrames = guide.slug === 'cyberpunk-2077';
         ? <span>В карточках приведены показания FPS с кадров игры в момент съёмки. Поскольку настройки и разрешение неизвестны, эти значения не подходят для сравнения сборок.</span>
         : <span>Это примеры конфигураций для подбора. Подтверждённых замеров в {guide.name} для этих компьютеров у нас пока нет. В карточках указаны результаты синтетических тестов.</span>}
     </div>
+    {hasPremiumBuild && <p>Ryzen 7 9800X3D и RTX 5080 — премиальный пример выполненного заказа. Для подбора учитывайте свои игры, монитор и настройки.</p>}
     <div class="portfolio-grid">
       {builds.map(build => <BuildCard build={build} />)}
     </div>

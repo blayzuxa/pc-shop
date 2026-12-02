@@ -1,0 +1,68 @@
+---
+import PortfolioImage from './portfolio/PortfolioImage.astro';
+import { formatDate } from '../lib/portfolio';
+import type { Review } from '../lib/reviews';
+
+interface Props {
+  review: Review;
+  archive?: boolean;
+}
+const { review, archive = false } = Astro.props;
+const photos = archive ? review.photos : review.photos.slice(0, 1);
+const sourceUrl = review.originalUrl ?? review.copyUrl ?? review.profileUrl;
+const sourceLabel = review.originalUrl ? 'Оригинал отзыва'
+  : review.copyUrl ? 'Скриншот в Telegram' : 'Профиль на площадке';
+---
+<article class:list={['glass-card', 'review-card', archive ? 'archive-review' : 'reveal']} data-review-id={review.id}>
+  {photos.length > 0 && (
+    <div class:list={['review-photos', photos.length === 2 && 'two-up']}>
+      {photos.map(({ image, small }) => (
+        <PortfolioImage {image} {small} sizes="(max-width: 720px) calc(85vw - 56px), 320px" />
+      ))}
+    </div>
+  )}
+  <div class="review-source">{review.platform}</div>
+  <div class="review-date">
+    {review.publishedAt
+      ? <time datetime={review.publishedAt}>{formatDate(review.publishedAt.slice(0, 10))}</time>
+      : 'Дата не указана'}
+    {review.sourceNote && <span> · {review.sourceNote}</span>}
+  </div>
+  {review.rating && <div class="review-stars" aria-label={`Оценка ${review.rating} из 5`}>{'★'.repeat(review.rating)}</div>}
+  {review.excerpt && <span class="review-date">Фрагмент отзыва</span>}
+  <blockquote class="review-text" cite={review.originalUrl}>«{review.text}»</blockquote>
+  {sourceUrl && <a class="review-check" href={sourceUrl} target="_blank" rel="noopener noreferrer">{sourceLabel}<span class="review-check-arrow" aria-hidden="true">→</span></a>}
+</article>
+
+<style>
+  .review-date { color: #aeb6ca; font-size: .86rem; }
+  .review-text { margin: 0; overflow-wrap: anywhere; }
+  .archive-review {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 12px;
+    padding: clamp(16px, 3vw, 24px);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 20px;
+    background: rgba(255,255,255,.045);
+  }
+  .archive-review .review-photos {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 6px;
+  }
+  .archive-review .two-up { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .archive-review .review-photos :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+  .archive-review .review-source { color: #00e5ff; font-weight: 700; }
+  .archive-review .review-text { line-height: 1.65; }
+  .archive-review .review-stars { color: #ffb800; }
+  .archive-review .review-check { margin-top: auto; min-height: 44px; display: inline-flex; align-items: center; gap: .5em; }
+</style>

@@ -5,6 +5,8 @@ import content from '../content/index.html?raw';
 import '../styles/index.css';
 import '../styles/model-navigation.css';
 import { enhanceNavigation } from '../lib/navigation';
+import ReviewCard from '../components/ReviewCard.astro';
+import { homeReviews, reviewsPath } from '../lib/reviews';
 
 import { scoutPcBusiness } from '../lib/schema';
 
@@ -13,6 +15,28 @@ const businessJsonLd = `<script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org',
   ...scoutPcBusiness,
 })}</script>`;
-const pageContent = enhanceNavigation(content);
+const [beforeReviews, afterReviews] = enhanceNavigation(content).split('<!-- scoutpc:latest-reviews -->');
 ---
-<BaseLayout {...page} page="index" fontPreloads={["manrope-cyrillic", "inter-cyrillic"]} headHtml={`<link rel="stylesheet" href="/styles/builder-budget-v2.css">${businessJsonLd}`}><Fragment set:html={pageContent} /></BaseLayout>
+<BaseLayout {...page} page="index" fontPreloads={["manrope-cyrillic", "inter-cyrillic"]} headHtml={`<link rel="stylesheet" href="/styles/builder-budget-v2.css">${businessJsonLd}`}>
+  <Fragment set:html={beforeReviews} />
+  <section class="section" id="reviews">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Репутация</div>
+        <h2 class="section-title">ОТЗЫВЫ <span class="accent">КЛИЕНТОВ</span></h2>
+        <div class="reviews-counter">Рейтинг на Авито <span>5.0 ★</span> | <span>250+ отзывов</span></div>
+      </div>
+      <div class="reviews-slider-wrapper">
+        <button class="slider-arrow prev" id="reviewsPrev" type="button" aria-label="Предыдущий отзыв">❮</button>
+        <button class="slider-arrow next" id="reviewsNext" type="button" aria-label="Следующий отзыв">❯</button>
+        <div class="reviews-grid" id="reviewsGrid">
+          {homeReviews.map(review => <ReviewCard {review} />)}
+        </div>
+      </div>
+      <div class="reviews-cta-wrapper reveal">
+        <a class="btn btn-outline" href={reviewsPath}>Все отзывы ScoutPC</a>
+      </div>
+    </div>
+  </section>
+  <Fragment set:html={afterReviews} />
+</BaseLayout>

@@ -31,6 +31,32 @@ for (const file of ['dist/robots.txt','dist/sitemap.xml']) {
   try { await access(file); } catch { errors.push(`${file}: missing`); }
 }
 
+const reviews = JSON.parse(await readFile('src/data/reviews.json', 'utf8'));
+const originals = reviews.flatMap(review => review.originalUrl ? [review.originalUrl] : []);
+const texts = reviews.map(review => review.text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''));
+if (new Set(reviews.map(review => review.id)).size !== reviews.length ||
+    new Set(texts).size !== reviews.length || new Set(originals).size !== originals.length) {
+  errors.push('Review data contains duplicate IDs, texts or originals');
+}
+if (reviews.some(review => review.publishedAt && !Number.isFinite(Date.parse(review.publishedAt)))) {
+  errors.push('Review data contains an invalid publication date');
+}
+
+const byDate = date => date === null ? -Infinity : Date.parse(date);
+const sortedReviews = [...reviews].sort((a, b) => byDate(b.publishedAt) - byDate(a.publishedAt));
+const confirmedReviews = sortedReviews.filter(review => review.publishedAt && review.originalUrl);
+for (const [file, expected] of [
+  ['index.html', confirmedReviews.slice(0, 10)],
+  ['otzyvy.html', sortedReviews],
+]) {
+  const html = await readFile(path.join('dist', file), 'utf8');
+  const cards = [...html.matchAll(/<article\b[^>]*data-review-id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
+  if (cards.length !== expected.length || cards.some(([, id, markup], i) =>
+    id !== expected[i].id ||
+    (markup.match(/<time\b[^>]*datetime="([^"]+)"/)?.[1] ?? null) !== expected[i].publishedAt
+  )) errors.push(`${file}: review dates, order or selection differ from the data`);
+}
+
 async function walk(dir) {
   const out=[];
   for (const name of await readdir(dir)) {

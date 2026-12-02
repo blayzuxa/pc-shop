@@ -1,0 +1,29 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import { homeCrumb, portfolioPath, realBuilds } from '../lib/portfolio';
+import { reviews, reviewsPath } from '../lib/reviews';
+---
+<PortfolioLayout
+  title="Отзывы о сборке компьютеров ScoutPC в Краснодаре"
+  description="Отзывы клиентов ScoutPC о сборке компьютеров на заказ, доставке и работе мастерской в Краснодаре. Даты и ссылки на доступные оригиналы."
+  crumbs={[homeCrumb, { name: 'Отзывы клиентов', path: reviewsPath }]}
+  image={realBuilds[0].images.cover}
+  type="CollectionPage"
+>
+  <section class="product-hero portfolio-hero-text">
+    <div>
+      <h1>Отзывы клиентов <span>ScoutPC</span></h1>
+      <p class="product-lead">Сначала свежие отзывы. Публикации без установленной даты собраны в конце.</p>
+      <div class="product-actions">
+        <a class="product-primary" href={portfolioPath}>Посмотреть выполненные сборки</a>
+        <a href="https://www.avito.ru/brands/i206808792">Профиль ScoutPC на Авито</a>
+      </div>
+    </div>
+  </section>
+  <section class="product-section" aria-label="Архив отзывов">
+    <div class="portfolio-grid">
+      {reviews.map(review => <ReviewCard {review} archive />)}
+    </div>
+  </section>
+</PortfolioLayout>
