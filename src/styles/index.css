@@ -2113,6 +2113,9 @@
             }
         }
         @media (max-width: 768px) {
+            #reviews {
+                scroll-margin-top: 84px;
+            }
             #reviews .section-header {
                 margin-bottom: 20px;
             }

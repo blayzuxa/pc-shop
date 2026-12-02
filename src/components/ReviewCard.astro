@@ -9,8 +9,8 @@ interface Props {
 }
 const { review, archive = false } = Astro.props;
 const [cover] = review.photos;
-const remaining = review.photos.length - 1;
 const gallery = review.photos.map(({ image }) => image);
+const hasGallery = gallery.length > 1;
 const sourceUrl = review.originalUrl ?? review.copyUrl ?? review.profileUrl;
 const sourceLabel = review.originalUrl ? 'Оригинал отзыва'
   : review.copyUrl ? 'Скриншот в Telegram' : 'Профиль на площадке';
@@ -20,11 +20,11 @@ const quoteId = `review-quote-${review.id}`;
   {cover && (
     <a class="review-photo" href={cover.image.src} target="_blank" rel="noopener"
       data-review-photo={JSON.stringify(gallery)}
-      aria-label={remaining > 0 ? `Открыть галерею, фото: ${gallery.length}` : `Увеличить фото: ${cover.image.alt}`}>
+      aria-label={hasGallery ? `Все ${gallery.length} фото, открыть галерею` : `Увеличить фото: ${cover.image.alt}`}>
       <PortfolioImage image={cover.image} small={cover.small} sizes={archive
         ? '(max-width: 540px) calc(100vw - 68px), (max-width: 900px) calc(50vw - 56px), (max-width: 1260px) calc(33vw - 44px), 356px'
         : '(max-width: 768px) calc(85vw - 30px), 310px'} />
-      <span class="review-photo-badge" aria-hidden="true">{remaining > 0 ? `Фото +${remaining}` : 'Увеличить'}</span>
+      <span class="review-photo-badge" aria-hidden="true">{hasGallery ? `Все ${gallery.length} фото` : 'Увеличить'}</span>
     </a>
   )}
   <div class="review-body">
