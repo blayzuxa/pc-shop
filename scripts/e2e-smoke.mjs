@@ -1,15 +1,13 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import { checkBuybackForm, checkOrderBuilders } from './e2e-order-builder.mjs';
 
-const base = 'http://127.0.0.1:4173';
-const routes = [
-  '/', '/scout-start.html', '/scout-gamer.html', '/scout-pro.html',
-  '/scout-elite.html', '/sborka-pk-krasnodar.html',
-  '/igrovye-kompyutery-krasnodar.html',
-  '/apgreyd-i-obsluzhivanie-pk-krasnodar.html',
-  '/vykup-videokart-i-komplektuyushchih-krasnodar.html',
-  '/privacy-policy.html', '/pdn-consent.html'
-];
+const base = process.env.SCOUTPC_TEST_BASE ?? 'http://127.0.0.1:4173';
+const sitemap = await (await fetch(base + '/sitemap.xml')).text();
+const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
+assert.ok(routes.length > 0 && routes.includes('/sborka-pk-krasnodar.html'));
+const anchors = new Map();
+const orderTargets = new Set();
 const browser = await chromium.launch({ headless: true });
 try {
   // Smoke-check all commercial routes on desktop and on a narrow smartphone.
@@ -19,22 +17,39 @@ try {
     ['small-mobile', { width: 320, height: 700 }],
   ]) {
     const context = await browser.newContext({ viewport, locale: 'ru-RU' });
+    await context.addInitScript(() => localStorage.setItem('scoutpc_analytics_consent_v1', 'declined'));
     await context.route('**/mc.yandex.ru/**', route =>
       route.fulfill({ body: '', contentType: 'application/javascript' }));
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     for (const path of routes) {
-      const response = await page.goto(base + path, { waitUntil: 'domcontentloaded' });
+      const response = await page.goto(base + path, { waitUntil: 'load' });
       assert.equal(response?.status(), 200, device + ' ' + path + ': HTTP not 200');
       assert.ok((await page.title()).includes('ScoutPC'), device + ' ' + path + ': title missing');
+      if (device === 'desktop') {
+        const { targetIds, links } = await page.evaluate(() => ({
+          targetIds: Array.from(document.querySelectorAll('#build, #estimate'), el => el.id),
+          links: Array.from(document.querySelectorAll('a[href]'), el => ({
+            origin: el.origin, path: el.pathname, hash: el.hash,
+          })),
+        }));
+        anchors.set(path, new Set(targetIds));
+        for (const link of links) {
+          if (link.origin === new URL(base).origin && ['#build', '#estimate'].includes(link.hash)) {
+            orderTargets.add(link.path + link.hash);
+          }
+        }
+      }
       if (device !== 'desktop' && await page.locator('#hamburger').count()) {
         await page.locator('#hamburger').click();
         // visibility transitions for 0.4s: wait for the rendered state, not the click tick.
         await page.waitForFunction(() => {
           const menu = document.getElementById('mobileMenuOverlay');
           return menu?.classList.contains('active') && getComputedStyle(menu).visibility === 'visible';
-        }, null, { timeout: 3000 });
+        }, null, { timeout: 3000 }).catch(error => {
+          throw new Error(`${device} ${path}: mobile menu did not open`, { cause: error });
+        });
         assert.equal(await page.locator('#hamburger').getAttribute('aria-expanded'), 'true');
         await page.locator('#mobileMenuClose').click();
         assert.equal(await page.locator('#hamburger').getAttribute('aria-expanded'), 'false');
@@ -83,39 +98,16 @@ try {
   console.log('PASS catalog, warranty, median FPS, accessible carousel');
   await context.close();
 
-  // Consent-gated conversion tracking: no completion goal just for seeing the summary.
-  const flowContext = await browser.newContext({ viewport: { width: 1366, height: 900 } });
-  await flowContext.addInitScript(() => {
-    window.__qaGoals = [];
-    window.ym = (...a) => window.__qaGoals.push(a);
-    window.open = url => { window.__qaOpened = url; return null; };
-  });
-  await flowContext.route('**/mc.yandex.ru/**', route =>
-    route.fulfill({ body: '', contentType: 'application/javascript' }));
-  const flow = await flowContext.newPage();
-  await flow.goto(base + '/', { waitUntil: 'domcontentloaded' });
-  await flow.locator('#privacyAccept').click();
-  await flow.locator('.choice-grid[data-group="platform"] .choice-btn').first().click();
-  await flow.locator('#builderNext').click();
-  await flow.locator('#builderBudgetAmount').fill('100000');
-  await flow.locator('#builderBudgetAmount').blur();
-  await flow.locator('#builderNext').click();
-  await flow.locator('.choice-grid[data-group="goal"] .choice-btn').first().click();
-  await flow.locator('#builderNext').click();
-  await flow.locator('#builderNext').click();
-  assert.ok((await flow.locator('#builderSummary').innerText()).includes('100 000'));
-  const goals = () => flow.evaluate(() =>
-    window.__qaGoals.filter(a => a[1] === 'reachGoal').map(a => a[2]));
-  assert.equal((await goals()).filter(g => g === 'builder_complete').length, 0,
-    'Builder completion incorrectly fires on preview');
-  await flow.locator('#builderNext').click();
-  assert.equal((await goals()).filter(g => g === 'builder_complete').length, 1);
-  assert.equal((await goals()).filter(g => g === 'contact_telegram').length, 1);
-  const opened = await flow.evaluate(() => window.__qaOpened);
-  assert.ok(opened.startsWith('https://t.me/Scout_PC?text='));
-  assert.ok(decodeURIComponent(opened).includes('100 000'));
-  console.log('PASS builder flow and analytics');
-  await flowContext.close();
+  assert.deepEqual([...orderTargets].sort(), [
+    '/#build', '/sborka-pk-krasnodar.html#build', '/vykup-videokart-i-komplektuyushchih-krasnodar.html#estimate',
+  ]);
+  for (const target of orderTargets) {
+    const { pathname, hash } = new URL(target, base);
+    assert.ok(anchors.get(pathname)?.has(hash.slice(1)), target);
+  }
+  console.log('PASS order links across sitemap', routes.length);
+  await checkOrderBuilders(browser, base);
+  await checkBuybackForm(browser, base);
 
   // Model CTA must carry actual series, not silently open a generic chat.
   const model = await browser.newPage();
