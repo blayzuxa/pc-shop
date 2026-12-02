@@ -5,7 +5,22 @@
     "text": "Хороший ПК.Всё работает.Очень вам благодарен",
     "platform": "Telegram",
     "originalUrl": "https://t.me/ScoutPC/2049",
-    "photos": []
+    "photos": [
+      {
+        "image": {
+          "src": "/images/reviews/telegram-2049.webp",
+          "width": 600,
+          "height": 661,
+          "alt": "Чёрный компьютер с разноцветной подсветкой"
+        },
+        "small": {
+          "src": "/images/reviews/telegram-2049-480.webp",
+          "width": 480,
+          "height": 529,
+          "alt": "Чёрный компьютер с разноцветной подсветкой"
+        }
+      }
+    ]
   },
   {
     "id": "telegram-2134",
@@ -13,7 +28,22 @@
     "text": "лучший сборщик,сделал все на высшем уровне,комп настроен,летает! рекомендую всем ScoutPC ❤️‍🔥",
     "platform": "Telegram",
     "originalUrl": "https://t.me/ScoutPC/2134",
-    "photos": []
+    "photos": [
+      {
+        "image": {
+          "src": "/images/reviews/telegram-2134.webp",
+          "width": 800,
+          "height": 600,
+          "alt": "Рабочее место с широким монитором, микрофоном и ПК с подсветкой"
+        },
+        "small": {
+          "src": "/images/reviews/telegram-2134-480.webp",
+          "width": 480,
+          "height": 360,
+          "alt": "Рабочее место с широким монитором, микрофоном и ПК с подсветкой"
+        }
+      }
+    ]
   },
   {
     "id": "telegram-2136",
@@ -21,7 +51,78 @@
     "text": "С самого начала диалога Игорь втянулся в мою историю, сразу же еще в разговоре накидал план сборки. Всё было выполнено в обещанный срок.",
     "platform": "Telegram",
     "originalUrl": "https://t.me/ScoutPC/2136",
-    "photos": [],
+    "photos": [
+      {
+        "image": {
+          "src": "/images/reviews/telegram-2136.webp",
+          "width": 600,
+          "height": 800,
+          "alt": "Белый ПК с бирюзовой подсветкой, вид сбоку"
+        },
+        "small": {
+          "src": "/images/reviews/telegram-2136-480.webp",
+          "width": 480,
+          "height": 640,
+          "alt": "Белый ПК с бирюзовой подсветкой, вид сбоку"
+        }
+      },
+      {
+        "image": {
+          "src": "/images/reviews/telegram-2137.webp",
+          "width": 600,
+          "height": 800,
+          "alt": "Белый ПК с бирюзовой подсветкой, вид спереди"
+        },
+        "small": {
+          "src": "/images/reviews/telegram-2137-480.webp",
+          "width": 480,
+          "height": 640,
+          "alt": "Белый ПК с бирюзовой подсветкой, вид спереди"
+        }
+      },
+      {
+        "image": {
+          "src": "/images/reviews/telegram-2138.webp",
+          "width": 600,
+          "height": 800,
+          "alt": "Охлаждение и видеокарта белого ПК крупным планом"
+        },
+        "small": {
+          "src": "/images/reviews/telegram-2138-480.webp",
+          "width": 480,
+          "height": 640,
+          "alt": "Охлаждение и видеокарта белого ПК крупным планом"
+        }
+      },
+      {
+        "image": {
+          "src": "/images/reviews/telegram-2139.webp",
+          "width": 600,
+          "height": 800,
+          "alt": "Белый ПК с подсветкой рядом со столом"
+        },
+        "small": {
+          "src": "/images/reviews/telegram-2139-480.webp",
+          "width": 480,
+          "height": 640,
+          "alt": "Белый ПК с подсветкой рядом со столом"
+        }
+      },
+      {
+        "image": {
+          "src": "/images/reviews/telegram-2140.webp",
+          "width": 800,
+          "height": 600,
+          "alt": "Рабочее место с двумя мониторами из отзыва о белом ПК"
+        },
+        "small": {
+          "src": "/images/reviews/telegram-2140-480.webp",
+          "width": 480,
+          "height": 360,
+          "alt": "Рабочее место с двумя мониторами из отзыва о белом ПК"
+        }
+      }
+    ],
     "excerpt": true
   },
   {
@@ -114,7 +215,22 @@
     "text": "Первый запуск, полет нормальный)",
     "platform": "Telegram",
     "originalUrl": "https://t.me/ScoutPC/1850",
-    "photos": []
+    "photos": [
+      {
+        "image": {
+          "src": "/images/reviews/telegram-1849.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Рабочее место с белым ПК и подсветкой после первого запуска"
+        },
+        "small": {
+          "src": "/images/reviews/telegram-1849-480.webp",
+          "width": 480,
+          "height": 360,
+          "alt": "Рабочее место с белым ПК и подсветкой после первого запуска"
+        }
+      }
+    ]
   },
   {
     "id": "telegram-1852",
@@ -145,7 +261,22 @@
     "text": "Отличный ПК, доехал без проблем и поломок. Работает идеально, очень мощный и красивый.",
     "platform": "Telegram",
     "originalUrl": "https://t.me/ScoutPC/1873",
-    "photos": [],
+    "photos": [
+      {
+        "image": {
+          "src": "/images/reviews/telegram-1873.webp",
+          "width": 960,
+          "height": 540,
+          "alt": "Рабочее место с игровым экраном и ПК под столом"
+        },
+        "small": {
+          "src": "/images/reviews/telegram-1873-480.webp",
+          "width": 480,
+          "height": 270,
+          "alt": "Рабочее место с игровым экраном и ПК под столом"
+        }
+      }
+    ],
     "excerpt": true
   },
   {
@@ -154,7 +285,22 @@
     "text": "все отлично, лучше чем думал за свою цену. Спасибо",
     "platform": "Telegram",
     "originalUrl": "https://t.me/ScoutPC/1875",
-    "photos": []
+    "photos": [
+      {
+        "image": {
+          "src": "/images/reviews/telegram-1875.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Рабочее место с игровым экраном и чёрным ПК"
+        },
+        "small": {
+          "src": "/images/reviews/telegram-1875-480.webp",
+          "width": 480,
+          "height": 360,
+          "alt": "Рабочее место с игровым экраном и чёрным ПК"
+        }
+      }
+    ]
   },
   {
     "id": "telegram-1894",

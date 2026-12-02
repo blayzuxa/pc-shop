@@ -1,6 +1,7 @@
 ---
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
 import ReviewCard from '../components/ReviewCard.astro';
+import ReviewPhotoViewer from '../components/ReviewPhotoViewer.astro';
 import { homeCrumb, portfolioPath, realBuilds } from '../lib/portfolio';
 import { reviews, reviewsPath } from '../lib/reviews';
 ---
@@ -22,8 +23,13 @@ import { reviews, reviewsPath } from '../lib/reviews';
     </div>
   </section>
   <section class="product-section" aria-label="Архив отзывов">
-    <div class="portfolio-grid">
+    <div class="portfolio-grid archive-reviews">
       {reviews.map(review => <ReviewCard {review} archive />)}
     </div>
   </section>
+  <ReviewPhotoViewer />
 </PortfolioLayout>
+
+<style>
+  .archive-reviews { align-items: start; }
+</style>
