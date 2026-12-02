@@ -8,11 +8,14 @@ import { enhanceNavigation } from '../lib/navigation';
 import OrderBuilder from '../components/OrderBuilder.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import ReviewPhotoViewer from '../components/ReviewPhotoViewer.astro';
-import { homeReviews, reviewsPath } from '../lib/reviews';
+import { homeReviews, reviews, reviewsPath } from '../lib/reviews';
 
 import { scoutPcBusiness } from '../lib/schema';
 
 const page = data.index;
+const reviewCount = reviews.length;
+const reviewForms = { one: 'отзыв', few: 'отзыва', many: 'отзывов', other: 'отзыва', zero: 'отзывов', two: 'отзыва' };
+const reviewCountLabel = reviewForms[new Intl.PluralRules('ru').select(reviewCount)];
 const businessJsonLd = `<script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org',
   ...scoutPcBusiness,
@@ -39,7 +42,7 @@ const [beforeReviews, afterReviews] = afterBuilder.split('<!-- scoutpc:latest-re
         </div>
       </div>
       <div class="reviews-cta-wrapper reveal">
-        <a class="btn btn-outline" href={reviewsPath}>Все отзывы ScoutPC</a>
+        <a class="btn btn-primary" href={reviewsPath}>Читать все {reviewCount} {reviewCountLabel}<span aria-hidden="true"> →</span></a>
       </div>
     </div>
   </section>

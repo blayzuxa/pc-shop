@@ -1,27 +1,59 @@
-<dialog class="review-photo-viewer" aria-label="Фотография из отзыва">
+<dialog class="review-photo-viewer" aria-label="Галерея фотографий отзыва">
   <div class="review-photo-frame">
     <button type="button" class="review-photo-close" aria-label="Закрыть фото" autofocus>×</button>
     <img alt="" decoding="async" />
   </div>
+  <div class="review-photo-navigation" hidden>
+    <button type="button" data-previous aria-label="Предыдущее фото">←</button>
+    <span aria-live="polite"></span>
+    <button type="button" data-next aria-label="Следующее фото">→</button>
+  </div>
 </dialog>
 
 <script>
+  import type { PortfolioImage } from '../lib/portfolio';
+
   const viewer = document.querySelector<HTMLDialogElement>('.review-photo-viewer');
   const photo = viewer?.querySelector('img');
-  const close = viewer?.querySelector('button');
-  if (viewer && photo && close && typeof viewer.showModal === 'function') {
+  const close = viewer?.querySelector<HTMLButtonElement>('.review-photo-close');
+  const navigation = viewer?.querySelector<HTMLElement>('.review-photo-navigation');
+  const previous = navigation?.querySelector('button[data-previous]');
+  const next = navigation?.querySelector('button[data-next]');
+  const counter = navigation?.querySelector('[aria-live]');
+  if (viewer && photo && close && navigation && previous && next && counter && typeof viewer.showModal === 'function') {
     let activeLink: HTMLAnchorElement | null = null;
+    let album: PortfolioImage[] = [];
+    let position = 0;
+    const show = (index: number) => {
+      position = (index + album.length) % album.length;
+      const image = album[position];
+      photo.width = image.width;
+      photo.height = image.height;
+      photo.alt = image.alt;
+      photo.src = image.src;
+      counter.textContent = `${position + 1} из ${album.length}`;
+    };
+
     for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-review-photo]')) {
       link.addEventListener('click', event => {
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        album = JSON.parse(link.dataset.reviewPhoto ?? '[]');
+        if (album.length === 0) return;
         event.preventDefault();
         activeLink = link;
-        photo.alt = link.querySelector('img')?.alt ?? '';
-        photo.src = link.href;
+        navigation.hidden = album.length < 2;
+        show(0);
         viewer.showModal();
       });
     }
 
+    previous.addEventListener('click', () => show(position - 1));
+    next.addEventListener('click', () => show(position + 1));
+    viewer.addEventListener('keydown', event => {
+      if (album.length < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      show(position + (event.key === 'ArrowLeft' ? -1 : 1));
+    });
     close.addEventListener('click', () => viewer.close());
     viewer.addEventListener('click', event => {
       if (event.target === viewer) viewer.close();
@@ -42,34 +74,56 @@
     max-height: calc(100dvh - 24px);
     margin: auto;
     padding: 8px;
-    border: 1px solid rgba(255,255,255,.18);
+    border: 1px solid rgba(208,189,255,.28);
     border-radius: 16px;
-    background: #101623;
+    background: #17192b;
+    color: #fff;
   }
   .review-photo-viewer::backdrop { background: rgba(3, 6, 14, .87); }
   .review-photo-frame { position: relative; }
   .review-photo-frame img {
     display: block;
+    width: auto;
+    height: auto;
     max-width: 100%;
     max-height: calc(100dvh - 44px);
     margin: auto;
+    border-radius: 8px;
     object-fit: contain;
   }
-  .review-photo-close {
-    position: absolute;
-    z-index: 1;
-    top: 6px;
-    right: 6px;
+  .review-photo-viewer:has(.review-photo-navigation:not([hidden])) img {
+    max-height: calc(100dvh - 104px);
+  }
+  .review-photo-viewer button {
+    display: grid;
     width: 44px;
     height: 44px;
+    place-items: center;
     padding: 0;
-    border: 1px solid rgba(255,255,255,.36);
+    border: 1px solid rgba(215,195,255,.31);
     border-radius: 50%;
-    background: #101623;
+    background: #222039;
     color: #fff;
-    font: 600 28px/1 system-ui, sans-serif;
+    font: 600 22px/1 system-ui, sans-serif;
     cursor: pointer;
   }
-  .review-photo-close:focus-visible { outline: 2px solid #00e5ff; outline-offset: 2px; }
+  .review-photo-viewer button:hover { background: #342d51; }
+  .review-photo-viewer button:focus-visible { outline: 2px solid #7ff2fc; outline-offset: 2px; }
+  .review-photo-viewer .review-photo-close {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    font-size: 28px;
+  }
+  .review-photo-navigation {
+    display: flex;
+    min-width: 156px;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding-top: 8px;
+    font: 600 .88rem/1.2 system-ui, sans-serif;
+  }
+  .review-photo-navigation[hidden] { display: none; }
   :global(html:has(.review-photo-viewer[open])) { overflow: hidden; }
 </style>

@@ -8,90 +8,188 @@ interface Props {
   archive?: boolean;
 }
 const { review, archive = false } = Astro.props;
-const photos = archive ? review.photos : review.photos.slice(0, 1);
+const [cover] = review.photos;
+const remaining = review.photos.length - 1;
+const gallery = review.photos.map(({ image }) => image);
 const sourceUrl = review.originalUrl ?? review.copyUrl ?? review.profileUrl;
 const sourceLabel = review.originalUrl ? 'Оригинал отзыва'
   : review.copyUrl ? 'Скриншот в Telegram' : 'Профиль на площадке';
+const quoteId = `review-quote-${review.id}`;
 ---
-<article class:list={['glass-card', 'review-card', archive ? 'archive-review' : 'reveal']} data-review-id={review.id}>
-  {photos.length > 0 && (
-    <div class="review-photos">
-      {photos.map(({ image, small }) => (
-        <a class="review-photo" href={image.src} target="_blank" rel="noopener"
-          data-review-photo aria-label={`Увеличить фото: ${image.alt}`}>
-          <PortfolioImage {image} {small} sizes={photos.length > 1
-            ? '(max-width: 540px) 40vw, 170px'
-            : '(max-width: 540px) 80vw, 310px'} />
-          <span class="review-photo-zoom" aria-hidden="true">+</span>
-        </a>
-      ))}
-    </div>
+<article class:list={['review-card', archive ? 'archive-review' : 'reveal']} data-review-id={review.id}>
+  {cover && (
+    <a class="review-photo" href={cover.image.src} target="_blank" rel="noopener"
+      data-review-photo={JSON.stringify(gallery)}
+      aria-label={remaining > 0 ? `Открыть галерею, фото: ${gallery.length}` : `Увеличить фото: ${cover.image.alt}`}>
+      <PortfolioImage image={cover.image} small={cover.small} sizes={archive
+        ? '(max-width: 540px) calc(100vw - 68px), (max-width: 900px) calc(50vw - 56px), (max-width: 1260px) calc(33vw - 44px), 356px'
+        : '(max-width: 768px) calc(85vw - 30px), 310px'} />
+      <span class="review-photo-badge" aria-hidden="true">{remaining > 0 ? `Фото +${remaining}` : 'Увеличить'}</span>
+    </a>
   )}
-  <div class="review-source">{review.platform}</div>
-  <div class="review-date">
-    {review.publishedAt
-      ? <time datetime={review.publishedAt}>{formatDate(review.publishedAt.slice(0, 10))}</time>
-      : 'Дата не указана'}
-    {review.sourceNote && <span> · {review.sourceNote}</span>}
+  <div class="review-body">
+    <div class="review-meta">
+      <span class="review-source">{review.platform}</span>
+      <span class="review-date">
+        {review.publishedAt
+          ? <time datetime={review.publishedAt}>{formatDate(review.publishedAt.slice(0, 10))}</time>
+          : 'Дата не указана'}
+      </span>
+    </div>
+    {review.sourceNote && <span class="review-note">{review.sourceNote}</span>}
+    {review.rating && <div class="review-stars" aria-label={`Оценка ${review.rating} из 5`}>{'★'.repeat(review.rating)}</div>}
+    {review.excerpt && <span class="review-note">Фрагмент отзыва</span>}
+    <blockquote id={quoteId} class="review-text" cite={review.originalUrl}>«{review.text}»</blockquote>
+    <button class="review-expand" type="button" aria-controls={quoteId} aria-expanded="false" hidden>Читать полностью</button>
   </div>
-  {review.rating && <div class="review-stars" aria-label={`Оценка ${review.rating} из 5`}>{'★'.repeat(review.rating)}</div>}
-  {review.excerpt && <span class="review-date">Фрагмент отзыва</span>}
-  <blockquote class="review-text" cite={review.originalUrl}>«{review.text}»</blockquote>
-  {sourceUrl && <a class="review-check" href={sourceUrl} target="_blank" rel="noopener noreferrer">{sourceLabel}<span class="review-check-arrow" aria-hidden="true">→</span></a>}
+  {sourceUrl && <a class="review-check" href={sourceUrl} target="_blank" rel="noopener noreferrer">{sourceLabel}<span aria-hidden="true">↗</span></a>}
 </article>
 
+<script>
+  const observer = new ResizeObserver(entries => {
+    for (const { target } of entries) {
+      const quote = target as HTMLElement;
+      const button = quote.nextElementSibling as HTMLButtonElement;
+      if (button.getAttribute('aria-expanded') === 'false') {
+        button.hidden = quote.scrollHeight <= quote.clientHeight + 1;
+      }
+    }
+  });
+
+  for (const quote of document.querySelectorAll<HTMLElement>('[data-review-id] .review-text')) {
+    const button = quote.nextElementSibling as HTMLButtonElement;
+    quote.classList.add('is-collapsed');
+    observer.observe(quote);
+    button.addEventListener('click', () => {
+      const expand = !quote.classList.toggle('is-collapsed');
+      button.setAttribute('aria-expanded', String(expand));
+      button.textContent = expand ? 'Свернуть' : 'Читать полностью';
+    });
+  }
+</script>
+
 <style>
-  .review-date { color: #aeb6ca; font-size: .86rem; }
-  .review-text { margin: 0; overflow-wrap: anywhere; }
-  .archive-review {
+  .review-card {
     display: flex;
     min-width: 0;
     flex-direction: column;
-    gap: 8px;
-    padding: clamp(14px, 2vw, 20px);
-    border: 1px solid rgba(255,255,255,.14);
+    gap: 14px;
+    padding: 14px;
+    border: 1px solid rgba(187, 163, 246, .22);
     border-radius: 20px;
-    background: rgba(255,255,255,.045);
-  }
-  .review-photos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-    gap: 4px;
-    margin-bottom: 4px;
+    background: linear-gradient(155deg, #1d2037, #15182a 65%, #181a30);
+    box-shadow: 0 8px 26px rgba(0,0,0,.19);
   }
   .review-photo {
     position: relative;
-    min-width: 0;
-    height: 92px;
+    display: block;
+    flex: none;
+    width: 100%;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
-    border-radius: 10px;
-    background: rgba(0, 0, 0, .24);
+    border-radius: 12px;
+    background: #101623;
   }
-  .review-photo:only-child { height: 132px; justify-self: start; max-width: 100%; }
   .review-photo :global(img) {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
   }
-  .review-photo:only-child :global(img) { width: auto; max-width: 100%; }
-  .review-photo-zoom {
+  .review-photo-badge {
     position: absolute;
-    right: 3px;
-    bottom: 3px;
-    display: grid;
-    place-items: center;
-    width: 23px;
-    height: 23px;
-    border: 1px solid rgba(255,255,255,.36);
-    border-radius: 50%;
-    background: #101623;
+    right: 9px;
+    bottom: 9px;
+    padding: 5px 10px;
+    border: 1px solid rgba(255,255,255,.32);
+    border-radius: 999px;
+    background: rgba(15,17,31,.91);
     color: #fff;
-    font: 600 18px/1 system-ui, sans-serif;
+    font-size: .79rem;
+    font-weight: 700;
+    line-height: 1.4;
   }
-  .review-photo:focus-visible { outline: 2px solid #00e5ff; outline-offset: 2px; }
-  .archive-review .review-source { color: #00e5ff; font-weight: 700; }
-  .archive-review .review-text { line-height: 1.65; }
-  .archive-review .review-stars { color: #ffb800; }
-  .archive-review .review-check { min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start; gap: .5em; }
+  .review-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 6px;
+    padding-inline: 3px;
+  }
+  .review-card:not(:has(.review-photo)) .review-body {
+    justify-content: center;
+    padding-block: 4px;
+  }
+  .review-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px 9px;
+  }
+  .review-source {
+    padding: 3px 9px;
+    border: 1px solid rgba(77,240,255,.32);
+    border-radius: 999px;
+    background: rgba(77,240,255,.08);
+    color: #7ff2fc;
+    font-size: .71rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .review-date, .review-note { color: #b8c0d5; font-size: .82rem; }
+  .review-stars { color: #ffcb55; letter-spacing: .1em; }
+  .review-text {
+    margin: 3px 0 0;
+    color: #eef0fa;
+    font-size: .94rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .review-text.is-collapsed {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+  }
+  .review-expand {
+    align-self: flex-start;
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #d3baff;
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 800;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: .17em;
+    cursor: pointer;
+  }
+  .review-expand[hidden] { display: none; }
+  .review-card .review-check {
+    display: flex;
+    min-width: 154px;
+    min-height: 44px;
+    align-self: flex-start;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding: 8px 11px;
+    border: 1px solid rgba(215,195,255,.21);
+    border-radius: 10px;
+    background: rgba(183,139,255,.08);
+    color: #f0e9ff;
+    font-size: .85rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .review-check span { color: #d3baff; }
+  .review-check:hover { background: rgba(183,139,255,.17); }
+  :is(.review-photo,.review-expand,.review-check):focus-visible {
+    outline: 2px solid #7ff2fc;
+    outline-offset: 3px;
+  }
 </style>

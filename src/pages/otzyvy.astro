@@ -3,7 +3,16 @@ import PortfolioLayout from '../layouts/PortfolioLayout.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import ReviewPhotoViewer from '../components/ReviewPhotoViewer.astro';
 import { homeCrumb, portfolioPath, realBuilds } from '../lib/portfolio';
-import { reviews, reviewsPath } from '../lib/reviews';
+import { reviews, reviewsPath, type Review } from '../lib/reviews';
+
+// Keep contiguous reviews of the same kind together without reordering them.
+const groups: { hasPhoto: boolean; items: Review[] }[] = [];
+for (const review of reviews) {
+  const hasPhoto = review.photos.length > 0;
+  const last = groups.at(-1);
+  if (last?.hasPhoto === hasPhoto) last.items.push(review);
+  else groups.push({ hasPhoto, items: [review] });
+}
 ---
 <PortfolioLayout
   title="Отзывы о сборке компьютеров ScoutPC в Краснодаре"
@@ -22,14 +31,35 @@ import { reviews, reviewsPath } from '../lib/reviews';
       </div>
     </div>
   </section>
-  <section class="product-section" aria-label="Архив отзывов">
-    <div class="portfolio-grid archive-reviews">
-      {reviews.map(review => <ReviewCard {review} archive />)}
-    </div>
+  <section class="product-section review-archive" aria-label="Архив отзывов">
+    {groups.map(({ hasPhoto, items }) => (
+      <div class:list={['portfolio-grid', { 'single-photo-review': hasPhoto && items.length === 1 }]}
+        style={`--review-columns: ${Math.min(items.length, hasPhoto ? 3 : 2)}`}>
+        {items.map(review => <ReviewCard {review} archive />)}
+      </div>
+    ))}
   </section>
   <ReviewPhotoViewer />
 </PortfolioLayout>
 
 <style>
-  .archive-reviews { align-items: start; }
+  .review-archive {
+    display: grid;
+    gap: clamp(14px, 2vw, 24px);
+  }
+  .review-archive .portfolio-grid {
+    grid-template-columns: repeat(var(--review-columns), minmax(0, 1fr));
+  }
+  .single-photo-review {
+    width: min(100%, 440px);
+    justify-self: center;
+  }
+  @media (max-width: 900px) {
+    .review-archive .portfolio-grid {
+      grid-template-columns: repeat(min(var(--review-columns), 2), minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 540px) {
+    .review-archive .portfolio-grid { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>
