@@ -50,7 +50,7 @@ const related = realBuilds.filter(other => other.slug !== build.slug && other.su
       <ArchivePrice {build} />
       {build.destination_city && <p class="portfolio-muted">Город назначения по публикации — {build.destination_city}.</p>}
       <div class="product-actions">
-        <a class="product-primary" href={orderPath}>Рассчитать похожую сборку</a>
+        <a class="product-primary" href={build.slug === '9800x3d-rtx-5080' ? '/#build' : orderPath}>Рассчитать похожую сборку</a>
       </div>
       <p class="portfolio-source"><a href={build.telegram}>Оригинал в Telegram</a></p>
     </div>
