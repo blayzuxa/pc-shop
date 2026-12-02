@@ -7,6 +7,7 @@ import '../styles/model-navigation.css';
 import { enhanceNavigation } from '../lib/navigation';
 import OrderBuilder from '../components/OrderBuilder.astro';
 import ReviewCard from '../components/ReviewCard.astro';
+import ReviewPhotoViewer from '../components/ReviewPhotoViewer.astro';
 import { homeReviews, reviewsPath } from '../lib/reviews';
 
 import { scoutPcBusiness } from '../lib/schema';
@@ -42,5 +43,6 @@ const [beforeReviews, afterReviews] = afterBuilder.split('<!-- scoutpc:latest-re
       </div>
     </div>
   </section>
+  <ReviewPhotoViewer />
   <Fragment set:html={afterReviews} />
 </BaseLayout>

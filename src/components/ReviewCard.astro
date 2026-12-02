@@ -15,9 +15,15 @@ const sourceLabel = review.originalUrl ? 'Оригинал отзыва'
 ---
 <article class:list={['glass-card', 'review-card', archive ? 'archive-review' : 'reveal']} data-review-id={review.id}>
   {photos.length > 0 && (
-    <div class:list={['review-photos', photos.length === 2 && 'two-up']}>
+    <div class="review-photos">
       {photos.map(({ image, small }) => (
-        <PortfolioImage {image} {small} sizes="(max-width: 720px) calc(85vw - 56px), 320px" />
+        <a class="review-photo" href={image.src} target="_blank" rel="noopener"
+          data-review-photo aria-label={`Увеличить фото: ${image.alt}`}>
+          <PortfolioImage {image} {small} sizes={photos.length > 1
+            ? '(max-width: 540px) 40vw, 170px'
+            : '(max-width: 540px) 80vw, 310px'} />
+          <span class="review-photo-zoom" aria-hidden="true">+</span>
+        </a>
       ))}
     </div>
   )}
@@ -41,28 +47,51 @@ const sourceLabel = review.originalUrl ? 'Оригинал отзыва'
     display: flex;
     min-width: 0;
     flex-direction: column;
-    gap: 12px;
-    padding: clamp(16px, 3vw, 24px);
+    gap: 8px;
+    padding: clamp(14px, 2vw, 20px);
     border: 1px solid rgba(255,255,255,.14);
     border-radius: 20px;
     background: rgba(255,255,255,.045);
   }
-  .archive-review .review-photos {
+  .review-photos {
     display: grid;
-    grid-template-columns: minmax(0,1fr);
-    gap: 6px;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 4px;
+    margin-bottom: 4px;
   }
-  .archive-review .two-up { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .archive-review .review-photos :global(img) {
+  .review-photo {
+    position: relative;
+    min-width: 0;
+    height: 92px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, .24);
+  }
+  .review-photo:only-child { height: 132px; justify-self: start; max-width: 100%; }
+  .review-photo :global(img) {
     display: block;
     width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 12px;
+    height: 100%;
+    object-fit: contain;
   }
+  .review-photo:only-child :global(img) { width: auto; max-width: 100%; }
+  .review-photo-zoom {
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    display: grid;
+    place-items: center;
+    width: 23px;
+    height: 23px;
+    border: 1px solid rgba(255,255,255,.36);
+    border-radius: 50%;
+    background: #101623;
+    color: #fff;
+    font: 600 18px/1 system-ui, sans-serif;
+  }
+  .review-photo:focus-visible { outline: 2px solid #00e5ff; outline-offset: 2px; }
   .archive-review .review-source { color: #00e5ff; font-weight: 700; }
   .archive-review .review-text { line-height: 1.65; }
   .archive-review .review-stars { color: #ffb800; }
-  .archive-review .review-check { margin-top: auto; min-height: 44px; display: inline-flex; align-items: center; gap: .5em; }
+  .archive-review .review-check { min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start; gap: .5em; }
 </style>

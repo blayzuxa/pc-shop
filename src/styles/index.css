@@ -1744,6 +1744,7 @@
         }
         .reviews-grid {
             display: flex;
+            align-items: flex-start;
             gap: 24px;
             overflow-x: auto;
             scroll-snap-type: x mandatory;
@@ -1758,30 +1759,12 @@
             display: none;
         }
         .review-card {
-            padding: 28px;
+            padding: 20px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 8px;
             flex: 0 0 340px;
             scroll-snap-align: start;
-        }
-        .review-photos {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 6px;
-            border-radius: 14px;
-            overflow: hidden;
-            margin-bottom: 4px;
-        }
-        .review-photos.two-up {
-            grid-template-columns: 1fr 1fr;
-        }
-        .review-photos img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            display: block;
-            filter: contrast(1.05) saturate(1.08);
         }
         .review-source {
             align-self: flex-start;
@@ -2206,21 +2189,21 @@
             }
         }
         @media (max-width: 768px) {
-            .reviews-grid {
-                overflow-x: hidden;
-                scroll-snap-type: none;
-                touch-action: pan-y;
+            .reviews-slider-wrapper {
+                padding-top: 52px;
+                margin-bottom: 24px;
+            }
+            .reviews-slider-wrapper .slider-arrow {
+                top: 0;
+                width: 44px;
+                height: 44px;
+                transform: none;
             }
             .reviews-slider-wrapper .slider-arrow.prev {
-                left: 2px;
-                width: 38px;
-                height: 38px;
+                left: auto;
+                right: 52px;
             }
-            .reviews-slider-wrapper .slider-arrow.next {
-                right: 2px;
-                width: 38px;
-                height: 38px;
-            }
+            .reviews-slider-wrapper .slider-arrow.next { right: 0; }
             .logo-emblem img {
                 height: 36px !important;
                 width: 36px !important;
