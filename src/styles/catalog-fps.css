@@ -1,0 +1,8 @@
+.catalog-fps{margin:.75rem 0;padding:.65rem .75rem;border:1px solid rgba(255,255,255,.13);border-radius:.7rem;font-size:.81rem;line-height:1.35;color:#dce1ed}
+.catalog-fps-title{margin:0 0 .45rem;font-weight:700;color:#f4f6fb}
+.catalog-fps ul{list-style:none;padding:0;margin:0;display:grid;gap:.32rem}
+.catalog-fps li{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.catalog-fps li strong{white-space:nowrap;color:#64efff}
+.catalog-fps small,.catalog-fps-source{color:#aeb8cd}
+.catalog-fps-source{margin:.45rem 0 0;font-size:.72rem}
+.catalog-fps-source a{color:inherit;text-decoration:underline;text-underline-offset:.14em}

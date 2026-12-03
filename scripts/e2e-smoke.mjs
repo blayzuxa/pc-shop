@@ -70,12 +70,12 @@ try {
   assert.equal(await page.locator('.pc-card').count(), 8);
   assert.equal(await page.locator('.pc-card .pc-model-link').count(), 8);
   assert.equal(await page.locator('.pc-card .consult-menu').count(), 8);
-  assert.equal(await page.locator('.pc-fps .fps-sub').count(), 8);
+  assert.equal(await page.locator('.pc-card .catalog-fps').count(), 8);
+  assert.equal(await page.locator('.pc-card .catalog-fps li').count(), 24);
   assert.ok((await page.locator('.pc-price').allTextContents()).every(s => /^\d{3}\s\d{3} ₽$/.test(s)));
   assert.equal(await page.locator('#amd-group .pc-card[data-budget="2"] .spec-value').filter({ hasText: '16 ГБ DDR5 (1×16)' }).count(), 1);
-  const subs = await page.locator('.pc-fps .fps-sub').allInnerTexts();
-  assert.equal(subs.filter(s => s.includes('Медианный FPS по 10 играм')).length, 3);
-  assert.equal(subs.filter(s => s.includes('Замеры для этой конфигурации пока не опубликованы')).length, 5);
+  assert.ok((await page.locator('.catalog-fps li strong').allTextContents()).every(s => /^≈\d+ FPS$/.test(s)));
+  assert.equal(await page.locator('.catalog-fps-source a[href^="https://tweakers.net/"]').count(), 8);
   const warranty = page.locator('.hero-stat-value[data-count="12"]');
   assert.equal(await warranty.innerText(), '12');
   assert.equal(await warranty.getAttribute('data-static'), 'true');
