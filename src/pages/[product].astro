@@ -8,8 +8,6 @@ import { buildName, buildPath, gamePath, portfolioPath, realBuilds } from '../li
 import { products, shortCpu, shortGpu, formatCatalogPrice, familyStartingPrice, type ProductFamily, type ProductVariant } from '../data/products';
 import '../styles/apgreyd-i-obsluzhivanie-pk-krasnodar.css';
 import '../styles/product.css';
-import '../styles/catalog-fps.css';
-import { catalogFpsBlock } from '../data/catalog-fps';
 import '../styles/contact.css';
 
 export function getStaticPaths() {
@@ -114,7 +112,7 @@ const telegramLink = quoteLink(primary);
             <picture><img src={variant.image} srcset={`${variant.image480} 480w, ${variant.image} 960w`}
               sizes="(max-width: 620px) calc(100vw - 36px), 210px" loading="lazy" decoding="async"
               width="960" height="1280" alt={`Корпус и оформление серии ${product.name}`} /></picture>
-            <div class="variant-copy"><p class="variant-platform">{variant.platform}</p><h3>{product.name} · {variant.platform}</h3><p class="variant-fps"><strong>{formatCatalogPrice(variant.price)}</strong><span>ориентировочная цена</span></p><dl><div><dt>Процессор</dt><dd>{variant.cpu}</dd></div><div><dt>Видеокарта</dt><dd>{variant.gpu}</dd></div><div><dt>Память</dt><dd>{variant.memory}</dd></div><div><dt>Накопитель</dt><dd>{variant.storage}</dd></div><div><dt>Материнская плата</dt><dd>{variant.motherboard}</dd></div><div><dt>Охлаждение</dt><dd>{variant.cooling}</dd></div></dl><Fragment set:html={catalogFpsBlock(product.slug, variant.platform)} />{variant.upgrade && <p class="product-note">{variant.upgrade}</p>}<a class="editorial-link" href={quoteLink(variant)} target="_blank" rel="noopener">Уточнить цену · {variant.platform}</a></div>
+            <div class="variant-copy"><p class="variant-platform">{variant.platform}</p><h3>{product.name} · {variant.platform}</h3><p class="variant-fps"><strong>{formatCatalogPrice(variant.price)}</strong><span>ориентировочная цена</span></p><dl><div><dt>Процессор</dt><dd>{variant.cpu}</dd></div><div><dt>Видеокарта</dt><dd>{variant.gpu}</dd></div><div><dt>Память</dt><dd>{variant.memory}</dd></div><div><dt>Накопитель</dt><dd>{variant.storage}</dd></div><div><dt>Материнская плата</dt><dd>{variant.motherboard}</dd></div><div><dt>Охлаждение</dt><dd>{variant.cooling}</dd></div></dl><p class="variant-fps"><strong>{variant.averageFps} FPS</strong><span>ориентир по 10 играм, 1080p, высокие настройки</span></p>{variant.upgrade && <p class="product-note">{variant.upgrade}</p>}<a class="editorial-link" href={quoteLink(variant)} target="_blank" rel="noopener">Уточнить цену · {variant.platform}</a></div>
           </article>
         ))}
       </div>

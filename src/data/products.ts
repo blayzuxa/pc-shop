@@ -7,6 +7,7 @@ export interface ProductVariant {
   cooling: string;
   motherboard: string;
   storage: string;
+  averageFps: number;
   upgrade?: string;
   image: string;
   image480: string;
@@ -36,8 +37,8 @@ export const products: ProductFamily[] = [
     bestFor: ['CS2, Dota 2 и Valorant', 'Учёба и повседневные задачи', 'Первый игровой компьютер', 'Бюджетный вход в Full HD'],
     guideSlugs: ['cs2'],
     variants: [
-      { platform: 'Intel', price: 115000, cpu: 'Intel Core i3-12100F', gpu: 'GeForce RTX 5050 8GB', memory: '16 ГБ DDR4 (2×8)', cooling: 'Thermalright Assassin X120', motherboard: 'H610M', storage: '500 ГБ NVMe', image: '/images/optimized/pc1-960.webp', image480: '/images/optimized/pc1-480.webp' },
-      { platform: 'AMD', price: 119000, cpu: 'AMD Ryzen 5 5500', gpu: 'GeForce RTX 5050 8GB', memory: '16 ГБ DDR4 (2×8)', cooling: 'Thermalright Assassin X120', motherboard: 'A520M', storage: '500 ГБ NVMe', image: '/images/optimized/pc5-960.webp', image480: '/images/optimized/pc5-480.webp' },
+      { platform: 'Intel', price: 115000, cpu: 'Intel Core i3-12100F', gpu: 'GeForce RTX 5050 8GB', memory: '16 ГБ DDR4 (2×8)', cooling: 'Thermalright Assassin X120', motherboard: 'H610M', storage: '500 ГБ NVMe', averageFps: 116, image: '/images/optimized/pc1-960.webp', image480: '/images/optimized/pc1-480.webp' },
+      { platform: 'AMD', price: 119000, cpu: 'AMD Ryzen 5 5500', gpu: 'GeForce RTX 5050 8GB', memory: '16 ГБ DDR4 (2×8)', cooling: 'Thermalright Assassin X120', motherboard: 'A520M', storage: '500 ГБ NVMe', averageFps: 109, image: '/images/optimized/pc5-960.webp', image480: '/images/optimized/pc5-480.webp' },
     ],
   },
   {
@@ -48,8 +49,8 @@ export const products: ProductFamily[] = [
     guideSlugs: ['cs2', 'gta-5-rp'],
     relatedBuild: '12400f-rtx-5060',
     variants: [
-      { platform: 'Intel', price: 145000, cpu: 'Intel Core i5-14400F', gpu: 'GeForce RTX 5060 8GB', memory: '32 ГБ DDR4 (2×16)', cooling: 'Thermalright Assassin X120', motherboard: 'B760M DDR4', storage: '1 ТБ NVMe', image: '/images/optimized/pc2-960.webp', image480: '/images/optimized/pc2-480.webp' },
-      { platform: 'AMD', price: 145000, cpu: 'AMD Ryzen 5 7500F', gpu: 'GeForce RTX 5060 8GB', memory: '16 ГБ DDR5 (1×16)', cooling: 'Thermalright Assassin X120', motherboard: 'B650', storage: '1 ТБ NVMe', image: '/images/optimized/pc6-960.webp', image480: '/images/optimized/pc6-480.webp' },
+      { platform: 'Intel', price: 145000, cpu: 'Intel Core i5-14400F', gpu: 'GeForce RTX 5060 8GB', memory: '32 ГБ DDR4 (2×16)', cooling: 'Thermalright Assassin X120', motherboard: 'B760M DDR4', storage: '1 ТБ NVMe', averageFps: 150, image: '/images/optimized/pc2-960.webp', image480: '/images/optimized/pc2-480.webp' },
+      { platform: 'AMD', price: 145000, cpu: 'AMD Ryzen 5 7500F', gpu: 'GeForce RTX 5060 8GB', memory: '16 ГБ DDR5 (1×16)', cooling: 'Thermalright Assassin X120', motherboard: 'B650', storage: '1 ТБ NVMe', averageFps: 151, image: '/images/optimized/pc6-960.webp', image480: '/images/optimized/pc6-480.webp' },
     ],
   },
   {
@@ -60,8 +61,8 @@ export const products: ProductFamily[] = [
     guideSlugs: ['rust', 'cyberpunk-2077'],
     relatedBuild: '7800x3d-rtx-5070-white',
     variants: [
-      { platform: 'Intel', price: 245000, cpu: 'Intel Core Ultra 5 250K Plus', gpu: 'GeForce RTX 5070 12GB', memory: '32 ГБ DDR5 (2×16)', cooling: 'Двухбашенный кулер', motherboard: 'B860', storage: '1 ТБ NVMe', image: '/images/optimized/pc3-960.webp', image480: '/images/optimized/pc3-480.webp' },
-      { platform: 'AMD', price: 239000, cpu: 'AMD Ryzen 5 7500F', gpu: 'GeForce RTX 5070 12GB', memory: '32 ГБ DDR5 (2×16)', cooling: 'Башенный кулер', motherboard: 'B650', storage: '1 ТБ NVMe', image: '/images/optimized/pc7-960-v2.webp', image480: '/images/optimized/pc7-480.webp' },
+      { platform: 'Intel', price: 245000, cpu: 'Intel Core Ultra 5 250K Plus', gpu: 'GeForce RTX 5070 12GB', memory: '32 ГБ DDR5 (2×16)', cooling: 'Двухбашенный кулер', motherboard: 'B860', storage: '1 ТБ NVMe', averageFps: 185, image: '/images/optimized/pc3-960.webp', image480: '/images/optimized/pc3-480.webp' },
+      { platform: 'AMD', price: 239000, cpu: 'AMD Ryzen 5 7500F', gpu: 'GeForce RTX 5070 12GB', memory: '32 ГБ DDR5 (2×16)', cooling: 'Башенный кулер', motherboard: 'B650', storage: '1 ТБ NVMe', averageFps: 198, image: '/images/optimized/pc7-960-v2.webp', image480: '/images/optimized/pc7-480.webp' },
     ],
   },
   {
@@ -72,8 +73,8 @@ export const products: ProductFamily[] = [
     guideSlugs: ['rust', 'cyberpunk-2077'],
     relatedBuild: '9800x3d-rtx-5070-ti',
     variants: [
-      { platform: 'Intel', price: 350000, cpu: 'Intel Core Ultra 7 265K', gpu: 'GeForce RTX 5070 Ti 16GB', memory: '32 ГБ DDR5 (2×16)', cooling: 'СЖО 360 мм', motherboard: 'B860', storage: '1 ТБ NVMe', image: '/images/optimized/pc4-960.webp', image480: '/images/optimized/pc4-480.webp' },
-      { platform: 'AMD', price: 325000, cpu: 'AMD Ryzen 7 7800X3D', gpu: 'GeForce RTX 5070 Ti 16GB', memory: '32 ГБ DDR5 (2×16)', cooling: 'СЖО 360 мм', motherboard: 'B850', storage: '1 ТБ NVMe', upgrade: 'Доступен апгрейд до Ryzen 7 9800X3D по запросу.', image: '/images/optimized/pc8-960.webp', image480: '/images/optimized/pc8-480.webp' },
+      { platform: 'Intel', price: 350000, cpu: 'Intel Core Ultra 7 265K', gpu: 'GeForce RTX 5070 Ti 16GB', memory: '32 ГБ DDR5 (2×16)', cooling: 'СЖО 360 мм', motherboard: 'B860', storage: '1 ТБ NVMe', averageFps: 208, image: '/images/optimized/pc4-960.webp', image480: '/images/optimized/pc4-480.webp' },
+      { platform: 'AMD', price: 325000, cpu: 'AMD Ryzen 7 7800X3D', gpu: 'GeForce RTX 5070 Ti 16GB', memory: '32 ГБ DDR5 (2×16)', cooling: 'СЖО 360 мм', motherboard: 'B850', storage: '1 ТБ NVMe', upgrade: 'Доступен апгрейд до Ryzen 7 9800X3D по запросу.', averageFps: 222, image: '/images/optimized/pc8-960.webp', image480: '/images/optimized/pc8-480.webp' },
     ],
   },
 ];
