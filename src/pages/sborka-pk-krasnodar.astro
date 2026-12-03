@@ -4,10 +4,11 @@ import data from '../page-data.json';
 import content from '../content/sborka-pk-krasnodar.html?raw';
 import '../styles/sborka-pk-krasnodar.css';
 import { enhanceNavigation } from '../lib/navigation';
+import { renderCatalogPrices } from '../data/products';
 import OrderBuilder from '../components/OrderBuilder.astro';
 import { buildServiceSchema } from '../lib/schema';
 const page = data['sborka-pk-krasnodar'];
-const [beforeBuilder, afterBuilder] = enhanceNavigation(content).split('<!-- scoutpc:order-builder -->');
+const [beforeBuilder, afterBuilder] = enhanceNavigation(renderCatalogPrices(content)).split('<!-- scoutpc:order-builder -->');
 const serviceSchema = buildServiceSchema({
   name: 'Сборка ПК на заказ в Краснодаре',
   serviceType: 'Индивидуальная сборка персональных компьютеров',

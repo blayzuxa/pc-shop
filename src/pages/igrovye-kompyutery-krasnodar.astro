@@ -4,9 +4,10 @@ import data from '../page-data.json';
 import content from '../content/igrovye-kompyutery-krasnodar.html?raw';
 import '../styles/igrovye-kompyutery-krasnodar.css';
 import { enhanceNavigation } from '../lib/navigation';
+import { renderCatalogPrices } from '../data/products';
 import { buildServiceSchema } from '../lib/schema';
 const page = data['igrovye-kompyutery-krasnodar'];
-const pageContent = enhanceNavigation(content);
+const pageContent = enhanceNavigation(renderCatalogPrices(content));
 const serviceSchema = buildServiceSchema({
   name: 'Подбор и сборка игровых компьютеров в Краснодаре',
   serviceType: 'Подбор и сборка игровых ПК под игры, разрешение монитора и бюджет',

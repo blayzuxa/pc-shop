@@ -5,7 +5,7 @@ import { enhanceNavigation } from '../lib/navigation';
 import { scoutPcBusiness } from '../lib/schema';
 import { gameGuides } from '../data/game-guides';
 import { buildName, buildPath, gamePath, portfolioPath, realBuilds } from '../lib/portfolio';
-import { products, shortCpu, shortGpu, type ProductFamily, type ProductVariant } from '../data/products';
+import { products, shortCpu, shortGpu, formatCatalogPrice, familyStartingPrice, type ProductFamily, type ProductVariant } from '../data/products';
 import '../styles/apgreyd-i-obsluzhivanie-pk-krasnodar.css';
 import '../styles/product.css';
 import '../styles/contact.css';
@@ -24,7 +24,7 @@ const h1Text = `Игровой ПК ${product.name} (${cpuName} / ${gpuName} / $
 const titleText = `${product.name} — ${cpuName} / ${gpuName.replace(/ \d+GB$/, '')} | ScoutPC`;
 const guides = gameGuides.filter(guide => product.guideSlugs.includes(guide.slug));
 const caseStudy = realBuilds.find(build => build.slug === product.relatedBuild);
-const description = `Игровой ПК ${product.name} (${cpuName}, ${gpuName}): Краснодар, 3 часа стресс-тестов, гарантия 12 месяцев, доставка СДЭК. Актуальная цена по запросу.`;
+const description = `Игровой ПК ${product.name} (${cpuName}, ${gpuName}): Краснодар, 3 часа стресс-тестов, гарантия 12 месяцев, доставка СДЭК. Ориентировочная цена от ${formatCatalogPrice(familyStartingPrice(product))}.`;
 const firstSectionIndex = shell.indexOf('<section class="section hero-section"');
 const footerIndex = shell.indexOf('<footer class="footer"');
 const shellStart = enhanceNavigation((firstSectionIndex >= 0 ? shell.slice(0, firstSectionIndex) : '').replace(/<nav class="breadcrumb-nav"[\s\S]*?<\/nav>/, ''));
@@ -94,7 +94,7 @@ const telegramLink = quoteLink(primary);
         <p class="product-kicker">SCOUTPC · КРАСНОДАР</p>
         <h1>Игровой ПК <span>{product.name}</span><span class="h1-specs">({cpuName} / {gpuName} / {primary.memory})</span></h1>
         <p class="product-lead">{product.summary}</p>
-        <div class="product-price">Цена по запросу</div>
+        <div class="product-price">от {formatCatalogPrice(familyStartingPrice(product))}</div>
         <div class="product-actions"><a class="product-primary" href={telegramLink} target="_blank">Уточнить цену</a><a href="tel:+79531171331">+7 953 117-13-31</a><a href="#variants">Сравнить AMD и Intel</a></div>
         <p class="product-note">Фото иллюстрируют серию. Итоговую комплектацию, смету и сроки согласуем перед заказом.</p>
       </div>
@@ -112,7 +112,8 @@ const telegramLink = quoteLink(primary);
             <picture><img src={variant.image} srcset={`${variant.image480} 480w, ${variant.image} 960w`}
               sizes="(max-width: 620px) calc(100vw - 36px), 210px" loading="lazy" decoding="async"
               width="960" height="1280" alt={`Корпус и оформление серии ${product.name}`} /></picture>
-            <div class="variant-copy"><p class="variant-platform">{variant.platform}</p><h3>{product.name} · {variant.platform}</h3><dl><div><dt>Процессор</dt><dd>{variant.cpu}</dd></div><div><dt>Видеокарта</dt><dd>{variant.gpu}</dd></div><div><dt>Память</dt><dd>{variant.memory}</dd></div><div><dt>Накопитель</dt><dd>{variant.storage}</dd></div><div><dt>Материнская плата</dt><dd>{variant.motherboard}</dd></div><div><dt>Охлаждение</dt><dd>{variant.cooling}</dd></div></dl>{variant.averageFps && <p class="variant-fps"><strong>{variant.averageFps} FPS</strong><span>ориентир по 10 играм, 1080p, высокие настройки</span></p>}{variant.upgrade && <p class="product-note">{variant.upgrade}</p>}<a class="editorial-link" href={quoteLink(variant)} target="_blank" rel="noopener">Уточнить цену · {variant.platform}</a></div>
+            <div class="variant-copy"><p class="variant-platform">{variant.platform}</p><h3>{product.name} · {variant.platform}</h3><p class="variant-fps"><strong>{formatCatalogPrice(variant.price)}</strong><span>ориентировочная цена</span></p><dl><div><dt>Процессор</dt><dd>{variant.cpu}</dd></div><div><dt>Видеокарта</dt><dd>{variant.gpu}</dd></div><div><dt>Память</dt><dd>{variant.memory}</dd></div><div><dt>Накопитель</dt><dd>{variant.storage}</dd></div><div><dt>Материнская плата</dt><dd>{variant.motherboard}</dd></div><div><dt>Охлаждение</dt><dd>{variant.cooling}</dd></div></dl>{variant.averageFps && <p class="variant-fps"><strong>{variant.averageFps} FPS</strong><span>ориентир по 10 играм, 1080p, высокие настройки</span></p>}
+              {!variant.averageFps && <p class="variant-fps"><strong>FPS в играх</strong><span>замеры пока не опубликованы</span></p>}{variant.upgrade && <p class="product-note">{variant.upgrade}</p>}<a class="editorial-link" href={quoteLink(variant)} target="_blank" rel="noopener">Уточнить цену · {variant.platform}</a></div>
           </article>
         ))}
       </div>
@@ -126,7 +127,7 @@ const telegramLink = quoteLink(primary);
         {products.filter((item) => item.slug !== product.slug).map((item) => (
           <a href={`/${item.slug}.html`}>
             <strong>{item.name}</strong>
-            <span>{shortGpu(item.variants[0].gpu)} · Цена по запросу</span>
+            <span>{shortGpu(item.variants[0].gpu)} · от {formatCatalogPrice(familyStartingPrice(item))}</span>
           </a>
         ))}
       </div>
