@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import shell from '../content/apgreyd-i-obsluzhivanie-pk-krasnodar.html?raw';
+import home from '../content/index.html?raw';
+import { enhanceNavigation } from '../lib/navigation';
+import { products, formatCatalogPrice, shortCpu, shortGpu } from '../data/products';
+import '../styles/apgreyd-i-obsluzhivanie-pk-krasnodar.css';
+import '../styles/contact.css';
+
+const canonical = 'https://scoutpc.ru/catalog.html';
+const shellStart = enhanceNavigation(shell.slice(0, shell.indexOf('<section class="section hero-section"')).replace(/<nav class="breadcrumb-nav"[\s\S]*?<\/nav>/, ''));
+const shellEnd = enhanceNavigation(shell.slice(shell.indexOf('<footer class="footer"')));
+const variants = products.flatMap(product => product.variants.map(variant => ({product, variant})))
+  .sort((a, b) => a.variant.price - b.variant.price);
+const platforms = [
+  { key: 'all', label: 'Все сборки', count: variants.length },
+  ...(['AMD', 'Intel'] as const).map(label => ({ key: label.toLowerCase(), label, count: variants.filter(({variant}) => variant.platform === label).length })),
+];
+
+// Keep the game names and values in sync with the existing home popovers.
+const scores = new Map([...home.matchAll(/<div class="pc-fps">([^\n]+)\n<div class="pc-price"><!-- scoutpc:price (scout-[a-z]+) (amd|intel) -->/g)].map(([, markup, slug, platform]) => [
+  slug + '-' + platform,
+  [...markup.matchAll(/<li><span>([^<]+)<\/span><span>([^<]+)<\/span><\/li>/g)].map(([,game, value]) => ({game, value})),
+]));
+for (const {product, variant} of variants) {
+  if (!scores.get(product.slug + '-' + variant.platform.toLowerCase())?.length) throw new Error('Missing game scores for ' + product.slug + ' ' + variant.platform);
+}
+---
+<BaseLayout title="Каталог игровых компьютеров AMD и Intel | ScoutPC" description="Все конфигурации ScoutPC в Краснодаре: цены, комплектующие и FPS в играх. Сравните сборки AMD и Intel в одном каталоге." canonical={canonical} page="catalog" pageScript={false}>
+  <style is:inline slot="head">
+  .full-catalog { max-width: 1240px; margin: auto; padding: 125px clamp(16px,4vw,48px) 72px; }
+  .catalog-breadcrumb { color: #b7bfcc; display: flex; gap: .55rem; margin-bottom: 30px; font-size: .875rem; }
+  .catalog-breadcrumb a,.catalog-footnote a,.catalog-game-details a { color: var(--neon-cyan,#61efff); }
+  .full-catalog h1 { font-size: clamp(2.1rem, 5vw, 4rem); line-height: 1.1; margin: .55rem 0 .9rem; }
+  .full-catalog h1 span,.catalog-platform { color: var(--neon-cyan,#61efff); }
+  .catalog-intro,.catalog-footnote { color: #b7bfcc; line-height: 1.65; max-width: 65ch; }
+  .catalog-filters { border: 0; padding: 0; margin: 28px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .catalog-filters legend { margin-bottom: 8px; color: #b7bfcc; font-size: .875rem; }
+  .catalog-filters label { position: relative; cursor: pointer; }
+  .catalog-filters input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .catalog-filters label > span { display: block; border: 1px solid #405065; color: #ecf2fa; border-radius: 999px; padding: .6rem .9rem; }
+  .catalog-filters small { margin-left: .3rem; }
+  .catalog-filters input:checked + span { background: #64e7fa; border-color: #64e7fa; color: #041522; }
+  .catalog-filters input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
+  .full-catalog:has(input[value="amd"]:checked) [data-platform="intel"], .full-catalog:has(input[value="intel"]:checked) [data-platform="amd"] { display: none; }
+  .full-catalog-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; align-items: start; }
+  .full-catalog-card { border: 1px solid #293446; border-radius: 18px; background: #101520; overflow: hidden; min-width: 0; }
+  .full-catalog-image { display: block; background: #080d15; }
+  .full-catalog-image img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; object-position: center 45%; }
+  .full-catalog-copy { padding: clamp(14px,2vw,22px); }
+  .catalog-platform { font-weight: 700; font-size: .8rem; letter-spacing: .08em; }
+  .full-catalog h2 { font-size: 1.45rem; margin: .35rem 0; }
+  .full-catalog h2 a { color: inherit; }
+  .catalog-price { font-size: 1.7rem; font-weight: 750; margin: .45rem 0 .85rem; }
+  .full-catalog dl { margin: 0; }
+  .full-catalog dl div { display: flex; justify-content: space-between; gap: 10px; padding: .38rem 0; border-top: 1px solid #293446; font-size: .83rem; }
+  .full-catalog dt { color: #b7bfcc; }
+  .full-catalog dd { margin: 0; text-align: right; overflow-wrap: anywhere; min-width: 0; }
+  .catalog-game-details { border: 1px solid #305564; border-radius: 9px; margin-top: 15px; padding: .55rem .65rem; }
+  .catalog-game-details summary { cursor: pointer; }
+  .catalog-game-details summary strong { color: var(--neon-cyan,#61efff); }
+  .catalog-game-details summary span { color: #b7bfcc; margin-left: .45rem; font-size: .8rem; }
+  .catalog-game-details[open] dl { margin-top: .55rem; }
+  .catalog-game-details p { color: #b7bfcc; font-size: .75rem; margin: .6rem 0 .15rem; }
+  .catalog-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .catalog-actions .btn { flex: 1 1 auto; justify-content: center; padding: .55rem .75rem; font-size: .8rem; text-align: center; white-space: normal; }
+  .catalog-footnote { margin-top: 26px; }
+  @media(max-width:1000px) { .full-catalog-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  @media(max-width:620px) { .full-catalog { padding-top: 96px; } .full-catalog-grid { grid-template-columns: 1fr; } }
+</style>
+  <Fragment set:html={shellStart} />
+  <main class="full-catalog" id="full-catalog">
+    <nav class="catalog-breadcrumb" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true"> / </span><span aria-current="page">Каталог</span></nav>
+    <div class="section-label">ScoutPC · Краснодар</div>
+    <h1>Каталог <span>игровых ПК</span></h1>
+    <p class="catalog-intro">Сравни конфигурации AMD и Intel, цены и FPS в играх. Соберём выбранный ПК или подберём комплектующие под твой бюджет.</p>
+
+    <fieldset class="catalog-filters">
+      <legend>Платформа</legend>
+      {platforms.map(({key, label, count}) => (
+        <label><input type="radio" name="catalog-platform" value={key} checked={key === 'all'} /><span>{label} <small>{count}</small></span></label>
+      ))}
+    </fieldset>
+
+    <div class="full-catalog-grid">
+      {variants.map(({product, variant}) => {
+        const platform = variant.platform.toLowerCase();
+        const href = `/${product.slug}.html#platform-${platform}`;
+        const parts = [
+          ['Процессор', variant.cpu], ['Видеокарта', variant.gpu], ['Память', variant.memory],
+          ['SSD', variant.storage], ['Мат. плата', variant.motherboard], ['Охлаждение', variant.cooling],
+          ['Блок питания', variant.powerSupply], ['Корпус', variant.chassis],
+        ];
+        return (
+          <article class="full-catalog-card glass-card" data-platform={platform}>
+            <a class="full-catalog-image" href={href} aria-label={`Подробнее о ${product.name}, ${variant.platform}`}>
+              <img src={variant.image480} srcset={`${variant.image480} 480w, ${variant.image} 960w`} sizes="(max-width: 620px) 90vw, (max-width: 1000px) 45vw, 350px" alt={`Пример оформления ${product.name}`} width="480" height="640" loading="lazy" decoding="async" />
+            </a>
+            <div class="full-catalog-copy">
+              <div class="catalog-platform">{variant.platform}</div>
+              <h2><a href={href}>{product.name}</a></h2>
+              <div class="catalog-price">{formatCatalogPrice(variant.price)}</div>
+              <dl class="catalog-parts">{parts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+              <details class="catalog-game-details">
+                <summary><strong>{variant.averageFps} FPS</strong><span>Игры · Full HD</span></summary>
+                <dl>{scores.get(product.slug + '-' + platform)?.map(({game, value}) => <div><dt>{game}</dt><dd>{value}</dd></div>)}</dl>
+                <p>Ориентировочный FPS по данным <a href="https://iden-pc.ru/catalog" target="_blank" rel="noopener">IDEN PC</a>. Для GTA V указана обычная игра, без Online.</p>
+              </details>
+              <div class="catalog-actions">
+                <a class="btn btn-outline" href={href}>Подробнее</a>
+                <a class="btn btn-primary" href={`https://t.me/Scout_PC?text=${encodeURIComponent(`Здравствуйте! Интересует ${product.name} (${shortCpu(variant.cpu)}, ${shortGpu(variant.gpu)}). Подскажите актуальную цену.`)}`} target="_blank" rel="noopener">Уточнить цену</a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+    <p class="catalog-footnote">Цены ориентировочные. Стоимость и комплектацию подтверждаем перед заказом. <a href="/#build">Подобрать ПК под свой бюджет →</a></p>
+  </main>
+  <Fragment set:html={shellEnd} />
+</BaseLayout>

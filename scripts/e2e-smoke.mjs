@@ -105,6 +105,23 @@ try {
   assert.equal(await page.locator('#sliderDots button[aria-pressed="true"]').first().getAttribute('aria-label'),
     'Показать фото 4 из 8');
   console.log('PASS catalog, warranty, IDEN PC FPS, accessible carousel');
+  const fullCatalog = page.getByRole('link', { name: /Смотреть все сборки/ });
+  await fullCatalog.click();
+  await page.waitForURL('**/catalog.html');
+  const list = page.locator('.full-catalog-card:visible');
+  assert.equal(await list.count(), 8);
+  const prices = await list.locator('.catalog-price').allTextContents();
+  assert.deepEqual(prices.map(price => Number(price.replace(/[^0-9]/g, ''))),
+    [105000, 108000, 145000, 145000, 192000, 197000, 305000, 317000]);
+  for (const platform of ['amd', 'intel']) {
+    await page.locator(`label:has(input[value="${platform}"])`).click();
+    assert.equal(await list.count(), 4);
+    assert.ok((await list.evaluateAll(cards => cards.map(card => card.dataset.platform))).every(value => value === platform));
+    await list.first().locator('summary').click();
+    assert.equal(await list.first().locator('details[open] dl div').count(), 10);
+  }
+  console.log('PASS full catalog link, filters, prices and FPS');
+
   await context.close();
 
   assert.deepEqual([...orderTargets].sort(), [
