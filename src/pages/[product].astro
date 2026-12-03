@@ -72,6 +72,8 @@ const schema = {
           ['Накопитель', variant.storage],
           ['Материнская плата', variant.motherboard],
           ['Охлаждение', variant.cooling],
+          ['Блок питания', variant.powerSupply],
+          ['Корпус', variant.chassis],
         ].map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
       })),
     },
@@ -112,7 +114,7 @@ const telegramLink = quoteLink(primary);
             <picture><img src={variant.image} srcset={`${variant.image480} 480w, ${variant.image} 960w`}
               sizes="(max-width: 620px) calc(100vw - 36px), 210px" loading="lazy" decoding="async"
               width="960" height="1280" alt={`Корпус и оформление серии ${product.name}`} /></picture>
-            <div class="variant-copy"><p class="variant-platform">{variant.platform}</p><h3>{product.name} · {variant.platform}</h3><p class="variant-fps"><strong>{formatCatalogPrice(variant.price)}</strong><span>ориентировочная цена</span></p><dl><div><dt>Процессор</dt><dd>{variant.cpu}</dd></div><div><dt>Видеокарта</dt><dd>{variant.gpu}</dd></div><div><dt>Память</dt><dd>{variant.memory}</dd></div><div><dt>Накопитель</dt><dd>{variant.storage}</dd></div><div><dt>Материнская плата</dt><dd>{variant.motherboard}</dd></div><div><dt>Охлаждение</dt><dd>{variant.cooling}</dd></div></dl><p class="variant-fps"><strong>{variant.averageFps} FPS</strong><span>ориентир по 10 играм, 1080p, высокие настройки</span></p>{variant.upgrade && <p class="product-note">{variant.upgrade}</p>}<a class="editorial-link" href={quoteLink(variant)} target="_blank" rel="noopener">Уточнить цену · {variant.platform}</a></div>
+            <div class="variant-copy"><p class="variant-platform">{variant.platform}</p><h3>{product.name} · {variant.platform}</h3><p class="variant-fps"><strong>{formatCatalogPrice(variant.price)}</strong><span>ориентировочная цена</span></p><dl><div><dt>Процессор</dt><dd>{variant.cpu}</dd></div><div><dt>Видеокарта</dt><dd>{variant.gpu}</dd></div><div><dt>Память</dt><dd>{variant.memory}</dd></div><div><dt>Накопитель</dt><dd>{variant.storage}</dd></div><div><dt>Материнская плата</dt><dd>{variant.motherboard}</dd></div><div><dt>Охлаждение</dt><dd>{variant.cooling}</dd></div><div><dt>Блок питания</dt><dd>{variant.powerSupply}</dd></div><div><dt>Корпус</dt><dd>{variant.chassis}</dd></div></dl><p class="variant-fps"><strong>{variant.averageFps} FPS</strong><span>средний FPS · Full HD · <a href="https://iden-pc.ru/catalog" target="_blank" rel="noopener">данные IDEN PC</a></span></p><a class="editorial-link" href={quoteLink(variant)} target="_blank" rel="noopener">Уточнить цену · {variant.platform}</a></div>
           </article>
         ))}
       </div>

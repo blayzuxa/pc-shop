@@ -72,9 +72,9 @@ try {
   assert.equal(await page.locator('.pc-card .consult-menu').count(), 8);
   assert.equal(await page.locator('.pc-fps .fps-sub').count(), 8);
   assert.ok((await page.locator('.pc-price').allTextContents()).every(s => /^\d{3}\s\d{3} ₽$/.test(s)));
-  assert.equal(await page.locator('#amd-group .pc-card[data-budget="2"] .spec-value').filter({ hasText: '16 ГБ DDR5 (1×16)' }).count(), 1);
+  assert.equal(await page.locator('#amd-group .pc-card[data-budget="2"] .spec-value').filter({ hasText: '16 ГБ (2×8) DDR5 5600 МГц' }).count(), 1);
   const subs = await page.locator('.pc-fps .fps-sub').allInnerTexts();
-  assert.ok(subs.every(s => s.includes('Медианный FPS по 10 играм')));
+  assert.ok(subs.every(s => s.includes('Средний FPS · Full HD')));
   assert.equal(await page.locator('.pc-card .fps-info').count(), 8);
   assert.equal(await page.locator('.pc-card .fps-popover li').count(), 80);
   const fpsDetail = page.locator('#amd-group .fps-info-wrap').first();
@@ -104,7 +104,7 @@ try {
   await page.keyboard.press('Enter');
   assert.equal(await page.locator('#sliderDots button[aria-pressed="true"]').first().getAttribute('aria-label'),
     'Показать фото 4 из 8');
-  console.log('PASS catalog, warranty, median FPS, accessible carousel');
+  console.log('PASS catalog, warranty, IDEN PC FPS, accessible carousel');
   await context.close();
 
   assert.deepEqual([...orderTargets].sort(), [
