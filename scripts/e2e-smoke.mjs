@@ -70,7 +70,9 @@ try {
   assert.equal(await page.locator('.pc-card').count(), 8);
   assert.equal(await page.locator('.pc-card .pc-model-link').count(), 8);
   assert.equal(await page.locator('.pc-card .consult-menu').count(), 8);
-  assert.equal(await page.locator('.pc-fps .fps-sub').count(), 8);
+  assert.equal(await page.locator('.pc-fps .fps-sub').count(), 3);
+  assert.ok((await page.locator('.pc-price').allTextContents()).every(s => s === 'Цена по запросу'));
+  assert.equal(await page.locator('#amd-group .pc-card[data-budget="2"] .spec-value').filter({ hasText: '16 ГБ DDR5 (1×16)' }).count(), 1);
   const subs = await page.locator('.pc-fps .fps-sub').allInnerTexts();
   assert.ok(subs.every(s => s.includes('Медианный FPS по 10 играм')));
   const warranty = page.locator('.hero-stat-value[data-count="12"]');
