@@ -7,6 +7,7 @@ import PortfolioImage from '../../components/portfolio/PortfolioImage.astro';
 import {
   buildName, buildPath, formatNumber, homeCrumb, orderPath, portfolioCrumb, realBuilds, type RealBuild,
 } from '../../lib/portfolio';
+import { reviews, reviewsPath } from '../../lib/reviews';
 
 export function getStaticPaths() {
   return realBuilds.map(build => ({ params: { slug: build.slug }, props: { build } }));
@@ -15,6 +16,7 @@ interface Props { build: RealBuild }
 const { build } = Astro.props;
 const { components, images, superposition, occt, furmark, memtest86 } = build;
 const cyberpunk = build.cyberpunk_2077;
+const review = reviews.find(item => item.relatedBuild === build.slug);
 const name = buildName(build);
 const resolution = build.target_resolution?.split(' (')[0];
 const resolutionLabel = build.slug === '9800x3d-rtx-5070-ti' ? 'Целевое разрешение' : 'Рекомендация по разрешению';
@@ -39,7 +41,7 @@ const related = realBuilds.filter(other => other.slug !== build.slug && other.su
   crumbs={[homeCrumb, portfolioCrumb, { name, path: buildPath(build.slug) }]}
   image={images.cover}
   type="Article"
-  publishedSource={build.telegram}
+  publishedSource={build.telegram ?? undefined}
 >
   <section class="product-hero">
     <div>
@@ -52,7 +54,13 @@ const related = realBuilds.filter(other => other.slug !== build.slug && other.su
       <div class="product-actions">
         <a class="product-primary" href={build.slug === '9800x3d-rtx-5080' ? '/#build' : orderPath}>Рассчитать похожую сборку</a>
       </div>
-      <p class="portfolio-source"><a href={build.telegram}>Оригинал в Telegram</a></p>
+      {build.telegram && (
+        <p class="portfolio-source">
+          <a href={build.telegram}>Оригинал в Telegram</a>
+          {build.telegram_additional?.map((url, index) => <> · <a href={url}>Пост {index + 2}</a></>)}
+        </p>
+      )}
+      {review && <p class="portfolio-source"><a href={`${reviewsPath}#${review.id}`}>Отзыв владельца этой сборки</a></p>}
     </div>
     <div class:list={['product-hero-image', images.cover.width > images.cover.height && 'portfolio-hero-landscape']}>
       <PortfolioImage image={images.cover} small={images.small} sizes="(max-width: 520px) calc(100vw - 36px), 430px" priority />
@@ -71,6 +79,22 @@ const related = realBuilds.filter(other => other.slug !== build.slug && other.su
       </figure>
     </div>
   </section>
+
+  {images.gallery && (
+    <section class="product-section">
+      <div class="product-heading"><h2>Фотографии сборки</h2></div>
+      <div class="portfolio-grid">
+        {images.gallery.map(image => (
+          <div class="portfolio-card">
+            <a href={image.src}>
+              <PortfolioImage {image} />
+              <span class="portfolio-card-copy">{image.alt}</span>
+            </a>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section class="product-section" id="testy">
     <div class="product-heading"><h2>Тесты этой сборки</h2><span>Показатели Unigine Superposition относятся к синтетическому прогону {superposition.preset}.</span></div>
@@ -93,6 +117,7 @@ const related = realBuilds.filter(other => other.slug !== build.slug && other.su
               {occt.map(test => <li>{test.test} · {test.minutes} мин · {test.errors} ошибок{'status' in test && ` · ${test.status}`}</li>)}
             </ul>
             {build.max_cpu_sensor_c !== null && <p>Максимум по датчику {build.cpu_sensor} — {formatNumber(build.max_cpu_sensor_c)} °C.</p>}
+            {build.cpu_ccd1_max_c !== undefined && <p>Максимум по датчику CPU CCD1 (Tdie) — {formatNumber(build.cpu_ccd1_max_c)} °C.</p>}
             {images.occt && (
               <figure class="portfolio-extra-proof">
                 <a href={images.occt.src} aria-label="Открыть крупное фото результата OCCT">
@@ -136,8 +161,17 @@ const related = realBuilds.filter(other => other.slug !== build.slug && other.su
         {cyberpunk && (
           <section>
             <h3>Cyberpunk 2077</h3>
-            <p>На кадре игры — {cyberpunk.instant_fps} FPS в момент съёмки, {cyberpunk.cpu_c !== null && `CPU ${cyberpunk.cpu_c} °C, `}GPU {cyberpunk.gpu_c} °C.</p>
-            <p>Разрешение, пресет, трассировка лучей, масштабирование и генерация кадров неизвестны. По одному кадру среднюю частоту кадров определить нельзя.</p>
+            {cyberpunk.observed_fps ? (
+              <>
+                <p>В момент съёмки счётчик показывал {cyberpunk.observed_fps.join(' и ')} FPS.</p>
+                <p>Настройки игры не подтверждены.</p>
+              </>
+            ) : (
+              <>
+                <p>На кадре игры — {cyberpunk.instant_fps} FPS в момент съёмки, {cyberpunk.cpu_c !== null && `CPU ${cyberpunk.cpu_c} °C, `}GPU {cyberpunk.gpu_c} °C.</p>
+                <p>Разрешение, пресет, трассировка лучей, масштабирование и генерация кадров неизвестны. По одному кадру среднюю частоту кадров определить нельзя.</p>
+              </>
+            )}
             {images.cyberpunk && (
               <figure class="portfolio-extra-proof">
                 <a href={images.cyberpunk.src} aria-label="Открыть крупный кадр Cyberpunk 2077">
@@ -147,8 +181,34 @@ const related = realBuilds.filter(other => other.slug !== build.slug && other.su
             )}
           </section>
         )}
+        {build.ssd_health && images.diagnostics && (
+          <section>
+            <h3>Диагностика SSD</h3>
+            <p>Состояние по диагностике — {build.ssd_health.health_percent}%, температура на снимке — {build.ssd_health.temperature_c} °C.</p>
+            <figure class="portfolio-extra-proof">
+              <a href={images.diagnostics.src} aria-label="Открыть крупное фото диагностики SSD">
+                <PortfolioImage image={images.diagnostics} />
+              </a>
+            </figure>
+          </section>
+        )}
       </div>
     </div>
+    {images.testGallery && (
+      <details>
+        <summary>Дополнительные фотографии тестов</summary>
+        <div class="portfolio-grid">
+          {images.testGallery.map(image => (
+            <div class="portfolio-card">
+              <a href={image.src}>
+                <PortfolioImage {image} />
+                <span class="portfolio-card-copy">{image.alt}</span>
+              </a>
+            </div>
+          ))}
+        </div>
+      </details>
+    )}
   </section>
 
   <section class="product-section">

@@ -9,6 +9,7 @@ export interface Review {
   text: string;
   platform: string;
   originalUrl?: string;
+  relatedBuild?: string;
   copyUrl?: string;
   profileUrl?: string;
   sourceNote?: string;

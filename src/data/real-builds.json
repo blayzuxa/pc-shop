@@ -1,5 +1,323 @@
 [
   {
+    "slug": "5600-rtx-5060",
+    "cpu": "AMD Ryzen 5 5600",
+    "gpu": "Colorful iGame GeForce RTX 5060 Ultra DUO OC 8 GB",
+    "historical_price_rub": 107000,
+    "publication_date": "2026-12-05",
+    "telegram": null,
+    "components": {
+      "motherboard": "Gigabyte B550M K",
+      "ram": "KingSpec DDR4 16 GB (2×8), 3200 MT/s",
+      "ssd": "Colorful CN600 NVMe 512 GB",
+      "psu": "Super Flower Combat 650W 80+ Bronze",
+      "case": "Formula V Crystal Z8G Series 8ARGB",
+      "cooling": "DEEPCOOL AG400 BK ARGB V2"
+    },
+    "target_resolution": null,
+    "destination_city": null,
+    "superposition": {
+      "preset": "1080p Extreme",
+      "score": 7873,
+      "fps_min_avg_max": [
+        46.4,
+        58.89,
+        74.37
+      ],
+      "max_gpu_c": 61
+    },
+    "occt": [],
+    "max_cpu_sensor_c": null,
+    "cpu_sensor": null,
+    "furmark": {
+      "capture_clock": "00:15:05",
+      "minutes_at_capture_approx": 15.08,
+      "gpu_c_at_capture": 60.2,
+      "hotspot_c_at_capture": null,
+      "vram_c_at_capture": 54,
+      "gpu_utilization_at_capture_percent": 100,
+      "power_w_at_capture": 145,
+      "resolution": "1920 × 1061",
+      "antialiasing": false,
+      "avg_fps_at_capture": 153
+    },
+    "cyberpunk_2077": {
+      "observed_fps": [
+        99,
+        101
+      ]
+    },
+    "cyberpunk_settings_confirmed": false,
+    "ssd_health": {
+      "health_percent": 100,
+      "temperature_c": 40
+    },
+    "images": {
+      "cover": {
+        "src": "/images/builds/5600-rtx-5060/cover.webp",
+        "width": 960,
+        "height": 1280,
+        "alt": "Игровой ПК ScoutPC на AMD Ryzen 5 5600 и RTX 5060 с фиолетовой подсветкой"
+      },
+      "small": {
+        "src": "/images/builds/5600-rtx-5060/cover-480.webp",
+        "width": 480,
+        "height": 640,
+        "alt": "Игровой ПК ScoutPC на AMD Ryzen 5 5600 и RTX 5060 с фиолетовой подсветкой"
+      },
+      "detail": {
+        "src": "/images/builds/5600-rtx-5060/front.webp",
+        "width": 960,
+        "height": 1280,
+        "alt": "Вид спереди на ПК с фиолетовой подсветкой"
+      },
+      "benchmark": {
+        "src": "/images/builds/5600-rtx-5060/superposition.webp",
+        "width": 1400,
+        "height": 1050,
+        "alt": "Результат Superposition 1080p Extreme, 7873 баллов"
+      },
+      "furmark": {
+        "src": "/images/builds/5600-rtx-5060/furmark.webp",
+        "width": 1050,
+        "height": 1400,
+        "alt": "Показания FurMark на отметке 00:15:05"
+      },
+      "cyberpunk": {
+        "src": "/images/builds/5600-rtx-5060/cyberpunk.webp",
+        "width": 1400,
+        "height": 1050,
+        "alt": "Кадр Cyberpunk 2077 с показаниями счётчика FPS"
+      },
+      "diagnostics": {
+        "src": "/images/builds/5600-rtx-5060/diagnostics.webp",
+        "width": 1400,
+        "height": 1050,
+        "alt": "Диагностика компонентов, включая проверку SSD Colorful CN600 NVMe 512 GB"
+      },
+      "gallery": [
+        {
+          "src": "/images/builds/5600-rtx-5060/fans.webp",
+          "width": 960,
+          "height": 1280,
+          "alt": "Корпусные вентиляторы с фиолетовой подсветкой"
+        },
+        {
+          "src": "/images/builds/5600-rtx-5060/case.webp",
+          "width": 960,
+          "height": 1280,
+          "alt": "Корпус Formula V Crystal Z8G Series 8ARGB"
+        },
+        {
+          "src": "/images/builds/5600-rtx-5060/cooler.webp",
+          "width": 960,
+          "height": 1280,
+          "alt": "Кулер DEEPCOOL AG400 BK ARGB V2"
+        },
+        {
+          "src": "/images/builds/5600-rtx-5060/gpu.webp",
+          "width": 960,
+          "height": 1280,
+          "alt": "Видеокарта Colorful iGame GeForce RTX 5060 Ultra DUO OC 8 GB"
+        }
+      ],
+      "testGallery": [
+        {
+          "src": "/images/builds/5600-rtx-5060/superposition-wide.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": "Стенд с открытым окном результата Unigine Superposition"
+        },
+        {
+          "src": "/images/builds/5600-rtx-5060/furmark-wide.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": "Стенд во время прогона FurMark"
+        },
+        {
+          "src": "/images/builds/5600-rtx-5060/furmark-gpuz.webp",
+          "width": 1050,
+          "height": 1400,
+          "alt": "Показания FurMark и GPU-Z"
+        },
+        {
+          "src": "/images/builds/5600-rtx-5060/cyberpunk-wide.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": "Кадр Cyberpunk 2077 на тестовом стенде"
+        },
+        {
+          "src": "/images/builds/5600-rtx-5060/hwinfo.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": "Датчики и параметры комплектующих в HWiNFO"
+        },
+        {
+          "src": "/images/builds/5600-rtx-5060/hwinfo-wide.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": "Показания датчиков HWiNFO, общий план"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "7500f-rtx-5060",
+    "cpu": "AMD Ryzen 5 7500F",
+    "gpu": "MSI GeForce RTX 5060 VENTUS 3X OC 8 GB",
+    "historical_price_rub": 125000,
+    "publication_date": "2026-12-04",
+    "telegram": "https://t.me/ScoutPC/2280",
+    "telegram_additional": [
+      "https://t.me/ScoutPC/2281",
+      "https://t.me/ScoutPC/2282",
+      "https://t.me/ScoutPC/2283",
+      "https://t.me/ScoutPC/2284"
+    ],
+    "components": {
+      "motherboard": "ASUS PRIME B650M-K",
+      "ram": "DDR5 16 GB, 4800 MT/s (число модулей не подтверждено)",
+      "ssd": "Kingston NV3 NVMe 1 TB",
+      "psu": "1STPlayer ACK 650W 80+ Bronze",
+      "case": "1STPlayer MIKU Mi5",
+      "cooling": "Thermalright Assassin X120 Digital ARGB"
+    },
+    "target_resolution": null,
+    "destination_city": null,
+    "superposition": {
+      "preset": "1080p Extreme",
+      "score": 7946,
+      "fps_min_avg_max": [
+        46.92,
+        59.44,
+        74.06
+      ],
+      "max_gpu_c": 70
+    },
+    "occt": [
+      {
+        "test": "CPU + RAM",
+        "minutes": 30,
+        "errors": 0
+      }
+    ],
+    "max_cpu_sensor_c": 66.88,
+    "cpu_sensor": "CPU (Tctl/Tdie)",
+    "cpu_ccd1_max_c": 70.75,
+    "furmark": {
+      "capture_clock": "00:40:50",
+      "minutes_at_capture_approx": 40.83,
+      "gpu_c_at_capture": 70.1,
+      "hotspot_c_at_capture": null,
+      "vram_c_at_capture": 60,
+      "gpu_utilization_at_capture_percent": 100,
+      "power_w_at_capture": 145.1,
+      "resolution": "1920 × 1061",
+      "antialiasing": false,
+      "avg_fps_at_capture": 155
+    },
+    "cyberpunk_2077": {
+      "observed_fps": [
+        121
+      ]
+    },
+    "cyberpunk_settings_confirmed": false,
+    "ssd_health": {
+      "health_percent": 100,
+      "temperature_c": 23
+    },
+    "images": {
+      "cover": {
+        "src": "/images/builds/7500f-rtx-5060/cover.webp",
+        "width": 1400,
+        "height": 1050,
+        "alt": "Игровой ПК ScoutPC на AMD Ryzen 5 7500F и RTX 5060 с синей подсветкой"
+      },
+      "small": {
+        "src": "/images/builds/7500f-rtx-5060/cover-480.webp",
+        "width": 480,
+        "height": 360,
+        "alt": "Игровой ПК ScoutPC на AMD Ryzen 5 7500F и RTX 5060 с синей подсветкой"
+      },
+      "detail": {
+        "src": "/images/builds/7500f-rtx-5060/motherboard.webp",
+        "width": 1050,
+        "height": 1400,
+        "alt": "Материнская плата ASUS PRIME B650M-K"
+      },
+      "benchmark": {
+        "src": "/images/builds/7500f-rtx-5060/superposition.webp",
+        "width": 1400,
+        "height": 1050,
+        "alt": "Результат Superposition 1080p Extreme, 7946 баллов"
+      },
+      "furmark": {
+        "src": "/images/builds/7500f-rtx-5060/furmark.webp",
+        "width": 1050,
+        "height": 1400,
+        "alt": "Показания FurMark на отметке 00:40:50"
+      },
+      "cyberpunk": {
+        "src": "/images/builds/7500f-rtx-5060/cyberpunk.webp",
+        "width": 1400,
+        "height": 1050,
+        "alt": "Кадр Cyberpunk 2077 с показаниями счётчика FPS"
+      },
+      "diagnostics": {
+        "src": "/images/builds/7500f-rtx-5060/diagnostics.webp",
+        "width": 1400,
+        "height": 1050,
+        "alt": "Диагностика компонентов, включая проверку SSD Kingston NV3 NVMe 1 TB"
+      },
+      "gallery": [
+        {
+          "src": "/images/builds/7500f-rtx-5060/fans.webp",
+          "width": 1050,
+          "height": 1400,
+          "alt": "Корпусные вентиляторы с синей подсветкой"
+        },
+        {
+          "src": "/images/builds/7500f-rtx-5060/cooler.webp",
+          "width": 1050,
+          "height": 1400,
+          "alt": "Кулер Thermalright Assassin X120 Digital ARGB"
+        },
+        {
+          "src": "/images/builds/7500f-rtx-5060/gpu.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": "Видеокарта MSI GeForce RTX 5060 VENTUS 3X OC 8 GB"
+        }
+      ],
+      "testGallery": [
+        {
+          "src": "/images/builds/7500f-rtx-5060/superposition-wide.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": "Стенд с открытым окном результата Unigine Superposition"
+        },
+        {
+          "src": "/images/builds/7500f-rtx-5060/furmark-wide.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": "Стенд во время прогона FurMark"
+        },
+        {
+          "src": "/images/builds/7500f-rtx-5060/cyberpunk-wide.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": "Кадр Cyberpunk 2077 на тестовом стенде"
+        }
+      ],
+      "occt": {
+        "src": "/images/builds/7500f-rtx-5060/occt.webp",
+        "width": 1400,
+        "height": 1050,
+        "alt": "Результат 30-минутного прогона OCCT CPU + RAM без ошибок"
+      }
+    }
+  },
+  {
     "slug": "9800x3d-rtx-5080",
     "cpu": "Ryzen 7 9800X3D",
     "gpu": "MSI GeForce RTX 5080 Ventus 3X 16 ГБ",

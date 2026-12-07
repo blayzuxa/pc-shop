@@ -1,6 +1,6 @@
 ---
 import PortfolioImage from './portfolio/PortfolioImage.astro';
-import { formatDate } from '../lib/portfolio';
+import { buildPath, formatDate } from '../lib/portfolio';
 import type { Review } from '../lib/reviews';
 
 interface Props {
@@ -16,7 +16,8 @@ const sourceLabel = review.originalUrl ? 'Оригинал отзыва'
   : review.copyUrl ? 'Скриншот в Telegram' : 'Профиль на площадке';
 const quoteId = `review-quote-${review.id}`;
 ---
-<article class:list={['review-card', archive ? 'archive-review' : 'reveal']} data-review-id={review.id}>
+<article class:list={['review-card', archive ? 'archive-review' : 'reveal']} data-review-id={review.id}
+  id={archive && review.relatedBuild ? review.id : undefined}>
   {cover && (
     <a class="review-photo" href={cover.image.src} target="_blank" rel="noopener"
       data-review-photo={JSON.stringify(gallery)}
@@ -42,6 +43,7 @@ const quoteId = `review-quote-${review.id}`;
     <blockquote id={quoteId} class="review-text" cite={review.originalUrl}>«{review.text}»</blockquote>
     <button class="review-expand" type="button" aria-controls={quoteId} aria-expanded="false" hidden>Читать полностью</button>
   </div>
+  {review.relatedBuild && <a class="review-check" href={buildPath(review.relatedBuild)}>Комплектация и тесты этого ПК</a>}
   {sourceUrl && <a class="review-check" href={sourceUrl} target="_blank" rel="noopener noreferrer">{sourceLabel}<span aria-hidden="true">↗</span></a>}
 </article>
 

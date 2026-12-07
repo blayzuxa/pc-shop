@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://scoutpc.ru/</loc>
-        <lastmod>2026-12-02</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
@@ -60,19 +60,19 @@
     </url>
     <url>
         <loc>https://scoutpc.ru/sborki.html</loc>
-        <lastmod>2026-12-02</lastmod>
+        <lastmod>2026-12-07</lastmod>
     </url>
     <url>
         <loc>https://scoutpc.ru/sborki/9700x-rtx-5070.html</loc>
-        <lastmod>2026-11-29</lastmod>
+        <lastmod>2026-12-07</lastmod>
     </url>
     <url>
         <loc>https://scoutpc.ru/sborki/9800x3d-rtx-5070-ti.html</loc>
-        <lastmod>2026-11-29</lastmod>
+        <lastmod>2026-12-07</lastmod>
     </url>
     <url>
         <loc>https://scoutpc.ru/sborki/5600-rtx-3060-ti.html</loc>
-        <lastmod>2026-11-29</lastmod>
+        <lastmod>2026-12-07</lastmod>
     </url>
     <url>
         <loc>https://scoutpc.ru/sborki/7800x3d-rtx-5070-white.html</loc>
@@ -128,6 +128,14 @@
     </url>
     <url>
         <loc>https://scoutpc.ru/otzyvy.html</loc>
-        <lastmod>2026-12-02</lastmod>
+        <lastmod>2026-12-07</lastmod>
+    </url>
+    <url>
+        <loc>https://scoutpc.ru/sborki/5600-rtx-5060.html</loc>
+        <lastmod>2026-12-07</lastmod>
+    </url>
+    <url>
+        <loc>https://scoutpc.ru/sborki/7500f-rtx-5060.html</loc>
+        <lastmod>2026-12-07</lastmod>
     </url>
 </urlset>
