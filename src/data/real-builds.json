@@ -1,5 +1,140 @@
 [
   {
+    "slug": "14400f-rtx-5060",
+    "cpu": "Intel Core i5-14400F",
+    "gpu": "Colorful iGame GeForce RTX 5060 Ultra Duo OC 8 ГБ",
+    "historical_price_rub": 125000,
+    "publication_date": "2026-12-08",
+    "telegram": null,
+    "components": {
+      "motherboard": "MAXSUN Challenger B760M",
+      "ram": "GUDGA DDR4 32 ГБ (2 × 16 ГБ), 3200 MT/s",
+      "ssd": "Kingston NV3 M.2 NVMe 1 ТБ",
+      "psu": "1STPlayer ACK 650W White",
+      "cooling": "Thermalright Assassin X120 Digital ARGB White",
+      "case": "1STPlayer MIKU Mi5 White с 3 вентиляторами ARGB"
+    },
+    "target_resolution": null,
+    "destination_city": null,
+    "superposition": {
+      "preset": "1080p Extreme",
+      "score": 8244,
+      "fps_min_avg_max": [
+        47.76,
+        61.67,
+        77.92
+      ],
+      "max_gpu_c": 61,
+      "version": "1.1",
+      "resolution": "1920 × 1080",
+      "api": "DirectX",
+      "max_gpu_utilization_percent": 99
+    },
+    "occt": [
+      {
+        "test": "CPU + RAM",
+        "minutes": 30,
+        "errors": 0
+      }
+    ],
+    "max_cpu_sensor_c": 67,
+    "cpu_sensor": "CPU Package",
+    "furmark": {
+      "minutes_at_capture_approx": 16.75,
+      "capture_clock": "00:16:45",
+      "gpu_c_at_capture": 61,
+      "hotspot_c_at_capture": null,
+      "vram_c_at_capture": 56,
+      "gpu_utilization_at_capture_percent": 100,
+      "power_w_at_capture": 155,
+      "power_type": "board",
+      "api": "GL",
+      "resolution": "1920 × 1061",
+      "antialiasing": false,
+      "avg_fps_at_capture": 161
+    },
+    "cyberpunk_2077": {
+      "observed_fps": [
+        140
+      ]
+    },
+    "cyberpunk_settings_confirmed": false,
+    "ssd_health": {
+      "health_percent": 100,
+      "temperature_c": 28
+    },
+    "images": {
+      "cover": {
+        "src": "/images/builds/14400f-rtx-5060/cover.webp",
+        "width": 960,
+        "height": 1280,
+        "alt": "Белый игровой ПК ScoutPC с Intel Core i5-14400F, RTX 5060 и голубой подсветкой"
+      },
+      "small": {
+        "src": "/images/builds/14400f-rtx-5060/cover-480.webp",
+        "width": 480,
+        "height": 640,
+        "alt": "Белый игровой ПК ScoutPC с Intel Core i5-14400F, RTX 5060 и голубой подсветкой"
+      },
+      "detail": {
+        "src": "/images/builds/14400f-rtx-5060/detail.webp",
+        "width": 960,
+        "height": 1280,
+        "alt": "Белая башня Thermalright Assassin X120 Digital и видеокарта Colorful iGame RTX 5060"
+      },
+      "benchmark": {
+        "src": "/images/builds/14400f-rtx-5060/superposition.webp",
+        "width": 1800,
+        "height": 1350,
+        "alt": "Результат Superposition 1080p Extreme: 8 244 балла"
+      },
+      "occt": {
+        "src": "/images/builds/14400f-rtx-5060/occt.webp",
+        "width": 1800,
+        "height": 1350,
+        "alt": "OCCT CPU + RAM, 30 минут без ошибок, максимум CPU Package 67 °C"
+      },
+      "furmark": {
+        "src": "/images/builds/14400f-rtx-5060/furmark.webp",
+        "width": 1350,
+        "height": 1800,
+        "alt": "Показания FurMark и GPU-Z на отметке 16 минут 45 секунд"
+      },
+      "cyberpunk": {
+        "src": "/images/builds/14400f-rtx-5060/cyberpunk.webp",
+        "width": 1800,
+        "height": 1350,
+        "alt": "Кадр Cyberpunk 2077 со счётчиком на 140 FPS"
+      },
+      "diagnostics": {
+        "src": "/images/builds/14400f-rtx-5060/ssd.webp",
+        "width": 852,
+        "height": 504,
+        "alt": "Диагностика Kingston NV3: состояние 100%, температура 28 °C"
+      },
+      "gallery": [
+        {
+          "src": "/images/builds/14400f-rtx-5060/front.webp",
+          "width": 960,
+          "height": 1280,
+          "alt": "Белый корпус 1STPlayer MIKU Mi5 с голубой подсветкой"
+        },
+        {
+          "src": "/images/builds/14400f-rtx-5060/fans.webp",
+          "width": 960,
+          "height": 1280,
+          "alt": "Корпусные вентиляторы с голубой подсветкой"
+        },
+        {
+          "src": "/images/builds/14400f-rtx-5060/cooler.webp",
+          "width": 960,
+          "height": 1280,
+          "alt": "Дисплей температуры на белом кулере Thermalright Assassin X120 Digital"
+        }
+      ]
+    }
+  },
+  {
     "slug": "5600-rtx-5060",
     "cpu": "AMD Ryzen 5 5600",
     "gpu": "Colorful iGame GeForce RTX 5060 Ultra DUO OC 8 GB",
