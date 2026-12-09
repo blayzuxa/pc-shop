@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import shell from '../content/apgreyd-i-obsluzhivanie-pk-krasnodar.html?raw';
+import '../styles/apgreyd-i-obsluzhivanie-pk-krasnodar.css';
+import { enhanceNavigation } from '../lib/navigation';
+import { buildServiceSchema } from '../lib/schema';
+import { localServices, serviceLabels, type LocalServiceSlug } from '../data/local-services';
+interface Props { slug: LocalServiceSlug }
+const { slug } = Astro.props;
+const service = localServices[slug];
+const canonical = 'https://scoutpc.ru/' + slug + '.html';
+const hero = shell.indexOf('<section class="section hero-section"');
+const footer = shell.indexOf('<footer class="footer"');
+if (hero < 0 || footer < 0) throw new Error('Local service shell not found');
+const start = enhanceNavigation(shell.slice(0, hero).replace(/<nav class="breadcrumb-nav"[\s\S]*?<\/nav>/, ''));
+const end = enhanceNavigation(shell.slice(footer));
+const image = (slug === 'skupka-kompyuterov-krasnodar' || slug === 'trade-in-kompyuterov-krasnodar') ? '/images/scoutpc-buyback-final.avif' : '/images/scoutpc-service.webp';
+const schema = buildServiceSchema({ name: service.h1 + ' в Краснодаре', serviceType: service.h1, description: service.description, url: canonical, breadcrumbName: service.h1, faqs: service.faqs.map(([question, answer]) => ({question, answer})) });
+---
+<BaseLayout title={service.title} description={service.description} canonical={canonical} page={slug} pageScript={false}>
+  <Fragment slot="head">
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="ScoutPC" />
+    <meta property="og:title" content={service.title} />
+    <meta property="og:description" content={service.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={'https://scoutpc.ru'+image} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+  <Fragment set:html={start} />
+  <main>
+    <nav class="breadcrumb-nav" aria-label="Хлебные крошки"><a href="/">Главная</a> → <span aria-current="page">{service.h1}</span></nav>
+    <section class="section hero-section" id="page-hero" style="min-height:0;padding-top:30px">
+      <div class="container"><div class="hero-grid">
+        <div class="hero-text">
+          <div class="hero-badge"><span class="dot"></span> КРАСНОДАР • {service.badge}</div>
+          <h1 class="hero-title"><span class="title-line-sm">{service.h1}</span> <span class="hero-title-lg highlight">в Краснодаре</span></h1>
+          <p class="hero-subtitle">{service.intro}</p>
+          <div class="hero-buttons"><a class="btn btn-primary" href="https://t.me/Scout_PC" target="_blank" rel="noopener noreferrer">Написать в Telegram</a><a class="btn btn-outline" href="tel:+79531171331">Позвонить</a></div>
+        </div>
+        <div class="hero-visual"><div class="hero-visual-glow"></div><div class="hero-visual-frame"><img src={image} alt={'ScoutPC — '+service.badge.toLowerCase()} width="800" height="800" decoding="async" fetchpriority="high" /></div></div>
+      </div></div>
+    </section>
+    <section class="section" id="services"><div class="container">
+      <div class="section-header"><h2 class="section-title">{service.section}</h2></div>
+      <div class="steps-grid">{service.cards.map(([name, description]) => <article class="glass-card step-card"><h3>{name}</h3><p>{description}</p></article>)}</div>
+    </div></section>
+    <section class="section" id="process"><div class="container">
+      <div class="section-header"><h2 class="section-title">Как проходит <span class="accent">работа</span></h2></div>
+      <div class="glass-card" style="padding:24px"><p>{service.flow}</p><h3 style="margin-top:20px">Стоимость и условия</h3><p>{service.price}</p></div>
+    </div></section>
+    <section class="section" id="faq-local"><div class="container"><div class="section-header"><h2 class="section-title">Частые <span class="accent">вопросы</span></h2></div>
+      <div class="faq-list">{service.faqs.map(([question, answer]) => <details class="glass-card" style="padding:18px 22px"><summary style="cursor:pointer;font-weight:600">{question}</summary><p style="margin-top:12px">{answer}</p></details>)}</div>
+    </div></section>
+    <section class="section" id="related"><div class="container"><div class="section-header"><h2 class="section-title">Другие услуги ScoutPC</h2></div>
+      <div class="hero-buttons" style="flex-wrap:wrap">{service.related.map(route => <a class="btn btn-outline" href={'/'+route+'.html'}>{serviceLabels[route as keyof typeof serviceLabels]}</a>)}</div>
+    </div></section>
+    <section class="section" id="cta-local"><div class="container"><div class="glass-card page-cta-card">
+      <h2 class="section-title">Свяжитесь с ScoutPC</h2><p class="section-desc">Краснодар, ул. Селезнёва, 136. Вторник–воскресенье, 10:00–18:00. Согласуйте визит заранее.</p>
+      <div class="hero-buttons"><a class="btn btn-primary" href="https://t.me/Scout_PC" target="_blank" rel="noopener noreferrer">Telegram →</a><a class="btn btn-outline" href="https://yandex.ru/maps/org/scout_pc/11574117534/" target="_blank" rel="noopener noreferrer">На карте</a></div>
+    </div></div></section>
+  </main>
+  <Fragment set:html={end} />
+</BaseLayout>

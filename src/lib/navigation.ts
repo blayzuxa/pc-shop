@@ -4,7 +4,7 @@ import { reviewsPath } from './reviews';
 const desktopNavigation = `<ul class="nav-menu">
 <li><a href="/#catalog">Модели ПК</a></li>
 <li><a href="/sborka-pk-krasnodar.html">Сборка на заказ</a></li>
-<li><a href="/apgreyd-i-obsluzhivanie-pk-krasnodar.html">Апгрейд</a></li>
+<li><a href="/remont-kompyuterov-krasnodar.html">Сервис ПК</a></li>
 <li><a href="/vykup-videokart-i-komplektuyushchih-krasnodar.html">Выкуп и Trade-in</a></li>
 <li><a href="${portfolioPath}">Реальные сборки</a></li>
 <li><a href="${reviewsPath}">Отзывы</a></li>
@@ -12,6 +12,7 @@ const desktopNavigation = `<ul class="nav-menu">
 
 const mobileNavigation = `<a class="mobile-overlay-link" href="/#catalog"><span>Модели ПК</span><span class="arrow">→</span></a>
 <a class="mobile-overlay-link" href="/sborka-pk-krasnodar.html"><span>Сборка на заказ</span><span class="arrow">→</span></a>
+<a class="mobile-overlay-link" href="/remont-kompyuterov-krasnodar.html"><span>Ремонт и диагностика</span><span class="arrow">→</span></a>
 <a class="mobile-overlay-link" href="/apgreyd-i-obsluzhivanie-pk-krasnodar.html"><span>Апгрейд и обслуживание</span><span class="arrow">→</span></a>
 <a class="mobile-overlay-link" href="/vykup-videokart-i-komplektuyushchih-krasnodar.html"><span>Выкуп и Trade-in</span><span class="arrow">→</span></a>
 <a class="mobile-overlay-link" href="${portfolioPath}"><span>Реальные сборки</span><span class="arrow">→</span></a>
@@ -21,7 +22,12 @@ const mobileNavigation = `<a class="mobile-overlay-link" href="/#catalog"><span>
 const footerNavigation = `<div class="footer-links">
 <a href="/#catalog">Модели ПК</a>
 <a href="/sborka-pk-krasnodar.html">Сборка на заказ</a>
-<a href="/apgreyd-i-obsluzhivanie-pk-krasnodar.html">Апгрейд</a>
+<a href="/remont-kompyuterov-krasnodar.html">Ремонт компьютеров</a>
+<a href="/diagnostika-kompyutera-krasnodar.html">Диагностика ПК</a>
+<a href="/chistka-kompyutera-krasnodar.html">Чистка и замена термопасты</a>
+<a href="/apgreyd-i-obsluzhivanie-pk-krasnodar.html">Апгрейд ПК</a>
+<a href="/skupka-kompyuterov-krasnodar.html">Скупка компьютеров</a>
+<a href="/trade-in-kompyuterov-krasnodar.html">Trade-in компьютеров</a>
 <a href="/vykup-videokart-i-komplektuyushchih-krasnodar.html">Выкуп и Trade-in</a>
 <a href="${portfolioPath}">Реальные сборки ScoutPC</a>
 <a href="${reviewsPath}">Отзывы</a>

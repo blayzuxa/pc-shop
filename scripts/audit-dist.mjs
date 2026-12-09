@@ -3,6 +3,7 @@ import path from 'node:path';
 
 const routes = ['index.html','404.html','sborka-pk-krasnodar.html','igrovye-kompyutery-krasnodar.html','apgreyd-i-obsluzhivanie-pk-krasnodar.html','vykup-videokart-i-komplektuyushchih-krasnodar.html','scout-start.html','scout-gamer.html','scout-pro.html','scout-elite.html','privacy-policy.html','pdn-consent.html','terms.html'];
 const errors = [];
+const localServices = ["remont-kompyuterov-krasnodar.html","diagnostika-kompyutera-krasnodar.html","chistka-kompyutera-krasnodar.html","skupka-kompyuterov-krasnodar.html","trade-in-kompyuterov-krasnodar.html"];
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');
 const indexedRoutes = new Map();
 for (const [, loc] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
@@ -26,6 +27,14 @@ for (const route of outputRoutes) {
       errors.push(`${route}: noindex page in the sitemap`);
     }
   } catch { errors.push(`${route}: missing output`); }
+}
+for (const route of localServices) {
+  const html = await readFile(path.join('dist', route), 'utf8');
+  if ((html.match(/<h1\b/g) || []).length !== 1) errors.push(route + ': expected one H1');
+  if (!html.includes('application/ld+json') || !html.includes('tel:+79531171331')) errors.push(route + ': missing service schema or contact');
+  if (!indexedRoutes.has(route)) errors.push(route + ': not indexed in sitemap');
+  const homepage = await readFile('dist/index.html', 'utf8');
+  if (!homepage.includes('href="/' + route + '"')) errors.push(route + ': missing homepage link');
 }
 for (const file of ['dist/robots.txt','dist/sitemap.xml']) {
   try { await access(file); } catch { errors.push(`${file}: missing`); }

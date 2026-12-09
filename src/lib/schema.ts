@@ -6,7 +6,7 @@ export const scoutPcBusiness = {
   taxID: '010517235460',
   identifier: { '@type': 'PropertyValue', propertyID: 'ОГРНИП', value: '320010500022017' },
   url: 'https://scoutpc.ru/',
-  description: 'Сборка игровых ПК на заказ в Краснодаре, апгрейд и обслуживание компьютеров.',
+  description: 'Сборка игровых ПК на заказ, модульный ремонт, диагностика, апгрейд, обслуживание и выкуп компьютеров в Краснодаре.',
   image: 'https://scoutpc.ru/images/optimized/pc7-960-v2.webp',
   logo: 'https://scoutpc.ru/images/optimized/logo-circle-96.webp',
   telephone: '+79531171331',
