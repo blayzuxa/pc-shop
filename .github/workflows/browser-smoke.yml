@@ -1,33 +1,67 @@
 name: ScoutPC browser smoke tests
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'public/**'
-      - 'scripts/**'
-      - '.github/workflows/browser-smoke.yml'
   pull_request:
     branches: [main]
+  push:
+    branches: [main]
   workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        default: false
+        description: Publish tested dist to GitHub Pages from main
+
 permissions:
   contents: read
+
+concurrency:
+  group: scoutpc-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+
 jobs:
   browser-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - run: npm run build
-      - run: node scripts/audit-dist.mjs
-      - name: Install test browser
-        run: npx --no-install playwright install --with-deps chromium
-      - name: Test site behaviors on desktop and mobile
+      - run: npm test
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Test the exact artifact to be deployed
         run: |
-          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist >/tmp/scoutpc-smoke.log 2>&1 &
-          node scripts/e2e-smoke.mjs
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist > /tmp/scoutpc.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 8 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4173/sitemap.xml -o /dev/null
+          npm run test:browser
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+        with:
+          path: dist
+
+  publish:
+    needs: browser-smoke
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Reject stale commits and legacy publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" = workflow
+      - uses: actions/deploy-pages@v4
+        id: deployment
