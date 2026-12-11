@@ -103,8 +103,10 @@ async function checkModels() {
       assert.match(draft, idPattern);
       for (const value of [...item.parts, item.price, item.path, platform]) assert.ok(draft.includes(value), value);
     }
+    await page.evaluate(() => { location.hash = 'variants'; });
+    assert.equal(hero, await page.locator('.product-primary').getAttribute('href'));
     const customize = await page.locator('[data-customize]').getAttribute('href');
-    await page.goto(base + customize);
+    await page.goto(new URL(customize, base).href);
     assert.equal(await page.locator('[data-group=platform] [aria-pressed=true]').textContent(), platform);
     assert.equal(await page.inputValue('#builderBudgetAmount'), item.price.replace(/\s₽$/, '').replaceAll('\u00a0', ' '));
     const details = await page.locator('#builderContext').textContent();
@@ -161,6 +163,9 @@ async function checkRequests() {
     const href = await page.locator('main .product-primary').getAttribute('href');
     await page.goto(base + href);
     const context = await page.innerText('#builderContext');
+    assert.equal(await page.inputValue('#builderBudgetAmount'), '');
+    assert.equal(await page.locator('[data-group=platform] [aria-pressed=true]').textContent(),
+      build.cpu.startsWith('Intel') ? 'Intel' : 'AMD');
     for (const value of [build.cpu, build.gpu, build.slug + '.html']) assert.ok(context.includes(value), value);
   }
   await page.close();

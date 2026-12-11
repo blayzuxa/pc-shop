@@ -19,12 +19,13 @@
     const MIN = 60000, MAX = 500000, STEP = 5000;
     const key = new URLSearchParams(location.search).get('selection');
     const preset = JSON.parse(builder.dataset.presets).find(item => item.key === key);
-    let budget = preset?.budget ?? 150000, extra = 0, budgetValid = true;
+    let budget = preset?.budget ?? 150000, extra = 0, budgetValid = !preset?.requireBudget;
     if (preset) {
         const context = get('builderContext');
         context.textContent = 'Ориентир: ' + preset.details + '\nВы можете изменить платформу и бюджет.';
         context.hidden = false;
         answers.platform = preset.platform || '';
+        answers.goal = preset.goal || '';
     }
     const amount = get('builderBudgetAmount'), range = get('builderBudgetRange');
     const minus = get('builderBudgetMinus'), plus = get('builderBudgetPlus');
@@ -51,7 +52,7 @@
         });
     }
     function renderBudget(write = true) {
-        if (write) amount.value = format(budget);
+        if (write) amount.value = budgetValid ? format(budget) : '';
         range.value = String(Math.round(budget / STEP) * STEP);
         range.style.setProperty('--progress', ((Number(range.value) - MIN) / (MAX - MIN) * 100) + '%');
         range.setAttribute('aria-valuetext', rub(Number(range.value)));
@@ -131,13 +132,13 @@
         const comment = get('builderComment').value.trim();
         const lines = [
             ['Заявка', requestId],
-            ...preset ? [['Ориентир', preset.details]] : [],
+            ...(preset ? [['Ориентир', preset.details]] : []),
             ['Платформа', answers.platform],
             ['Бюджет', rub(budget)],
             ['Максимальный бюджет', rub(budget + extra)],
             ['Задача', answers.goal],
             ['Подсветка', answers.rgb || '—'],
-            ...comment ? [['Пожелания', comment]] : [],
+            ...(comment ? [['Пожелания', comment]] : []),
             ['Источник перехода', window.scoutpcLeadSource()],
         ];
         summaryBox.replaceChildren();

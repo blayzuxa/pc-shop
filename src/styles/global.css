@@ -107,8 +107,6 @@ body:has(.privacy-consent.is-visible) .mobile-sticky-cta { visibility: hidden; }
   body .product-hero .h1-specs { font-size: .86rem; }
   body .full-catalog .catalog-intro { line-height: 1.45; }
   body .full-catalog .catalog-filters { margin-top: 14px; }
-}
-@media (max-width: 620px) and (max-height: 680px) {
   body .breadcrumb-nav { padding-top: 92px; }
   body .full-catalog .catalog-breadcrumb { margin-bottom: 12px; }
   body .full-catalog .catalog-intro { margin-top: 8px; }

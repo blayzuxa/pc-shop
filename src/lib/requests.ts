@@ -28,11 +28,12 @@ export const requestPresets = [
   ...models.map(({ key, details, platform, budget }) => ({ key, details, platform, budget })),
   ...realBuilds.map(build => ({
     key: build.slug,
-    platform: build.cpu.startsWith('Intel') ? 'Intel' : 'AMD',
+    platform: /^Intel/.test(build.cpu) ? 'Intel' : /Ryzen|AMD/.test(build.cpu) ? 'AMD' : '',
+    requireBudget: true,
     details: ['Пример из портфолио: ' + build.slug, build.cpu + ' / ' + build.gpu,
       siteUrl + buildPath(build.slug)].join('\n'),
   })),
-  ...gameGuides.map(game => ({ key: 'game-' + game.slug, details: 'Игра: ' + game.name })),
+  ...gameGuides.map(game => ({ key: 'game-' + game.slug, goal: 'Игры', details: 'Игра: ' + game.name })),
 ];
 
 export function renderModelLinks(html: string) {

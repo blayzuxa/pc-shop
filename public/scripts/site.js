@@ -118,7 +118,8 @@
     try {
       const utm = new URLSearchParams(location.search).get('utm_source');
       if (utm && utm.trim()) {
-        const source = utmSourceLabels[utm.trim().toLowerCase().replace(/[\s-]+/g, '_')];
+        const key = utm.trim().toLowerCase().replace(/[\s-]+/g, '_');
+        const source = Object.hasOwn(utmSourceLabels, key) ? utmSourceLabels[key] : null;
         return { label: source || 'Другая метка', via: 'utm' };
       }
       if (!document.referrer) return null;
@@ -181,7 +182,7 @@
     const url = new URL(link.href);
     const text = url.searchParams.get('text');
     url.searchParams.set('text', [
-      'Заявка ' + references.get(key), text, 'Источник перехода: ' + window.scoutpcLeadSource(),
+      'Заявка: ' + references.get(key), text, 'Источник перехода: ' + window.scoutpcLeadSource(),
     ].join('\n'));
     link.href = url.href;
   });
@@ -191,6 +192,7 @@
   if (variants.length) {
     const defaultKey = document.querySelector('[data-current-quote]').dataset.quote;
     const syncVariant = () => {
+      if (location.hash === '#variants') return;
       const card = variants.find(el => '#' + el.id === location.hash)
         || variants.find(el => el.querySelector('[data-quote]').dataset.quote === defaultKey);
       const quote = card.querySelector('[data-quote]');
