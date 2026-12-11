@@ -8,6 +8,7 @@
     "optimize:css": "node scripts/prune-css.mjs",
     "build": "npm run optimize:css && astro check && astro build",
     "check": "astro check && node scripts/audit-site.mjs",
+    "test:browser": "node scripts/e2e-p1.mjs && node scripts/e2e-smoke.mjs",
     "test": "npm run build && node scripts/audit-dist.mjs"
   },
   "dependencies": {

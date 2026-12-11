@@ -43,30 +43,6 @@ const modelShortcuts = `<nav class="model-shortcuts" aria-label="Страниц�
 <a href="/scout-elite.html">Scout Elite</a>
 </nav>`;
 
-const productUrls = [
-  '/scout-start.html',
-  '/scout-gamer.html',
-  '/scout-pro.html',
-  '/scout-elite.html',
-  '/scout-start.html',
-  '/scout-gamer.html',
-  '/scout-pro.html',
-  '/scout-elite.html',
-];
-
-function linkProductButtons(content: string): string {
-  let index = 0;
-  return content.replace(
-    /<span class="consult-dropdown pc-consult-dropdown">\s*<button class="btn btn-outline consult-trigger" type="button">Подробнее о сборке<\/button>[\s\S]*?<\/span>\s*<\/span>/g,
-    () => {
-      const url = productUrls[index++];
-      return url
-        ? `<a class="btn btn-outline pc-model-link" href="${url}">Страница модели →</a>`
-        : '';
-    },
-  );
-}
-
 export function enhanceNavigation(content: string): string {
   const enhanced = content
     .replace(/<ul class="nav-menu">[\s\S]*?<\/ul>/, desktopNavigation)
@@ -95,16 +71,5 @@ export function enhanceNavigation(content: string): string {
       '$1\n<a class="consult-phone-link" href="tel:+79531171331"><span class="consult-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.92z"/></svg></span> +7 953 117-13-31</a>',
     );
 
-  return linkProductButtons([
-    ['🎮 Scout Start', '/scout-start.html'],
-    ['⚔ Scout Gamer', '/scout-gamer.html'],
-    ['🔥 Scout Pro', '/scout-pro.html'],
-    ['👑 Scout Elite', '/scout-elite.html'],
-  ].reduce(
-    (html, [label, url]) => html.replaceAll(
-      `<h3 class="pc-card-title">${label}</h3>`,
-      `<h3 class="pc-card-title"><a href="${url}" style="color: inherit; text-decoration: none;">${label}</a></h3>`,
-    ),
-    enhanced,
-  ));
+  return enhanced;
 }

@@ -1,11 +1,12 @@
 ---
+import { modelRequest } from '../lib/requests';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import shell from '../content/apgreyd-i-obsluzhivanie-pk-krasnodar.html?raw';
 import { enhanceNavigation } from '../lib/navigation';
 import { scoutPcBusiness } from '../lib/schema';
 import { gameGuides } from '../data/game-guides';
 import { buildName, buildPath, gamePath, portfolioPath, realBuilds } from '../lib/portfolio';
-import { products, shortCpu, shortGpu, formatCatalogPrice, familyStartingPrice, type ProductFamily, type ProductVariant } from '../data/products';
+import { products, shortCpu, shortGpu, formatCatalogPrice, familyStartingPrice, type ProductFamily } from '../data/products';
 import '../styles/apgreyd-i-obsluzhivanie-pk-krasnodar.css';
 import '../styles/product.css';
 import '../styles/contact.css';
@@ -24,7 +25,7 @@ const h1Text = `Игровой ПК ${product.name} (${cpuName} / ${gpuName} / $
 const titleText = `${product.name} — ${cpuName} / ${gpuName.replace(/ \d+GB$/, '')} | ScoutPC`;
 const guides = gameGuides.filter(guide => product.guideSlugs.includes(guide.slug));
 const caseStudy = realBuilds.find(build => build.slug === product.relatedBuild);
-const description = `Игровой ПК ${product.name} (${cpuName}, ${gpuName}): Краснодар, 3 часа стресс-тестов, гарантия 12 месяцев, доставка СДЭК. Ориентировочная цена от ${formatCatalogPrice(familyStartingPrice(product))}.`;
+const description = `Игровой ПК ${product.name} (${cpuName}, ${gpuName}): Краснодар, 3 часа стресс-тестов, гарантия 12 месяцев, доставка СДЭК. Ориентировочная цена ${formatCatalogPrice(primary.price)}.`;
 const firstSectionIndex = shell.indexOf('<section class="section hero-section"');
 const footerIndex = shell.indexOf('<footer class="footer"');
 const shellStart = enhanceNavigation((firstSectionIndex >= 0 ? shell.slice(0, firstSectionIndex) : '').replace(/<nav class="breadcrumb-nav"[\s\S]*?<\/nav>/, ''));
@@ -81,11 +82,7 @@ const schema = {
   ],
 };
 const head = `<meta name="theme-color" content="#040406"><meta property="og:type" content="product"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="ScoutPC"><meta property="og:title" content="${titleText}"><meta property="og:description" content="${description}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="https://scoutpc.ru/images/og/${product.slug}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${h1Text}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${JSON.stringify(schema)}</script>`;
-const quoteLink = (variant: ProductVariant) => {
-  const message = `Здравствуйте! Интересует игровой ПК ${product.name} (${shortGpu(variant.gpu)}, ${shortCpu(variant.cpu)}). Хочу уточнить актуальную комплектацию и стоимость.`;
-  return `https://t.me/Scout_PC?text=${encodeURIComponent(message)}`;
-};
-const telegramLink = quoteLink(primary);
+const selected = modelRequest(product, primary);
 ---
 <BaseLayout title={titleText} description={description} canonical={canonical} headHtml={head} page={product.slug} pageScript={false}>
   <Fragment set:html={shellStart} />
@@ -96,8 +93,9 @@ const telegramLink = quoteLink(primary);
         <p class="product-kicker">SCOUTPC · КРАСНОДАР</p>
         <h1>Игровой ПК <span>{product.name}</span><span class="h1-specs">({cpuName} / {gpuName} / {primary.memory})</span></h1>
         <p class="product-lead">{product.summary}</p>
-        <div class="product-price">от {formatCatalogPrice(familyStartingPrice(product))}</div>
-        <div class="product-actions"><a class="product-primary" href={telegramLink} target="_blank">Уточнить цену</a><a href="tel:+79531171331">+7 953 117-13-31</a><a href="#variants">Сравнить AMD и Intel</a></div>
+        <div class="product-price">{primary.platform} · {formatCatalogPrice(primary.price)}</div>
+        <div class="product-actions"><a class="product-primary" data-quote={selected.key} data-current-quote href={selected.quote} rel="noopener" target="_blank">Уточнить цену</a><a href="tel:+79531171331">+7 953 117-13-31</a><a href="#variants">Сравнить AMD и Intel</a></div>
+        <p class="product-note"><a class="editorial-link" data-customize href={selected.customize}>Изменить конфигурацию</a></p>
         <p class="product-note">Фото иллюстрируют серию. Итоговую комплектацию, смету и сроки согласуем перед заказом.</p>
       </div>
       <div class="product-hero-image">
@@ -109,14 +107,16 @@ const telegramLink = quoteLink(primary);
     <section class="product-section" id="variants">
       <div class="product-heading"><p>Два варианта платформы</p><h2>{product.name}: Intel и AMD — выберите платформу</h2><span>Подскажем, какой вариант лучше подходит под ваши игры, задачи и будущий апгрейд.</span></div>
       <div class="variant-grid">
-        {product.variants.map((variant) => (
-          <article class="variant-card" id={`platform-${variant.platform.toLowerCase()}`}>
+        {product.variants.map((variant) => {
+          const request = modelRequest(product, variant);
+          return (
+          <article class="variant-card" data-specs={`(${shortCpu(variant.cpu)} / ${shortGpu(variant.gpu)} / ${variant.memory})`} id={`platform-${variant.platform.toLowerCase()}`}>
             <picture><img src={variant.image} srcset={`${variant.image480} 480w, ${variant.image} 960w`}
               sizes="(max-width: 620px) calc(100vw - 36px), 210px" loading="lazy" decoding="async"
               width="960" height="1280" alt={`Корпус и оформление серии ${product.name}`} /></picture>
-            <div class="variant-copy"><p class="variant-platform">{variant.platform}</p><h3>{product.name} · {variant.platform}</h3><p class="variant-fps"><strong>{formatCatalogPrice(variant.price)}</strong><span>ориентировочная цена</span></p><dl><div><dt>Процессор</dt><dd>{variant.cpu}</dd></div><div><dt>Видеокарта</dt><dd>{variant.gpu}</dd></div><div><dt>Память</dt><dd>{variant.memory}</dd></div><div><dt>Накопитель</dt><dd>{variant.storage}</dd></div><div><dt>Материнская плата</dt><dd>{variant.motherboard}</dd></div><div><dt>Охлаждение</dt><dd>{variant.cooling}</dd></div><div><dt>Блок питания</dt><dd>{variant.powerSupply}</dd></div><div><dt>Корпус</dt><dd>{variant.chassis}</dd></div></dl><p class="variant-fps"><strong>{variant.averageFps} FPS</strong><span>средний FPS · Full HD · <a href="https://iden-pc.ru/catalog" target="_blank" rel="noopener">данные IDEN PC</a></span></p><a class="editorial-link" href={quoteLink(variant)} target="_blank" rel="noopener">Уточнить цену · {variant.platform}</a></div>
+            <div class="variant-copy"><p class="variant-platform">{variant.platform}</p><h3>{product.name} · {variant.platform}</h3><p class="variant-fps"><strong>{formatCatalogPrice(variant.price)}</strong><span>ориентировочная цена</span></p><dl><div><dt>Процессор</dt><dd>{variant.cpu}</dd></div><div><dt>Видеокарта</dt><dd>{variant.gpu}</dd></div><div><dt>Память</dt><dd>{variant.memory}</dd></div><div><dt>Накопитель</dt><dd>{variant.storage}</dd></div><div><dt>Материнская плата</dt><dd>{variant.motherboard}</dd></div><div><dt>Охлаждение</dt><dd>{variant.cooling}</dd></div><div><dt>Блок питания</dt><dd>{variant.powerSupply}</dd></div><div><dt>Корпус</dt><dd>{variant.chassis}</dd></div></dl><p class="variant-fps"><strong>{variant.averageFps} FPS</strong><span>средний FPS · Full HD · <a href="https://iden-pc.ru/catalog" target="_blank" rel="noopener">данные IDEN PC</a></span></p><a class="editorial-link" data-quote={request.key} href={request.quote} target="_blank" rel="noopener">Уточнить цену · {variant.platform}</a><br /><a class="editorial-link" data-variant-customize href={request.customize}>Изменить конфигурацию</a></div>
           </article>
-        ))}
+        );})}
       </div>
     </section>
     <section class="product-section product-fit"><div class="product-heading"><p>Кому подходит</p><h2>{product.resolution}</h2></div><ul>{product.bestFor.map(item => <li>{item}</li>)}</ul></section>
@@ -142,7 +142,7 @@ const telegramLink = quoteLink(primary);
         {guides.map(guide => <a href={gamePath(guide.slug)}><strong>ПК для {guide.name}</strong><span>Как подобрать комплектующие</span></a>)}
       </div>
     </section>
-    <section class="product-cta"><p>Подберём точную версию {product.name} под ваши игры и бюджет</p><h2>Свяжитесь с нами — предложим 1–2 сбалансированных варианта</h2><div class="product-cta-actions"><a href={telegramLink} target="_blank">Получить конфигурацию</a><a class="product-phone" href="tel:+79531171331">+7 953 117-13-31</a></div></section>
+    <section class="product-cta"><p>Подберём точную версию {product.name} под ваши игры и бюджет</p><h2>Свяжитесь с нами — предложим 1–2 сбалансированных варианта</h2><div class="product-cta-actions"><a data-quote={selected.key} data-current-quote href={selected.quote} rel="noopener" target="_blank">Получить конфигурацию</a><a class="product-phone" href="tel:+79531171331">+7 953 117-13-31</a></div></section>
   </main>
   <Fragment set:html={shellEnd} />
 </BaseLayout>

@@ -42,12 +42,16 @@ const {
     <slot name="head" />
     <noscript>
       <style>
+        .builder-wrapper { display: none !important; }
         body .reveal { opacity: 1; transform: none; }
       </style>
     </noscript>
   </head>
   <body data-page={page}>
     <slot />
+    <div class="privacy-controls">
+      <button type="button" class="privacy-reopen" id="privacyReopen" aria-controls="privacyConsent">Настройки аналитики</button>
+    </div>
     <aside class="privacy-consent" id="privacyConsent" aria-hidden="true" aria-labelledby="privacyConsentTitle">
       <div class="privacy-consent-glow" aria-hidden="true"></div>
       <div class="privacy-consent-icon" aria-hidden="true">
@@ -55,15 +59,15 @@ const {
       </div>
       <div class="privacy-consent-copy">
         <span class="privacy-consent-kicker">Конфиденциальность</span>
-        <h2 id="privacyConsentTitle">Можно немного аналитики?</h2>
-        <p>Яндекс.Метрика помогает нам понимать, какие страницы полезны. Она включится только с вашего разрешения. Подробнее — в <a href="/privacy-policy.html">политике конфиденциальности</a>.</p>
+        <h2 id="privacyConsentTitle">Включить Яндекс.Метрику?</h2>
+        <p><span>Она помогает нам улучшать сайт и включится только с вашего разрешения. </span><a href="/privacy-policy.html">Подробнее</a></p>
       </div>
       <div class="privacy-consent-actions">
         <button class="privacy-consent-button privacy-consent-button-secondary" id="privacyDecline" type="button">Отказать</button>
         <button class="privacy-consent-button privacy-consent-button-primary" id="privacyAccept" type="button">Разрешить</button>
       </div>
     </aside>
-    <script is:inline src="/scripts/site.js?v=lead-source-v1" defer></script>
-    {orderBuilder && <script is:inline src="/scripts/order-builder.js" defer></script>}{pageScript && <script is:inline src={`/scripts/${page}.js${page === "index" ? "?v=shared-builder-v1" : ""}`} defer></script>}
+    <script is:inline src="/scripts/site.js?v=p1-v2" defer></script>
+    {orderBuilder && <script is:inline src="/scripts/order-builder.js?v=p1-v2" defer></script>}{pageScript && <script is:inline src={`/scripts/${page}.js?v=p1-v2`} defer></script>}
   </body>
 </html>

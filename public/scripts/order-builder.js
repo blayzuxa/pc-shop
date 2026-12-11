@@ -17,7 +17,16 @@
     const answers = { platform: '', goal: '', rgb: '' };
     // Single source of truth for the approved budget selector.
     const MIN = 60000, MAX = 500000, STEP = 5000;
-    let budget = 150000, extra = 0, budgetValid = true;
+    const key = new URLSearchParams(location.search).get('selection');
+    const preset = JSON.parse(builder.dataset.presets).find(item => item.key === key);
+    let budget = preset?.budget ?? 150000, extra = 0, budgetValid = !preset?.requireBudget;
+    if (preset) {
+        const context = get('builderContext');
+        context.textContent = 'Ориентир: ' + preset.details + '\nВы можете изменить платформу и бюджет.';
+        context.hidden = false;
+        answers.platform = preset.platform || '';
+        answers.goal = preset.goal || '';
+    }
     const amount = get('builderBudgetAmount'), range = get('builderBudgetRange');
     const minus = get('builderBudgetMinus'), plus = get('builderBudgetPlus');
     const quick = get('builderBudgetQuick'), extraGrid = get('builderBudgetExtra');
@@ -35,7 +44,7 @@
         b.addEventListener('click', () => onSelect(value));
         parent.append(b);
     }
-    function markBudgetChoices(parent, value) {
+    function markChoices(parent, value) {
         parent.querySelectorAll('button').forEach(b => {
             const chosen = b.dataset.value === String(value);
             b.classList.toggle('selected', chosen);
@@ -43,14 +52,14 @@
         });
     }
     function renderBudget(write = true) {
-        if (write) amount.value = format(budget);
+        if (write) amount.value = budgetValid ? format(budget) : '';
         range.value = String(Math.round(budget / STEP) * STEP);
         range.style.setProperty('--progress', ((Number(range.value) - MIN) / (MAX - MIN) * 100) + '%');
         range.setAttribute('aria-valuetext', rub(Number(range.value)));
         minus.disabled = budgetValid && budget === MIN;
         plus.disabled = budgetValid && budget === MAX;
-        markBudgetChoices(quick, budgetValid ? budget : '');
-        markBudgetChoices(extraGrid, extra);
+        markChoices(quick, budgetValid ? budget : '');
+        markChoices(extraGrid, extra);
         get('builderBudgetMaximum').textContent = budgetValid ? rub(budget + extra) : '—';
         amount.setAttribute('aria-invalid', String(!budgetValid));
         get('builderBudgetError').textContent = budgetValid ? '' : 'Введите сумму от 60 000 до 500 000 ₽.';
@@ -91,9 +100,12 @@
     builder.querySelectorAll('.choice-grid').forEach(grid => {
         const group = grid.dataset.group;
         grid.querySelectorAll('.choice-btn').forEach(btn => {
+            const chosen = answers[group] === btn.dataset.value;
+            btn.classList.toggle('selected', chosen);
+            btn.setAttribute('aria-pressed', String(chosen));
             btn.addEventListener('click', () => {
-                grid.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
-                btn.classList.add('selected');
+                error.textContent = '';
+                markChoices(grid, btn.dataset.value);
                 answers[group] = btn.dataset.value;
                 window.scoutpcGoal?.('builder_start');
             });
@@ -109,100 +121,113 @@
         });
     }
 
+    const status = get('builderStatus');
+    const recovery = get('builderRecovery');
+    const error = get('builderError');
+    const field = get('builderText');
+    let draft = '';
+    let requestId;
     function buildSummary() {
+        requestId ||= window.scoutpcRequestId();
         const comment = get('builderComment').value.trim();
-        let html = '';
-        if (answers.platform) html += `<strong>Платформа:</strong> ${answers.platform}<br>`;
-        html += `<strong>Бюджет:</strong> ${rub(budget)}<br><strong>Максимальный бюджет:</strong> ${rub(budget + extra)}<br>`;
-        if (answers.goal) html += `<strong>Задача:</strong> ${answers.goal}<br>`;
-        if (answers.rgb) html += `<strong>Подсветка:</strong> ${answers.rgb}<br>`;
-        if (comment) { const escaped = document.createElement('span'); escaped.textContent = comment; html += `<strong>Пожелания:</strong> ${escaped.innerHTML}`; }
-        html += `<br><strong>Источник перехода:</strong> ${window.scoutpcLeadSource?.() || 'Не определён'}`;
-        summaryBox.innerHTML = html || 'Пока ничего не выбрано';
+        const lines = [
+            ['Заявка', requestId],
+            ...(preset ? [['Ориентир', preset.details]] : []),
+            ['Платформа', answers.platform],
+            ['Бюджет', rub(budget)],
+            ['Максимальный бюджет', rub(budget + extra)],
+            ['Задача', answers.goal],
+            ['Подсветка', answers.rgb || '—'],
+            ...(comment ? [['Пожелания', comment]] : []),
+            ['Источник перехода', window.scoutpcLeadSource()],
+        ];
+        summaryBox.replaceChildren();
+        for (const [label, value] of lines) {
+            const strong = document.createElement('strong');
+            strong.textContent = label + ': ';
+            summaryBox.append(strong, value, document.createElement('br'));
+        }
+        draft = 'Заявка на сборку ПК с сайта ScoutPC\n' +
+            lines.map(([label, value]) => label + ': ' + value).join('\n');
+        field.value = draft;
+        window.scoutpcGoal('builder_summary');
     }
 
     function showStep(step) {
-        steps.forEach(s => s.classList.toggle('active', parseInt(s.dataset.step, 10) === step));
+        steps.forEach(s => s.classList.toggle('active', Number(s.dataset.step) === step));
         updateProgress();
+        error.textContent = status.textContent = '';
+        recovery.hidden = true;
         nextBtn.disabled = step === 2 && !budgetValid;
         backBtn.style.visibility = step === 1 ? 'hidden' : 'visible';
-        if (step === totalSteps) {
-            buildSummary();
-            nextBtn.textContent = window.innerWidth <= 480 ? 'В Telegram →' : 'Отправить в Telegram';
-            submitRow.style.display = 'flex';
-        } else {
-            nextBtn.textContent = 'Далее';
-            submitRow.style.display = 'none';
-        }
+        submitRow.style.display = step === totalSteps ? 'flex' : 'none';
+        nextBtn.textContent = step === totalSteps ? 'В Telegram →' : 'Далее';
+        if (step === totalSteps) buildSummary();
     }
 
     function validateStep(step) {
         if (step === 2) return budgetValid;
-        if (step >= 1 && step <= 4) {
-            const groupMap = { 1: 'platform', 2: 'budget', 3: 'goal', 4: 'rgb' };
-            const group = groupMap[step];
-            if (group === 'rgb') return true; // style step is optional
-            if (!answers[group]) {
-                const grid = builder.querySelector(`.choice-grid[data-group="${group}"]`);
-                if (grid) {
-                    grid.style.animation = 'none';
-                    requestAnimationFrame(() => { grid.style.animation = 'shakeInvalid 0.4s'; });
-                }
-                return false;
-            }
-        }
-        return true;
+        const group = { 1: 'platform', 3: 'goal' }[step];
+        if (!group || answers[group]) return true;
+        error.textContent = step === 1 ? 'Выберите платформу или «Не важно».' : 'Выберите задачу.';
+        const grid = builder.querySelector(`.choice-grid[data-group="${group}"]`);
+        grid.querySelector('button').focus();
+        grid.style.animation = 'none';
+        requestAnimationFrame(() => { grid.style.animation = 'shakeInvalid 0.4s'; });
+        return false;
     }
 
-    function buildRequestText() {
-        const comment = get('builderComment').value.trim();
-        let text = 'Заявка на сборку ПК с сайта ScoutPC\n\n';
-        text += `Платформа: ${answers.platform || '—'}\n`;
-        text += `Бюджет: ${rub(budget)}\n`;
-        text += `Максимальный бюджет: ${rub(budget + extra)}\n`;
-        text += `Задача: ${answers.goal || '—'}\n`;
-        text += `Подсветка: ${answers.rgb || '—'}\n`;
-        if (comment) text += `Пожелания: ${comment}\n`;
-        text += `Источник перехода: ${window.scoutpcLeadSource?.() || 'Не определён'}\n`;
-        return text;
+    function manualCopy(message) {
+        status.textContent = message;
+        recovery.hidden = false;
+        field.focus();
+        field.select();
     }
 
     function sendToTelegram() {
-        const text = buildRequestText();
-        if (!text) return;
-        const url = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(text)}`;
-        window.scoutpcGoal?.('builder_complete');
-        window.scoutpcGoal?.('contact_telegram');
-        window.open(url, '_blank');
-    }
-
-    function copyRequestText() {
-        const text = buildRequestText();
-        if (!text) return;
-        const showCopied = () => {
-            window.scoutpcGoal?.('builder_complete');
-            const original = copyBtn.textContent;
-            copyBtn.textContent = 'Скопировано ✓';
-            setTimeout(() => { copyBtn.textContent = original; }, 2000);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(showCopied).catch(() => {
-                fallbackCopy(text, showCopied);
-            });
-        } else {
-            fallbackCopy(text, showCopied);
+        if (draft.length > 3500) {
+            manualCopy('Длинная заявка. Скопируйте текст и вставьте в Telegram вручную.');
+            return;
         }
+        const target = new URL('https://t.me/' + TELEGRAM_USERNAME);
+        target.searchParams.set('text', draft);
+        // An outbound action is not a delivered message.
+        window.scoutpcGoal('contact_telegram');
+        try {
+            const popup = window.open(target.href, '_blank');
+            if (popup) {
+                popup.opener = null;
+                status.textContent = 'Проверьте текст в Telegram и нажмите «Отправить».';
+                return;
+            }
+        } catch { /* use the manual path below */ }
+        manualCopy('Если чат не открылся, скопируйте текст и откройте Telegram по ссылке ниже.');
     }
 
-    function fallbackCopy(text, onSuccess) {
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.style.position = 'fixed';
-        textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
-        textarea.select();
-        try { document.execCommand('copy'); onSuccess(); } catch (e) {}
-        document.body.removeChild(textarea);
+    async function copyRequestText() {
+        const text = draft;
+        copyBtn.disabled = true;
+        let copied = false;
+        try {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+        } catch {
+            recovery.hidden = false;
+            field.focus();
+            field.select();
+            try { copied = document.execCommand('copy') === true; } catch { /* manual copy */ }
+        } finally {
+            copyBtn.disabled = false;
+        }
+        if (text !== draft || currentStep !== totalSteps) return;
+        if (copied) {
+            recovery.hidden = true;
+            status.textContent = 'Скопировано ✓ Вставьте текст в чат и отправьте сообщение.';
+            window.scoutpcGoal('builder_copy');
+        } else {
+            manualCopy('Не удалось скопировать. Скопируйте выделенный текст вручную.');
+            window.scoutpcGoal('builder_copy_error');
+        }
     }
 
     nextBtn.addEventListener('click', () => {
@@ -211,6 +236,7 @@
             return;
         }
         if (!validateStep(currentStep)) return;
+        if (currentStep === 1) window.scoutpcGoal('builder_start');
         currentStep = Math.min(currentStep + 1, totalSteps);
         showStep(currentStep);
     });

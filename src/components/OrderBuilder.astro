@@ -1,4 +1,9 @@
-<div class="builder-wrapper glass-card reveal">
+---
+import { requestPresets } from '../lib/requests';
+---
+<noscript><p>Для анкеты нужен JavaScript. <a href="https://t.me/Scout_PC">Написать мастеру в Telegram</a></p></noscript>
+<div class="builder-wrapper glass-card reveal" data-presets={JSON.stringify(requestPresets)}>
+<p id="builderContext" class="builder-step-desc" hidden></p>
 <div class="builder-progress" id="builderProgress">
 <div class="builder-progress-item active" data-step="1">
 <div class="builder-progress-dot"></div>
@@ -73,16 +78,17 @@
 </div>
 </div>
 <div class="builder-field">
-<label>Доп. пожелания (необязательно)</label>
-<textarea id="builderComment" placeholder="Например: нужен тихий ПК, хочу белый корпус, есть старые комплектующие для переноса..." rows="3"></textarea>
+<label for="builderComment">Доп. пожелания (необязательно)</label>
+<textarea class="ym-disable-keys ym-hide-content" id="builderComment" placeholder="Например: нужен тихий ПК, хочу белый корпус, есть старые комплектующие для переноса..." rows="3"></textarea>
 </div>
 </div>
 <div class="builder-step" data-step="5">
-<h3>Всё готово</h3>
+<h3>Черновик заявки</h3>
 <p class="builder-step-desc">Проверьте конфигурацию и отправьте заявку любым удобным способом</p>
-<div class="builder-summary" id="builderSummary"></div>
+<div class="builder-summary ym-hide-content" id="builderSummary"></div>
 </div>
 </div>
+<p id="builderError" role="alert"></p>
 <div class="builder-nav">
 <button class="btn btn-outline" id="builderBack" style="visibility: hidden;">Назад</button>
 <button class="btn btn-primary" id="builderNext">Далее</button>
@@ -90,5 +96,10 @@
 <div class="builder-submit-row" id="builderSubmitRow" style="display: none;">
 <button class="btn btn-outline" id="builderCopyBtn">Скопировать заявку</button>
 </div>
-<div class="builder-hint">Заявка откроется в Telegram, или скопируйте её и вставьте в MAX/куда удобно. В тексте будет указан источник перехода, если он определился.</div>
+<div id="builderStatus" role="status"></div>
+<div id="builderRecovery" hidden>
+  <textarea class="ym-disable-keys ym-hide-content" id="builderText" readonly rows="7" aria-label="Текст для ручного копирования"></textarea>
+  <a id="builderRetry" class="editorial-link" href="https://t.me/Scout_PC" target="_blank" rel="noopener noreferrer">Открыть Telegram</a>
+</div>
+<div class="builder-hint">В Telegram проверьте текст и нажмите «Отправить». Для MAX скопируйте заявку и вставьте её в чат. При открытии ссылки Telegram получит текст и источник перехода. Не указывайте личные данные.</div>
 </div>
