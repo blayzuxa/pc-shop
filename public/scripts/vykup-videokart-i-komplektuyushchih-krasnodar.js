@@ -16,6 +16,7 @@
     telegram.href = 'https://t.me/Scout_PC';
     status.textContent = '';
   });
+  let requestId;
   function prepareMessage() {
     for (const field of form.querySelectorAll('input[required]:not([type=checkbox]),textarea[required]')) {
       field.setCustomValidity(field.value.trim() ? '' : 'Заполните это поле.');
@@ -23,7 +24,10 @@
     }
     if (!form.reportValidity()) return false;
     const values = new FormData(form);
+    requestId ||= window.scoutpcRequestId();
     output.value = ['Заявка на оценку комплектующих ScoutPC',
+      'Заявка: ' + requestId,
+      'Источник перехода: ' + window.scoutpcLeadSource(),
       `Что продаю: ${values.get('category')}`,
       `Модель: ${String(values.get('model')).trim()}`,
       `Состояние и комплектность: ${String(values.get('condition')).trim()}`,

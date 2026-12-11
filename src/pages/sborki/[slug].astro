@@ -5,7 +5,7 @@ import BenchmarkTable from '../../components/portfolio/BenchmarkTable.astro';
 import GameLinks from '../../components/portfolio/GameLinks.astro';
 import PortfolioImage from '../../components/portfolio/PortfolioImage.astro';
 import {
-  buildName, buildPath, formatNumber, homeCrumb, orderPath, portfolioCrumb, realBuilds, type RealBuild,
+  buildName, buildPath, formatNumber, homeCrumb, portfolioCrumb, realBuilds, type RealBuild,
 } from '../../lib/portfolio';
 import { reviews, reviewsPath } from '../../lib/reviews';
 
@@ -52,7 +52,7 @@ const related = realBuilds.filter(other => other.slug !== build.slug && other.su
       <ArchivePrice {build} />
       {build.destination_city && <p class="portfolio-muted">Город назначения по публикации — {build.destination_city}.</p>}
       <div class="product-actions">
-        <a class="product-primary" href={build.slug === '9800x3d-rtx-5080' ? '/#build' : orderPath}>Рассчитать похожую сборку</a>
+        <a class="product-primary" href={(build.slug === '9800x3d-rtx-5080' ? '/' : '/sborka-pk-krasnodar.html') + '?selection=' + build.slug + '#build'}>Рассчитать похожую сборку</a>
       </div>
       {build.telegram && (
         <p class="portfolio-source">

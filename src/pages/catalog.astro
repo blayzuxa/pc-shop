@@ -3,7 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import shell from '../content/apgreyd-i-obsluzhivanie-pk-krasnodar.html?raw';
 import home from '../content/index.html?raw';
 import { enhanceNavigation } from '../lib/navigation';
-import { products, formatCatalogPrice, shortCpu, shortGpu } from '../data/products';
+import { modelRequest } from '../lib/requests';
+import { products, formatCatalogPrice } from '../data/products';
 import '../styles/apgreyd-i-obsluzhivanie-pk-krasnodar.css';
 import '../styles/contact.css';
 
@@ -85,7 +86,7 @@ for (const {product, variant} of variants) {
     <div class="full-catalog-grid">
       {variants.map(({product, variant}) => {
         const platform = variant.platform.toLowerCase();
-        const href = `/${product.slug}.html#platform-${platform}`;
+        const { path: href, quote, key } = modelRequest(product, variant);
         const parts = [
           ['Процессор', variant.cpu], ['Видеокарта', variant.gpu], ['Память', variant.memory],
           ['SSD', variant.storage], ['Мат. плата', variant.motherboard], ['Охлаждение', variant.cooling],
@@ -108,7 +109,7 @@ for (const {product, variant} of variants) {
               </details>
               <div class="catalog-actions">
                 <a class="btn btn-outline" href={href}>Подробнее</a>
-                <a class="btn btn-primary" href={`https://t.me/Scout_PC?text=${encodeURIComponent(`Здравствуйте! Интересует ${product.name} (${shortCpu(variant.cpu)}, ${shortGpu(variant.gpu)}). Подскажите актуальную цену.`)}`} target="_blank" rel="noopener">Уточнить цену</a>
+                <a class="btn btn-primary" data-quote={key} href={quote} target="_blank" rel="noopener">Уточнить цену</a>
               </div>
             </div>
           </article>

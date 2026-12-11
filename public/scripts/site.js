@@ -65,6 +65,10 @@
     showConsent();
   }
 
+  document.getElementById('privacyReopen')?.addEventListener('click', () => {
+    showConsent();
+    declineButton?.focus({ preventScroll: true });
+  });
   acceptButton?.addEventListener('click', () => saveConsent('accepted'));
   declineButton?.addEventListener('click', () => saveConsent('declined'));
 
@@ -164,9 +168,69 @@
     ? leadSource.label + (leadSource.via === 'utm' ? ' (метка ссылки)' : ' (сайт перехода)')
     : 'Не определён';
 
+  // One random reference per draft, shared across channels. No visitor identifier.
+  window.scoutpcRequestId = () => {
+    const bytes = crypto.getRandomValues(new Uint8Array(10));
+    return 'SP-' + Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+  };
+
+  const references = new Map();
+  document.querySelectorAll('a[data-quote]').forEach(link => {
+    const key = link.dataset.quote;
+    if (!references.has(key)) references.set(key, window.scoutpcRequestId());
+    const url = new URL(link.href);
+    const text = url.searchParams.get('text');
+    url.searchParams.set('text', [
+      'Заявка ' + references.get(key), text, 'Источник перехода: ' + window.scoutpcLeadSource(),
+    ].join('\n'));
+    link.href = url.href;
+  });
+
+  // Preserve the choice when returning from a comparison to the hero or footer CTA.
+  const variants = [...document.querySelectorAll('.variant-card[data-specs]')];
+  if (variants.length) {
+    const defaultKey = document.querySelector('[data-current-quote]').dataset.quote;
+    const syncVariant = () => {
+      const card = variants.find(el => '#' + el.id === location.hash)
+        || variants.find(el => el.querySelector('[data-quote]').dataset.quote === defaultKey);
+      const quote = card.querySelector('[data-quote]');
+      document.querySelector('.h1-specs').textContent = card.dataset.specs;
+      document.querySelector('.product-price').textContent =
+        card.querySelector('.variant-platform').textContent + ' · ' + card.querySelector('.variant-fps strong').textContent;
+      const image = document.querySelector('.product-hero-image img');
+      const source = card.querySelector('img');
+      image.srcset = source.srcset;
+      image.src = source.src;
+      document.querySelector('[data-customize]').href = card.querySelector('[data-variant-customize]').href;
+      document.querySelectorAll('[data-current-quote]').forEach(link => {
+        link.href = quote.href;
+        link.dataset.quote = quote.dataset.quote;
+      });
+    };
+    syncVariant();
+    window.addEventListener('hashchange', syncVariant);
+  }
+
+  // MAX does not offer a prefilled message on this contact link.
+  const dialog = document.getElementById('maxQuote');
+  if (dialog?.showModal) {
+    document.querySelectorAll('[data-model-max]').forEach(link => {
+      link.addEventListener('click', event => {
+        const telegram = link.closest('.pc-card')?.querySelector('[data-quote]');
+        if (!telegram || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        const field = dialog.querySelector('textarea');
+        field.value = new URL(telegram.href).searchParams.get('text');
+        dialog.querySelector('a').href = link.href;
+        dialog.showModal();
+        field.select();
+      });
+    });
+  }
+
   // Conversion events are anonymous and strictly consent-gated.
-  const goalNames = new Set(['builder_start', 'builder_complete', 'contact_telegram', 'contact_max', 'contact_phone', 'buyback_prepare']);
-  const onceGoals = new Set(['builder_start', 'builder_complete', 'buyback_prepare']);
+  const goalNames = new Set(['builder_start', 'builder_summary', 'builder_copy', 'builder_copy_error', 'contact_telegram', 'contact_max', 'contact_phone', 'buyback_prepare']);
+  const onceGoals = new Set(['builder_start', 'builder_summary', 'buyback_prepare']);
   const sentGoals = new Set();
   window.scoutpcGoal = name => {
     if (!goalNames.has(name) || !window.__scoutpcMetrikaLoaded || typeof window.ym !== 'function') return;
@@ -178,7 +242,7 @@
   };
   document.addEventListener('click', event => {
     const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
-    if (!link) return;
+    if (!link || event.defaultPrevented) return;
     try {
       const url = new URL(link.href, location.href);
       if (url.protocol === 'tel:') window.scoutpcGoal('contact_phone');

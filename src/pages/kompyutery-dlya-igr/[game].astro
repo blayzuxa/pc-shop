@@ -6,7 +6,7 @@ import PortfolioImage from '../../components/portfolio/PortfolioImage.astro';
 import { commercialPaths } from '../../lib/commercial';
 import { gameGuides } from '../../data/game-guides';
 import {
-  buildPath, gamePath, homeCrumb, orderPath, portfolioCrumb, realBuilds,
+  buildPath, gamePath, homeCrumb, portfolioCrumb, realBuilds,
 } from '../../lib/portfolio';
 
 export function getStaticPaths() {
@@ -37,7 +37,7 @@ const hasPremiumBuild = builds.some(build => build.slug === '9800x3d-rtx-5080');
       <h1>Игровой ПК для <span>{guide.name}</span></h1>
       <p class="product-lead">{guide.lead}</p>
       <div class="product-actions">
-        <a class="product-primary" href={orderPath}>Рассчитать похожую сборку</a>
+        <a class="product-primary" href={'/sborka-pk-krasnodar.html?selection=game-' + guide.slug + '#build'}>Рассчитать похожую сборку</a>
         <a href="#primery">Смотреть примеры</a>
       </div>
     </div>

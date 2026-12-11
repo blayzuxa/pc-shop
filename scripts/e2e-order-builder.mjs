@@ -24,7 +24,7 @@ export async function checkOrderBuilders(browser, base) {
           await page.locator(consent ? '#privacyAccept' : '#privacyDecline').click();
           if (order.homeViaCase) {
             await page.locator('main').getByRole('link', { name: 'Рассчитать похожую сборку' }).click();
-            await page.waitForURL(base + '/#build');
+            await page.waitForURL(base + '/?selection=9800x3d-rtx-5080#build');
           }
           // With no consent a source detected on this page is usable only in this page's draft.
           const source = consent || !order.homeViaCase ? order.source : 'Не определён';
@@ -43,8 +43,12 @@ export async function checkOrderBuilders(browser, base) {
             await page.locator('#build .builder-step.active').getAttribute('data-step'), String(step), contextName,
           );
           await checkStep(1);
-          await next.click();
-          await checkStep(1);
+          if (order.homeViaCase) {
+            assert.equal(await page.locator('[data-group="platform"] [aria-pressed=true]').textContent(), 'AMD');
+          } else {
+            await next.click();
+            await checkStep(1);
+          }
           await page.locator('#build [data-group="platform"] [data-value="AMD"]').click();
           await next.click();
           await checkStep(2);
@@ -73,16 +77,22 @@ export async function checkOrderBuilders(browser, base) {
             for (const value of expectText) assert.ok(text.includes(value), `${contextName}: missing ${value}`);
             assert.doesNotMatch(text, /utm_source|synthetic/, contextName);
           };
-          checkText(await page.locator('#builderSummary').innerText());
+          const summary = await page.locator('#builderSummary').innerText();
+          checkText(summary);
+          const id = summary.match(/SP-[A-F0-9]{20}/)?.[0];
+          assert.ok(id);
+          if (order.homeViaCase) assert.ok(summary.includes('9800x3d-rtx-5080'));
           const events = () => page.evaluate(() => window.__testMetrics.filter(event => event[1] === 'reachGoal'));
           const expected = names => consent ? names.map(name => [112081790, 'reachGoal', name]) : [];
-          assert.deepEqual(await events(), expected(['builder_start']), contextName);
+          assert.deepEqual(await events(), expected(['builder_start', 'builder_summary']), contextName);
           await next.click();
           const target = new URL(await page.evaluate(() => window.__testTelegram));
           assert.equal(target.origin, 'https://t.me');
           assert.equal(target.pathname, '/Scout_PC');
           checkText(target.searchParams.get('text'));
-          assert.deepEqual(await events(), expected(['builder_start', 'builder_complete', 'contact_telegram']), contextName);
+          assert.ok(target.searchParams.get('text').includes(id));
+          assert.ok(await page.locator('#builderRecovery').isVisible());
+          assert.deepEqual(await events(), expected(['builder_start', 'builder_summary', 'contact_telegram']), contextName);
         } finally {
           await context.close();
         }
@@ -110,6 +120,9 @@ export async function checkBuybackForm(browser, base) {
     await page.locator('#prepare-request').click();
     assert.equal(await page.locator('#request-result').isVisible(), true);
     const text = await page.locator('#request-text').inputValue();
+    assert.match(text, /SP-[A-F0-9]{20}/);
+    await page.locator('#prepare-request').click();
+    assert.equal(await page.locator('#request-text').inputValue(), text);
     for (const field of ['Видеокарты', 'GeForce RTX 3070', 'Данные для локальной проверки', '15000 ₽', 'Trade-in: интересует']) {
       assert.ok(text.includes(field), field);
     }

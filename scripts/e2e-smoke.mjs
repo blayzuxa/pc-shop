@@ -8,7 +8,7 @@ const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => ne
 assert.ok(routes.length > 0 && routes.includes('/sborka-pk-krasnodar.html'));
 const anchors = new Map();
 const orderTargets = new Set();
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, executablePath: process.env.SCOUTPC_CHROMIUM });
 try {
   // Smoke-check all commercial routes on desktop and on a narrow smartphone.
   for (const [device, viewport] of [
@@ -62,8 +62,19 @@ try {
     await context.close();
   }
 
+  const auto = await browser.newPage({ reducedMotion: 'no-preference' });
+  await auto.clock.install({ time: new Date('2026-01-01T00:00:00Z') });
+  await auto.clock.pauseAt(new Date('2026-01-01T00:00:01Z'));
+  await auto.goto(base + '/');
+  const currentSlide = () => auto.locator('#sliderDots [aria-pressed=true]').getAttribute('aria-label');
+  assert.equal(await currentSlide(), 'Показать фото 1 из 8');
+  await auto.clock.fastForward(5000);
+  assert.equal(await currentSlide(), 'Показать фото 2 из 8');
+  await auto.close();
+  console.log('PASS automatic carousel advance');
   // Catalog and carousel regression checks.
-  const context = await browser.newContext({ viewport: { width: 1366, height: 900 } });
+  // Manual navigation must not race the 5-second automatic advance.
+  const context = await browser.newContext({ viewport: { width: 1366, height: 900 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
   if (await page.locator('#privacyDecline').isVisible()) await page.locator('#privacyDecline').click();
@@ -142,7 +153,7 @@ try {
     for (const selector of ['.product-actions .product-primary', '.product-cta-actions a:first-child']) {
       const href = await model.locator(selector).getAttribute('href');
       assert.ok(href?.startsWith('https://t.me/Scout_PC?text='));
-      assert.ok(decodeURIComponent(href).toLowerCase().includes('scout ' + series));
+      assert.ok(new URL(href).searchParams.get('text').toLowerCase().includes('scout ' + series));
     }
   }
   await model.goto(base + '/terms.html', { waitUntil: 'domcontentloaded' });

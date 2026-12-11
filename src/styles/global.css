@@ -64,3 +64,53 @@ img{max-width:100%}
 .editorial-links a {
   padding-block: 8px;
 }
+
+.privacy-controls { text-align: center; padding: 8px 0 96px; }
+.privacy-reopen {
+  font: inherit; font-size: .85rem; text-decoration: underline;
+  color: #bfb9d8; background: transparent; border: 0; padding: 12px; cursor: pointer;
+}
+body:has(.privacy-consent.is-visible) .mobile-sticky-cta { visibility: hidden; }
+.privacy-consent { max-height: 85dvh; overflow-y: auto; }
+@media (max-width: 620px) {
+  .privacy-consent { padding: 10px 12px; display: block; bottom: max(6px,env(safe-area-inset-bottom)); border-radius: 17px; }
+  .privacy-consent-icon, .privacy-consent-kicker, .privacy-consent-copy p span { display: none; }
+  .privacy-consent-copy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 3px; }
+  .privacy-consent-copy h2 { font-size: .85rem; }
+  .privacy-consent-copy p { margin: 0; }
+  .privacy-consent-actions { grid-template-columns: repeat(2,1fr); margin-top: 6px; }
+  .privacy-consent-button { font-size: .82rem; padding: 6px; min-height: 44px; }
+}
+#builderError, #builderStatus, #builderContext { color: #ebdcff; margin-block: 12px; }
+#builderError:empty, #builderStatus:empty { display: none; }
+#builderContext, #builderSummary { overflow-wrap: anywhere; white-space: pre-line; }
+#builderText, .quote-dialog textarea { width: 100%; padding: 12px; font: inherit; color: white; background: #100d25; border: 1px solid #736497; border-radius: 12px; }
+.quote-dialog { margin: auto; background: #171126; color: white; padding: 20px; border: 1px solid #736497; border-radius: 18px; width: min(460px,94vw); }
+.quote-dialog::backdrop { background: #050215ab; }
+.quote-dialog textarea { margin-block: 14px; }
+.quote-dialog form { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Keep the primary action above the initial consent panel on short phones. */
+@media (max-width: 620px) and (max-height: 780px) {
+  body .hero-text .hero-subtitle { line-height: 1.48; margin-bottom: 20px; }
+  body .product-hero { padding-top: 24px; }
+  body .product-lead { line-height: 1.5; margin: 16px 0; font-size: 1rem; }
+  body .product-price { margin: 14px 0; font-size: 1.65rem; }
+}
+@media (max-width: 620px) and (max-height: 680px) {
+  body .hero-text, body .product-hero-copy { display: flex; flex-direction: column; }
+  body .hero-text .hero-badge { align-self: flex-start; }
+  body .hero-text .hero-subtitle, body .product-hero-copy .product-lead { order: 1; margin-top: 20px; }
+  body .hero-text .hero-stats, body .product-hero-copy .product-note { order: 2; }
+  body .product-breadcrumb { padding-top: 90px; font-size: .79rem; }
+  body .product-hero h1 { font-size: 1.85rem; }
+  body .product-hero .h1-specs { font-size: .86rem; }
+  body .full-catalog .catalog-intro { line-height: 1.45; }
+  body .full-catalog .catalog-filters { margin-top: 14px; }
+}
+@media (max-width: 620px) and (max-height: 680px) {
+  body .breadcrumb-nav { padding-top: 92px; }
+  body .full-catalog .catalog-breadcrumb { margin-bottom: 12px; }
+  body .full-catalog .catalog-intro { margin-top: 8px; }
+  .privacy-consent-copy h2 { font-size: .79rem; }
+}

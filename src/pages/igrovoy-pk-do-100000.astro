@@ -4,7 +4,7 @@ import BuildCard from '../components/portfolio/BuildCard.astro';
 import { catalogPath, commercialPaths, getBuild } from '../lib/commercial';
 import { buildPath, gamePath, portfolioPath } from '../lib/portfolio';
 
-const budgetFormPath = '/#build';
+const budgetFormPath = '/?selection=under-100000#build';
 const builds = ['5600-rtx-3060-ti', '5600-rx-6700-xt'].map(getBuild);
 const questions = [
   { question: 'Можно повторить сборку по архивной цене?', answer: 'Повторение представленных конфигураций по архивным ценам не гарантируется. Смету новой сборки рассчитываем по доступным комплектующим.' },
