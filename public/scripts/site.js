@@ -181,9 +181,10 @@
     if (!references.has(key)) references.set(key, window.scoutpcRequestId());
     const url = new URL(link.href);
     const text = url.searchParams.get('text');
-    url.searchParams.set('text', [
+    const draft = [
       'Заявка: ' + references.get(key), text, 'Источник перехода: ' + window.scoutpcLeadSource(),
-    ].join('\n'));
+    ].join('\n');
+    url.search = '?text=' + encodeURIComponent(draft);
     link.href = url.href;
   });
 

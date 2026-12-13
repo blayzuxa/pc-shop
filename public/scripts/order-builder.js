@@ -190,7 +190,7 @@
             return;
         }
         const target = new URL('https://t.me/' + TELEGRAM_USERNAME);
-        target.searchParams.set('text', draft);
+        target.search = '?text=' + encodeURIComponent(draft);
         // An outbound action is not a delivered message.
         window.scoutpcGoal('contact_telegram');
         try {

@@ -1,5 +1,18 @@
 import assert from 'node:assert/strict';
 
+// URLSearchParams.get would silently turn a raw '+' into a space.
+export function telegramMessage(href) {
+  const prefix = 'https://t.me/Scout_PC?text=';
+  assert.ok(href.startsWith(prefix));
+  const raw = href.slice(prefix.length);
+  assert.doesNotMatch(raw, /\+/);
+  assert.match(raw, /%20/);
+  assert.match(raw, /%0A/);
+  const text = decodeURIComponent(raw);
+  assert.equal(href, new URL(prefix + encodeURIComponent(text)).href);
+  return text;
+}
+
 export async function checkOrderBuilders(browser, base) {
   const cases = [
     { path: '/sborki/9800x3d-rtx-5080.html?utm_source=telegram', homeViaCase: true, source: 'Telegram (метка ссылки)' },
@@ -64,7 +77,7 @@ export async function checkOrderBuilders(browser, base) {
           await next.click();
           await checkStep(4);
           await page.locator('#build [data-group="rgb"] [data-value="Сдержанная / без подсветки"]').click();
-          const comment = 'Ryzen 7 9800X3D + RTX 5080, 32 ГБ ОЗУ';
+          const comment = 'Ryzen 7 9800X3D + RTX 5080, 32 ГБ ОЗУ & Wi-Fi, 5% #1? 100 ₽ 🚀 O\'Brien';
           await page.locator('#builderComment').fill(comment);
           await next.click();
           await checkStep(5);
@@ -86,11 +99,11 @@ export async function checkOrderBuilders(browser, base) {
           const expected = names => consent ? names.map(name => [112081790, 'reachGoal', name]) : [];
           assert.deepEqual(await events(), expected(['builder_start', 'builder_summary']), contextName);
           await next.click();
-          const target = new URL(await page.evaluate(() => window.__testTelegram));
-          assert.equal(target.origin, 'https://t.me');
-          assert.equal(target.pathname, '/Scout_PC');
-          checkText(target.searchParams.get('text'));
-          assert.ok(target.searchParams.get('text').includes(id));
+          const href = await page.evaluate(() => window.__testTelegram);
+          const text = telegramMessage(href);
+          assert.equal(text, await page.inputValue('#builderText'));
+          checkText(text);
+          assert.ok(text.includes(id));
           assert.ok(await page.locator('#builderRecovery').isVisible());
           assert.deepEqual(await events(), expected(['builder_start', 'builder_summary', 'contact_telegram']), contextName);
         } finally {
@@ -102,8 +115,8 @@ export async function checkOrderBuilders(browser, base) {
   console.log('PASS both order builders, incoming source, validation, Telegram payload, and Metrika consent on desktop and mobile');
 }
 
-export async function checkBuybackForm(browser, base) {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+export async function checkBuybackForm(browser, base, width) {
+  const context = await browser.newContext({ viewport: { width, height: 844 } });
   try {
     await context.route(/^https:\/\/(t\.me|max\.ru)\//, route => route.abort());
     const page = await context.newPage();
@@ -114,7 +127,8 @@ export async function checkBuybackForm(browser, base) {
     assert.equal(await page.locator('#request-result').isVisible(), false);
     await form.locator('[name=category]').selectOption({ label: 'Видеокарты' });
     await form.locator('[name=model]').fill('GeForce RTX 3070');
-    await form.locator('[name=condition]').fill('Данные для локальной проверки');
+    const condition = 'Полный комплект + коробка\nЧек & гарантия, скидка 5%';
+    await form.locator('[name=condition]').fill(condition);
     await form.locator('[name=price]').fill('15000');
     await form.locator('[name=tradein]').check();
     await page.locator('#prepare-request').click();
@@ -123,12 +137,12 @@ export async function checkBuybackForm(browser, base) {
     assert.match(text, /SP-[A-F0-9]{20}/);
     await page.locator('#prepare-request').click();
     assert.equal(await page.locator('#request-text').inputValue(), text);
-    for (const field of ['Видеокарты', 'GeForce RTX 3070', 'Данные для локальной проверки', '15000 ₽', 'Trade-in: интересует']) {
+    for (const field of ['Видеокарты', 'GeForce RTX 3070', condition, '15000 ₽', 'Trade-in: интересует']) {
       assert.ok(text.includes(field), field);
     }
     assert.equal(await page.locator('#request-telegram').getAttribute('href'), 'https://t.me/Scout_PC');
   } finally {
     await context.close();
   }
-  console.log('PASS buyback form validation and draft');
+  console.log('PASS buyback form validation and draft', width);
 }

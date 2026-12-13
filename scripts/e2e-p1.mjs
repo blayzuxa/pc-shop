@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { telegramMessage as message } from './e2e-order-builder.mjs';
 import { chromium } from 'playwright';
 
 const base = process.env.SCOUTPC_TEST_BASE ?? 'http://127.0.0.1:4173';
 const browser = await chromium.launch({ executablePath: process.env.SCOUTPC_CHROMIUM });
 const idPattern = /SP-[0-9A-F]{20}/;
-const message = href => new URL(href).searchParams.get('text');
 const errors = [];
 async function newPage(width = 390, height = 844) {
   const page = await browser.newPage({ viewport: { width, height }, isMobile: true, hasTouch: true });
@@ -131,7 +131,8 @@ async function checkRequests() {
   await next();
   await page.click('[data-group=goal] [data-value="Игры"]');
   await next();
-  await page.fill('#builderComment', '<b>тихий ПК</b>');
+  const comment = '<b>тихий ПК</b>\nUSB-C + Wi-Fi & 100%';
+  await page.fill('#builderComment', comment);
   await next();
   const summary = await page.innerText('#builderSummary');
   assert.match(summary, /Максимальный бюджет: 100 000 ₽/);
@@ -143,6 +144,7 @@ async function checkRequests() {
   await page.click('#builderCopyBtn');
   assert.match(await page.innerText('#builderStatus'), /Не удалось/);
   const draft = await page.inputValue('#builderText');
+  assert.ok(draft.includes(comment));
   assert.ok(draft.includes(summary.match(idPattern)[0]));
   const goals = () => page.evaluate(() => window.events.filter(e => e[1] === 'reachGoal').map(e => e[2]));
   assert.deepEqual(await goals(), ['builder_start', 'builder_summary', 'builder_copy_error']);

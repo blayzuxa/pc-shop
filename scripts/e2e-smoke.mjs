@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
-import { checkBuybackForm, checkOrderBuilders } from './e2e-order-builder.mjs';
+import { checkBuybackForm, checkOrderBuilders, telegramMessage } from './e2e-order-builder.mjs';
 
 const base = process.env.SCOUTPC_TEST_BASE ?? 'http://127.0.0.1:4173';
 const sitemap = await (await fetch(base + '/sitemap.xml')).text();
@@ -144,7 +144,7 @@ try {
   }
   console.log('PASS order links across sitemap', routes.length);
   await checkOrderBuilders(browser, base);
-  await checkBuybackForm(browser, base);
+  for (const width of [390, 1366]) await checkBuybackForm(browser, base, width);
 
   // Model CTA must carry actual series, not silently open a generic chat.
   const model = await browser.newPage();
@@ -152,8 +152,7 @@ try {
     await model.goto(base + '/scout-' + series + '.html', { waitUntil: 'domcontentloaded' });
     for (const selector of ['.product-actions .product-primary', '.product-cta-actions a:first-child']) {
       const href = await model.locator(selector).getAttribute('href');
-      assert.ok(href?.startsWith('https://t.me/Scout_PC?text='));
-      assert.ok(new URL(href).searchParams.get('text').toLowerCase().includes('scout ' + series));
+      assert.ok(telegramMessage(href).toLowerCase().includes('scout ' + series));
     }
   }
   await model.goto(base + '/terms.html', { waitUntil: 'domcontentloaded' });
