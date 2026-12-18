@@ -105,7 +105,7 @@ for (const {product, variant} of variants) {
               <details class="catalog-game-details">
                 <summary><strong>{variant.averageFps} FPS</strong><span>Игры · Full HD</span></summary>
                 <dl>{scores.get(product.slug + '-' + platform)?.map(({game, value}) => <div><dt>{game}</dt><dd>{value}</dd></div>)}</dl>
-                <p>Ориентировочный FPS по данным <a href="https://iden-pc.ru/catalog" target="_blank" rel="noopener">IDEN PC</a>. Для GTA V указана обычная игра, без Online.</p>
+                <p>Ориентировочный FPS. Для GTA V указана обычная игра, без Online.</p>
               </details>
               <div class="catalog-actions">
                 <a class="btn btn-outline" href={href}>Подробнее</a>

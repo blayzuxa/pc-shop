@@ -27,7 +27,12 @@ try {
       const response = await page.goto(base + path, { waitUntil: 'load' });
       assert.equal(response?.status(), 200, device + ' ' + path + ': HTTP not 200');
       assert.ok((await page.title()).includes('ScoutPC'), device + ' ' + path + ': title missing');
+      if (path === '/' || path === '/sborka-pk-krasnodar.html') {
+        const cta = page.locator('.hero-buttons a.btn-primary[href="#build"]');
+        assert.equal(await cta.textContent(), 'Рассчитать стоимость ПК', device + ' ' + path);
+      }
       if (device === 'desktop') {
+        assert.doesNotMatch(await page.content(), /iden[\s-]+pc\b/i, path + ': unexpected FPS attribution');
         const { targetIds, links } = await page.evaluate(() => ({
           targetIds: Array.from(document.querySelectorAll('#build, #estimate'), el => el.id),
           links: Array.from(document.querySelectorAll('a[href]'), el => ({
@@ -115,7 +120,7 @@ try {
   await page.keyboard.press('Enter');
   assert.equal(await page.locator('#sliderDots button[aria-pressed="true"]').first().getAttribute('aria-label'),
     'Показать фото 4 из 8');
-  console.log('PASS catalog, warranty, IDEN PC FPS, accessible carousel');
+  console.log('PASS catalog, warranty, FPS details, accessible carousel');
   const fullCatalog = page.getByRole('link', { name: /Смотреть все сборки/ });
   await fullCatalog.click();
   await page.waitForURL('**/catalog.html');
