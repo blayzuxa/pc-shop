@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { checkBuybackForm, checkOrderBuilders, telegramMessage } from './e2e-order-builder.mjs';
+import { checkBuybackGoal, checkGrowth } from './e2e-growth.mjs';
 
 const base = process.env.SCOUTPC_TEST_BASE ?? 'http://127.0.0.1:4173';
 const sitemap = await (await fetch(base + '/sitemap.xml')).text();
@@ -27,6 +28,14 @@ try {
       const response = await page.goto(base + path, { waitUntil: 'load' });
       assert.equal(response?.status(), 200, device + ' ' + path + ': HTTP not 200');
       assert.ok((await page.title()).includes('ScoutPC'), device + ' ' + path + ': title missing');
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width,
+        device + ' ' + path + ': horizontal overflow');
+      const holidayCount = await page.locator('.holiday-notice').count();
+      assert.equal(holidayCount, 1, device + ' ' + path + ': expected one holiday notice');
+      const holidayText = (await page.locator('.holiday-notice').innerText()).replace(/\s+/g, ' ');
+      assert.match(holidayText, /мастерская закрыта 1–7 января/);
+      assert.match(holidayText, /Заявки принимаются дистанционно/);
+      assert.match(holidayText, /возобновляется с 8 января/);
       if (path === '/' || path === '/sborka-pk-krasnodar.html') {
         const cta = page.locator('.hero-buttons a.btn-primary[href="#build"]');
         assert.equal(await cta.textContent(), 'Рассчитать стоимость ПК', device + ' ' + path);
@@ -150,6 +159,8 @@ try {
   console.log('PASS order links across sitemap', routes.length);
   await checkOrderBuilders(browser, base);
   for (const width of [390, 1366]) await checkBuybackForm(browser, base, width);
+  await checkBuybackGoal(browser, base);
+  await checkGrowth(browser, base);
 
   // Model CTA must carry actual series, not silently open a generic chat.
   const model = await browser.newPage();

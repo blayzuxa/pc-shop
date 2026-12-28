@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HolidayNotice from '../components/HolidayNotice.astro';
+import TradeInNote from '../components/TradeInNote.astro';
 import shell from '../content/apgreyd-i-obsluzhivanie-pk-krasnodar.html?raw';
 import home from '../content/index.html?raw';
 import { enhanceNavigation } from '../lib/navigation';
@@ -117,6 +119,8 @@ for (const {product, variant} of variants) {
       })}
     </div>
     <p class="catalog-footnote">Цены ориентировочные. Стоимость и комплектацию подтверждаем перед заказом. <a href="/#build">Подобрать ПК под свой бюджет →</a></p>
+    <HolidayNotice />
+    <TradeInNote />
   </main>
   <Fragment set:html={shellEnd} />
 </BaseLayout>

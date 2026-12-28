@@ -3,6 +3,7 @@ import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import BuildCard from '../../components/portfolio/BuildCard.astro';
 import GameLinks from '../../components/portfolio/GameLinks.astro';
 import PortfolioImage from '../../components/portfolio/PortfolioImage.astro';
+import TradeInNote from '../../components/TradeInNote.astro';
 import { commercialPaths } from '../../lib/commercial';
 import { gameGuides } from '../../data/game-guides';
 import {
@@ -72,6 +73,8 @@ const hasPremiumBuild = builds.some(build => build.slug === '9800x3d-rtx-5080');
       {builds.map(build => <BuildCard build={build} />)}
     </div>
   </section>
+
+  <TradeInNote />
 
   <section class="product-section">
     <div class="product-heading"><h2>Другие игры</h2></div>

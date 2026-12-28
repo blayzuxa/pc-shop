@@ -2,6 +2,7 @@
 import { requestPresets } from '../lib/requests';
 ---
 <noscript><p>Для анкеты нужен JavaScript. <a href="https://t.me/Scout_PC">Написать мастеру в Telegram</a></p></noscript>
+<p class="builder-own-parts">Комплектующие уже есть? <a href="/sborka-pk-krasnodar.html#own-parts">Условия сборки из ваших деталей →</a></p>
 <div class="builder-wrapper glass-card reveal" data-presets={JSON.stringify(requestPresets)}>
 <p id="builderContext" class="builder-step-desc" hidden></p>
 <div class="builder-progress" id="builderProgress">
@@ -79,7 +80,7 @@ import { requestPresets } from '../lib/requests';
 </div>
 <div class="builder-field">
 <label for="builderComment">Доп. пожелания (необязательно)</label>
-<textarea class="ym-disable-keys ym-hide-content" id="builderComment" placeholder="Например: нужен тихий ПК, хочу белый корпус, есть старые комплектующие для переноса..." rows="3"></textarea>
+<textarea class="ym-disable-keys ym-hide-content" id="builderComment" placeholder="Например: нужен тихий ПК, белый корпус; свои комплектующие уже есть — нужна только сборка..." rows="3"></textarea>
 </div>
 </div>
 <div class="builder-step" data-step="5">

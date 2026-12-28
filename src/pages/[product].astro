@@ -5,6 +5,8 @@ import shell from '../content/apgreyd-i-obsluzhivanie-pk-krasnodar.html?raw';
 import { enhanceNavigation } from '../lib/navigation';
 import { scoutPcBusiness } from '../lib/schema';
 import { gameGuides } from '../data/game-guides';
+import HolidayNotice from '../components/HolidayNotice.astro';
+import TradeInNote from '../components/TradeInNote.astro';
 import { buildName, buildPath, gamePath, portfolioPath, realBuilds } from '../lib/portfolio';
 import { products, shortCpu, shortGpu, formatCatalogPrice, familyStartingPrice, type ProductFamily } from '../data/products';
 import '../styles/apgreyd-i-obsluzhivanie-pk-krasnodar.css';
@@ -104,6 +106,7 @@ const selected = modelRequest(product, primary);
           alt={`Игровой ПК серии ${product.name}`} loading="eager" fetchpriority="high" decoding="async" />
       </div>
     </section>
+    <HolidayNotice />
     <section class="product-section" id="variants">
       <div class="product-heading"><p>Два варианта платформы</p><h2>{product.name}: Intel и AMD — выберите платформу</h2><span>Подскажем, какой вариант лучше подходит под ваши игры, задачи и будущий апгрейд.</span></div>
       <div class="variant-grid">
@@ -119,7 +122,7 @@ const selected = modelRequest(product, primary);
         );})}
       </div>
     </section>
-    <section class="product-section product-fit"><div class="product-heading"><p>Кому подходит</p><h2>{product.resolution}</h2></div><ul>{product.bestFor.map(item => <li>{item}</li>)}</ul></section>
+    <section class="product-section product-fit"><div class="product-heading"><p>Кому подходит</p><h2>{product.resolution}</h2></div><ul>{product.bestFor.map(item => <li>{item}</li>)}</ul><TradeInNote placement="inline" /></section>
     <section class="product-section"><div class="product-heading"><p>Перед выдачей</p><h2>Не просто собираем — проверяем</h2></div><div class="product-proof"><article><strong>01</strong><h3>Согласуем детали</h3><p>Фиксируем состав, состояние комплектующих, цену и сроки.</p></article><article><strong>02</strong><h3>Собираем аккуратно</h3><p>Настраиваем BIOS, систему охлаждения и кабель-менеджмент.</p></article><article><strong>03</strong><h3>Тестируем 3 часа</h3><p>Проверяем стабильность и температуры в OCCT и FurMark.</p></article></div></section>
     <section class="product-section product-faq"><div class="product-heading"><p>Вопросы</p><h2>Что важно знать</h2></div>{faq.map(item => <details><summary>{item.q}</summary><p>{item.a}</p></details>)}</section>
     <section class="product-section">

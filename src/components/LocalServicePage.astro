@@ -5,6 +5,7 @@ import '../styles/apgreyd-i-obsluzhivanie-pk-krasnodar.css';
 import { enhanceNavigation } from '../lib/navigation';
 import { buildServiceSchema } from '../lib/schema';
 import { localServices, serviceLabels, type LocalServiceSlug } from '../data/local-services';
+import HolidayNotice from './HolidayNotice.astro';
 interface Props { slug: LocalServiceSlug }
 const { slug } = Astro.props;
 const service = localServices[slug];
@@ -42,6 +43,7 @@ const schema = buildServiceSchema({ name: service.h1 + ' в Краснодаре
         <div class="hero-visual"><div class="hero-visual-glow"></div><div class="hero-visual-frame"><img src={image} alt={'ScoutPC — '+service.badge.toLowerCase()} width="800" height="800" decoding="async" fetchpriority="high" /></div></div>
       </div></div>
     </section>
+    <HolidayNotice />
     <section class="section" id="services"><div class="container">
       <div class="section-header"><h2 class="section-title">{service.section}</h2></div>
       <div class="steps-grid">{service.cards.map(([name, description]) => <article class="glass-card step-card"><h3>{name}</h3><p>{description}</p></article>)}</div>

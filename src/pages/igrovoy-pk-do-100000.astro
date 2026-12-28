@@ -1,6 +1,7 @@
 ---
 import CommercialPage from '../components/commercial/CommercialPage.astro';
 import BuildCard from '../components/portfolio/BuildCard.astro';
+import TradeInNote from '../components/TradeInNote.astro';
 import { catalogPath, commercialPaths, getBuild } from '../lib/commercial';
 import { buildPath, gamePath, portfolioPath } from '../lib/portfolio';
 
@@ -49,4 +50,5 @@ const questions = [
     </ul>
     <p class="commercial-copy"><a href={budgetFormPath}>Заполнить заявку на подбор ПК</a></p>
   </section>
+  <TradeInNote />
 </CommercialPage>

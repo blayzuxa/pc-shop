@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import HolidayNotice from '../components/HolidayNotice.astro';
 import shell from '../content/apgreyd-i-obsluzhivanie-pk-krasnodar.html?raw';
 import { enhanceNavigation } from '../lib/navigation';
 import { scoutPcBusiness } from '../lib/schema';
@@ -97,6 +98,7 @@ const shellEnd = enhanceNavigation(shell.slice(footerStart));
         ))}
       </ol>
     </nav>
+    <HolidayNotice />
     <slot />
   </main>
   <Fragment set:html={shellEnd} />
