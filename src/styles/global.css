@@ -171,6 +171,12 @@ body:has(.privacy-consent.is-visible) .mobile-sticky-cta { visibility: hidden; }
   text-align: center;
 }
 
+#own-parts .step-card p,
+#own-parts .price-row-tag,
+#own-parts .glass-card > .section-desc {
+  color: rgba(255, 255, 255, .86);
+}
+
 .holiday-notice {
   width: min(980px, calc(100% - 32px));
   margin: 20px auto 0;

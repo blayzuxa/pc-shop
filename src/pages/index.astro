@@ -6,6 +6,7 @@ import content from '../content/index.html?raw';
 import '../styles/index.css';
 import '../styles/model-navigation.css';
 import { enhanceNavigation } from '../lib/navigation';
+import { renderHolidayNotice } from '../lib/holiday-notice';
 import { renderCatalogPrices } from '../data/products';
 import OrderBuilder from '../components/OrderBuilder.astro';
 import ReviewCard from '../components/ReviewCard.astro';
@@ -22,7 +23,7 @@ const businessJsonLd = `<script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org',
   ...scoutPcBusiness,
 })}</script>`;
-const [beforeBuilder, afterBuilder] = enhanceNavigation(renderModelLinks(renderCatalogPrices(content))).split('<!-- scoutpc:order-builder -->');
+const [beforeBuilder, afterBuilder] = enhanceNavigation(renderModelLinks(renderCatalogPrices(renderHolidayNotice(content)))).split('<!-- scoutpc:order-builder -->');
 const [beforeReviews, afterReviews] = afterBuilder.split('<!-- scoutpc:latest-reviews -->');
 ---
 <BaseLayout {...page} page="index" orderBuilder fontPreloads={["manrope-cyrillic", "inter-cyrillic"]} headHtml={businessJsonLd}>

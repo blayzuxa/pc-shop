@@ -5,6 +5,7 @@ import shell from '../content/apgreyd-i-obsluzhivanie-pk-krasnodar.html?raw';
 import '../styles/apgreyd-i-obsluzhivanie-pk-krasnodar.css';
 import '../styles/vykup-videokart-i-komplektuyushchih-krasnodar.css';
 import { enhanceNavigation } from '../lib/navigation';
+import { renderHolidayNotice } from '../lib/holiday-notice';
 import { buildServiceSchema } from '../lib/schema';
 
 const buybackUrl = '/vykup-videokart-i-komplektuyushchih-krasnodar.html';
@@ -32,7 +33,7 @@ const shellEnd = (footerIndex >= 0 ? shell.slice(footerIndex) : '')
     `<a href="apgreyd-i-obsluzhivanie-pk-krasnodar.html">Апгрейд и обслуживание ПК</a>\n<a href="${buybackUrl}">Выкуп видеокарт и комплектующих</a>`,
   );
 
-const fullContent = enhanceNavigation(`${shellStart}${content}${shellEnd}`);
+const fullContent = enhanceNavigation(renderHolidayNotice(`${shellStart}${content}${shellEnd}`));
 
 const page = {
   title: 'Выкуп видеокарт и комплектующих в Краснодаре | ScoutPC',

@@ -68,6 +68,15 @@ const {
       </div>
     </aside>
     <script is:inline src="/scripts/site.js?v=p1-v3" defer></script>
+    <script is:inline>
+      (() => {
+        const hiddenByJs = document.querySelectorAll('.holiday-notice[data-temporary]');
+        if (!hiddenByJs.length) return;
+        if (Date.now() >= Date.parse('2027-01-08T00:00:00+03:00')) {
+          hiddenByJs.forEach(node => node.remove());
+        }
+      })();
+    </script>
     {orderBuilder && <script is:inline src="/scripts/order-builder.js?v=p1-v3" defer></script>}{pageScript && <script is:inline src={`/scripts/${page}.js?v=p1-v2`} defer></script>}
   </body>
 </html>

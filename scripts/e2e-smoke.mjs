@@ -7,6 +7,7 @@ const base = process.env.SCOUTPC_TEST_BASE ?? 'http://127.0.0.1:4173';
 const sitemap = await (await fetch(base + '/sitemap.xml')).text();
 const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
 assert.ok(routes.length > 0 && routes.includes('/sborka-pk-krasnodar.html'));
+const holidayNoticeActive = Date.now() < Date.parse('2027-01-08T00:00:00+03:00');
 const anchors = new Map();
 const orderTargets = new Set();
 const browser = await chromium.launch({ headless: true, executablePath: process.env.SCOUTPC_CHROMIUM });
@@ -31,11 +32,13 @@ try {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width,
         device + ' ' + path + ': horizontal overflow');
       const holidayCount = await page.locator('.holiday-notice').count();
-      assert.equal(holidayCount, 1, device + ' ' + path + ': expected one holiday notice');
-      const holidayText = (await page.locator('.holiday-notice').innerText()).replace(/\s+/g, ' ');
-      assert.match(holidayText, /мастерская закрыта 1–7 января/);
-      assert.match(holidayText, /Заявки принимаются дистанционно/);
-      assert.match(holidayText, /возобновляется с 8 января/);
+      assert.equal(holidayCount, holidayNoticeActive ? 1 : 0, device + ' ' + path + ': unexpected holiday notice state');
+      if (holidayNoticeActive) {
+        const holidayText = (await page.locator('.holiday-notice').innerText()).replace(/\s+/g, ' ');
+        assert.match(holidayText, /мастерская закрыта 1–7 января 2027 года/);
+        assert.match(holidayText, /Заявки принимаются дистанционно/);
+        assert.match(holidayText, /возобновляется с 8 января 2027 года/);
+      }
       if (path === '/' || path === '/sborka-pk-krasnodar.html') {
         const cta = page.locator('.hero-buttons a.btn-primary[href="#build"]');
         assert.equal(await cta.textContent(), 'Рассчитать стоимость ПК', device + ' ' + path);

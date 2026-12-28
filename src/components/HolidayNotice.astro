@@ -1,5 +1,5 @@
 ---
+import { holidayNoticeHtml } from '../lib/holiday-notice';
+const html = holidayNoticeHtml();
 ---
-<p class="holiday-notice" role="note">
-  <strong>Праздничный график:</strong> мастерская закрыта 1–7 января. Заявки принимаются дистанционно. Выполнение заказов возобновляется с 8 января.
-</p>
+{html && <Fragment set:html={html} />}
