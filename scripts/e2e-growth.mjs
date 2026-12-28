@@ -48,6 +48,26 @@ export async function checkGrowth(browser, base) {
       assert.equal(await note.isVisible(), true, `${path}: Trade-in note is not visible at ${width}px`);
       assert.equal(await note.locator('a').getAttribute('href'), tradeInPath, path);
       assert.match(normalized(await note.innerText()), /старый ПК или комплектующие.*оценить и зачесть.*Условия Trade-in/i, path);
+      const noteLink = await note.locator('a').evaluate(element => {
+        const style = getComputedStyle(element);
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return {
+          color: style.color,
+          decoration: style.textDecorationLine,
+          background: style.backgroundImage,
+          whiteSpace: style.whiteSpace,
+          rects: [...range.getClientRects()].filter(rect => rect.width > 1).length,
+        };
+      });
+      assert.deepEqual(noteLink, {
+        color: 'rgb(219, 199, 255)',
+        decoration: 'none',
+        background: noteLink.background,
+        whiteSpace: 'nowrap',
+        rects: 1,
+      }, `${path}: Trade-in link styling at ${width}px`);
+      assert.match(noteLink.background, /linear-gradient/, `${path}: branded link underline at ${width}px`);
       const box = await note.boundingBox();
       assert.ok(box && box.x >= 0 && box.x + box.width <= width + 1, `${path}: Trade-in note is clipped at ${width}px`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, `${path}: horizontal overflow at ${width}px`);
@@ -62,6 +82,23 @@ export async function checkGrowth(browser, base) {
       assert.match(holiday, /возобновляется с 8 января 2027 года/);
     }
     assert.equal(await page.locator('.builder-own-parts a').getAttribute('href'), ownPartsPath);
+    const builderLink = await page.locator('.builder-own-parts a').evaluate(element => {
+      const style = getComputedStyle(element);
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      return {
+        color: style.color,
+        decoration: style.textDecorationLine,
+        whiteSpace: style.whiteSpace,
+        rects: [...range.getClientRects()].filter(rect => rect.width > 1).length,
+      };
+    });
+    assert.deepEqual(builderLink, {
+      color: 'rgb(219, 199, 255)',
+      decoration: 'none',
+      whiteSpace: 'nowrap',
+      rects: 1,
+    }, `Builder prompt link styling at ${width}px`);
 
     await page.goto(base + '/sborka-pk-krasnodar.html', { waitUntil: 'load' });
     const publicPrices = await page.locator('#pricing-local .price-row').evaluateAll(rows => rows.map(row => ({
@@ -123,9 +160,14 @@ export async function checkGrowth(browser, base) {
     assert.ok(!/чистка[^.]*ноутбук/i.test(upgradeText));
     assert.ok(await page.locator(`a[href="${ownPartsPath}"]`).count() >= 2);
     assert.ok((await page.locator('a[href="/vykup-videokart-i-komplektuyushchih-krasnodar.html"]').count()) >= 2);
+    assert.equal(await page.locator('nav[aria-label="Другие услуги ScoutPC"] a').count(), 7);
+    assert.equal(await page.locator('nav[aria-label="Другие услуги ScoutPC"] .btn').count(), 0);
 
     await page.goto(base + '/vykup-videokart-i-komplektuyushchih-krasnodar.html', { waitUntil: 'load' });
     assert.equal(await page.locator(`#trade-in a[href="${ownPartsPath}"]`).count(), 1);
+    assert.equal(await page.locator('#trade-in .buyback-trade-links a').count(), 4);
+    assert.equal(await page.locator('#trade-in .buyback-trade-links .btn').count(), 0);
+    assert.equal(await page.locator('#trade-in .buyback-trade-links .trade-link-arrow').count(), 4);
 
     await page.goto(base + '/diagnostika-kompyutera-krasnodar.html', { waitUntil: 'load' });
     assert.ok(normalized(await page.locator('body').innerText()).includes('Диагностика ПК — 500 ₽'));

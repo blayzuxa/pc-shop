@@ -5,6 +5,6 @@ interface Props {
 const { placement = 'default' } = Astro.props;
 ---
 <p class:list={['tradein-note', placement === 'inline' && 'tradein-note--inline']}>
-  Есть старый ПК или комплектующие? Подходящее исправное железо можно оценить и зачесть в новой сборке ScoutPC.
+  <span class="tradein-note__copy">Есть старый ПК или комплектующие? Подходящее исправное железо можно оценить и зачесть в новой сборке ScoutPC.</span>
   <a class="editorial-link" href="/trade-in-kompyuterov-krasnodar.html">Условия Trade-in →</a>
 </p>

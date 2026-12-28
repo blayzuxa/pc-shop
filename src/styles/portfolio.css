@@ -71,7 +71,7 @@
   margin-top: 8px;
 }
 
-.portfolio-main a:not(.product-primary):not(.product-cta a) {
+.portfolio-main a:not(.product-primary):not(.product-cta a):not(.editorial-link) {
   color: #c8edfe;
   text-underline-offset: .2em;
 }

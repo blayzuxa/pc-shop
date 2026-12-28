@@ -49,20 +49,46 @@ img{max-width:100%}
 
 .editorial-link,
 .editorial-links a {
-  color: #bbecfc;
-  text-underline-offset: .2em;
+  color: #dbc7ff;
+  font-weight: 600;
+  text-decoration: none;
+  background-image: linear-gradient(90deg, #b882ff, #8f72ff 55%, #6ddcff);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  padding-bottom: .14em;
+  transition: color var(--transition-smooth), background-size .25s ease;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.editorial-link:hover,
+.editorial-links a:hover {
+  color: #fff;
+  background-size: 100% 2px;
+}
+
+.editorial-link:focus-visible,
+.editorial-links a:focus-visible {
+  outline: 2px solid #d8c1ff;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.faq-answer .editorial-link {
+  white-space: nowrap;
 }
 
 .editorial-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 20px;
+  gap: 6px 18px;
   margin-top: 16px;
 }
 
-.editorial-links a {
-  padding-block: 8px;
+.editorial-links--start {
+  justify-content: flex-start;
 }
 
 .privacy-controls { text-align: center; padding: 8px 0 96px; }
@@ -115,18 +141,40 @@ body:has(.privacy-consent.is-visible) .mobile-sticky-cta { visibility: hidden; }
 
 /* Contextual service notes and the temporary New Year schedule. */
 .tradein-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 18px;
   width: min(760px, calc(100% - 48px));
-  margin: 24px auto;
-  color: var(--text-secondary);
-  font-size: .95rem;
-  line-height: 1.6;
-  text-align: center;
+  margin: 24px auto 0;
+  padding: 12px 16px 12px 18px;
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(100deg, rgba(184, 130, 255, .11), rgba(184, 130, 255, .025) 72%, transparent);
+  box-shadow: inset 2px 0 0 rgba(184, 130, 255, .65);
+  color: rgba(255, 255, 255, .78);
+  font-size: .91rem;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.tradein-note__copy {
+  flex: 1 1 360px;
+  min-width: 0;
+  text-wrap: pretty;
+}
+
+.tradein-note .editorial-link {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .tradein-note--hero {
   width: auto;
   max-width: 560px;
   margin: 18px 0 0;
+  padding: 11px 14px 11px 16px;
+  justify-content: flex-start;
   text-align: left;
 }
 
@@ -135,32 +183,32 @@ body:has(.privacy-consent.is-visible) .mobile-sticky-cta { visibility: hidden; }
 }
 
 .tradein-note--inline {
-  width: auto;
+  width: min(760px, 100%);
   max-width: 760px;
   margin: 22px 0 0;
+  justify-content: flex-start;
   text-align: left;
 }
 
-.tradein-note a {
-  color: #bbecfc;
-  font-weight: 600;
-  text-underline-offset: .2em;
-}
-
 .builder-own-parts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 10px;
   max-width: 780px;
   margin: 0 auto 18px;
   padding: 0 8px;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, .68);
   font-size: .9rem;
   line-height: 1.55;
   text-align: center;
+  text-wrap: pretty;
 }
 
-.builder-own-parts a {
-  color: #bbecfc;
-  font-weight: 600;
-  text-underline-offset: .2em;
+.builder-own-parts .editorial-link {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .own-parts-actions .btn {
@@ -175,6 +223,56 @@ body:has(.privacy-consent.is-visible) .mobile-sticky-cta { visibility: hidden; }
 #own-parts .price-row-tag,
 #own-parts .glass-card > .section-desc {
   color: rgba(255, 255, 255, .86);
+}
+
+.buyback-page .buyback-trade-links {
+  display: grid;
+  gap: 0;
+  align-content: center;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+}
+
+.buyback-page .buyback-trade-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0;
+  padding: 14px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, .09);
+  color: #ded5f5;
+  font-size: .92rem;
+  font-weight: 650;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color var(--transition-smooth), padding-left var(--transition-smooth);
+}
+
+.buyback-page .buyback-trade-links a > span:first-child {
+  text-wrap: balance;
+}
+
+.buyback-page .buyback-trade-links .trade-link-arrow {
+  flex: 0 0 auto;
+  color: #b882ff;
+  font-size: 1rem;
+  transition: color .25s ease, transform .25s ease;
+}
+
+.buyback-page .buyback-trade-links a:hover {
+  padding-left: 8px;
+  color: #fff;
+}
+
+.buyback-page .buyback-trade-links a:hover .trade-link-arrow {
+  color: #8ee9ff;
+  transform: translate(2px, -2px);
+}
+
+.buyback-page .buyback-trade-links a:focus-visible {
+  outline: 2px solid #d8c1ff;
+  outline-offset: 4px;
+  border-radius: 8px;
 }
 
 .holiday-notice {
